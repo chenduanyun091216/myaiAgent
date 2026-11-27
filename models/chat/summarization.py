@@ -8,6 +8,8 @@ from models.chat.sessions import SessionService
 
 logger = logging.getLogger(__name__)
 
+SESSION_SUMMARIZE_ROUNDS = 10
+
 
 async def schedule_session_summary(
     session_service, client, session_id, namecode, *, summarize_rounds,

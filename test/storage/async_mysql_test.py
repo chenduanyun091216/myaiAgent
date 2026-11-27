@@ -14,6 +14,7 @@ from sqlalchemy.engine import URL
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from client.orm_client import AsyncORMClient
+from models.chat.intent import CHAT_ROUTER_CONFIG_KEY
 from models.storage.database import AsyncBusinessDatabase
 from test.storage import async_database_test as contract
 from test.storage.network_guard import network_guard, allow_unix_socket
@@ -246,7 +247,6 @@ class AsyncMySQLTest(contract.AsyncDatabaseTest):
         from agent.agent_sqlsearch.async_service import search
         from client.async_resources import async_resource_scope
         from client.async_mysql_client import AsyncMySQLClient
-        from config import config
         from models.exceptions import ServiceUnavailableException
         from models.manager.settings import RuntimeSetting
         from models.manager.async_settings import save_setting
@@ -281,7 +281,7 @@ class AsyncMySQLTest(contract.AsyncDatabaseTest):
             resources.mysql = await AsyncMySQLClient.create(unix_socket=self.socket, user='root', db='async_qa')
             await resources.http_client('agent-llm-upstream:sqlsearch', transport=httpx.MockTransport(upstream))
             try:
-                await save_setting(config.CHAT_ROUTER_CONFIG_KEY, {'sql_table_scope': ['async_entries']})
+                await save_setting(CHAT_ROUTER_CONFIG_KEY, {'sql_table_scope': ['async_entries']})
                 with patch.object(llm, 'ENV', 'development'), patch.object(llm, '_SQL_LLM_BASE_URL', 'https://example.invalid/v1'), \
                         patch.object(llm, '_SQL_LLM_PATH_PREFIX', ''), patch.object(llm, '_SQL_LLM_API_KEY', 'qa-only'), \
                         patch.object(llm, '_SQL_LLM_USE_V2', '0'), patch.object(llm, '_SQL_LLM_MAX_RETRIES', 0), \
@@ -338,7 +338,6 @@ class AsyncMySQLTest(contract.AsyncDatabaseTest):
     async def test_toolkit_reflection_and_query_share_native_engine_and_scope(self):
         import json
         from unittest.mock import AsyncMock, patch
-        from config import config
         from agent.agent_toolkit import async_database, database as legacy
         from client.async_resources import async_resource_scope
         from client.async_mysql_client import AsyncMySQLClient
@@ -353,7 +352,7 @@ class AsyncMySQLTest(contract.AsyncDatabaseTest):
             resources.redis = AsyncMock(get=AsyncMock(return_value=None))
             resources.mysql = await AsyncMySQLClient.create(unix_socket=self.socket, user='root', db='async_qa')
             try:
-                await save_setting(config.CHAT_ROUTER_CONFIG_KEY, {'sql_table_scope': ['async_entries']})
+                await save_setting(CHAT_ROUTER_CONFIG_KEY, {'sql_table_scope': ['async_entries']})
                 selected, _, scope = await async_database.resolve_table_scope({'table_prefix': 'async_entr'})
                 self.assertEqual(selected, ['async_entries'])
                 self.assertEqual(scope['mode'], 'filtered')

@@ -16,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from sqlalchemy.ext.asyncio import create_async_engine
 from utils.async_boundary import await_complete
 
+from client.mysql_client import MYSQL_CHARSET
 from config import config
 
 logger = logging.getLogger(__name__)
@@ -45,7 +46,7 @@ class _TimedAsyncSession(AsyncSession):
 
 
 class Base(DeclarativeBase):
-    __table_args__ = {'mysql_engine': 'InnoDB', 'mysql_charset': 'utf8mb4'}
+    __table_args__ = {'mysql_engine': 'InnoDB', 'mysql_charset': MYSQL_CHARSET}
 
 
 def _register_system_entities():
@@ -250,7 +251,7 @@ def get_database():
                 url = URL.create('mysql+pymysql', username=config.MYSQL_USER,
                                  password=config.MYSQL_PASSWORD, host=config.MYSQL_HOST,
                                  port=config.MYSQL_PORT, database=config.MYSQL_DATABASE,
-                                 query={'charset': config.MYSQL_CHARSET})
+                                 query={'charset': MYSQL_CHARSET})
                 engine = create_engine(url, pool_size=2, max_overflow=0, pool_timeout=5,
                                        pool_pre_ping=True, pool_recycle=1800,
                                        connect_args={'connect_timeout': 5,
@@ -274,7 +275,7 @@ def get_async_database():
         url = URL.create('mysql+aiomysql', username=config.MYSQL_USER,
                          password=config.MYSQL_PASSWORD, host=config.MYSQL_HOST,
                          port=config.MYSQL_PORT, database=config.MYSQL_DATABASE,
-                         query={'charset': config.MYSQL_CHARSET})
+                         query={'charset': MYSQL_CHARSET})
         engine = create_async_engine(url, pool_size=2, max_overflow=0, pool_timeout=5,
                                      pool_pre_ping=True, pool_recycle=1800,
                                      connect_args={'connect_timeout': 5}, hide_parameters=True)

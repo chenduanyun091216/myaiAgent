@@ -10,7 +10,7 @@ class ChromaProcessModeTest(unittest.TestCase):
                 patch.object(chromadb_client.config, 'CHROMA_SERVER_PORT', 8000, create=True), \
                 patch.object(chromadb_client.chromadb, 'HttpClient') as http_client, \
                 patch.object(chromadb_client.chromadb, 'PersistentClient') as persistent_client, \
-                patch.object(chromadb_client, 'TextEmbedding'):
+                patch.object(chromadb_client, 'TextEmbedding') as load_weights:
             with patch.object(chromadb_client, '_shared_chroma_client', None), \
                     patch.object(chromadb_client, '_shared_embedding_model', None):
                 chromadb_client.ChromaDBMain('test')
@@ -19,6 +19,7 @@ class ChromaProcessModeTest(unittest.TestCase):
                 headers={'Content-Type': 'application/json'},
             )
             persistent_client.assert_not_called()
+            load_weights.assert_not_called()
 
 
 if __name__ == '__main__':

@@ -63,16 +63,43 @@ if [ "$deps_platform" != "$platform" ]; then
     exit 1
 fi
 
+production_context=$(mktemp -d)
+archive_tmp=
+cleanup() {
+    rm -rf -- "$production_context"
+    if [ -n "$archive_tmp" ]; then
+        rm -f -- "$archive_tmp"
+    fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# Only the production configuration is sent to Docker.
+awk '
+    /^class TestConfig\(Config\):$/ { in_test = 1; classes++; next }
+    in_test && /^config = TestConfig\(\) if ENV == .testing. else Config\(\)$/ {
+        in_test = 0
+        instances++
+        print "# Production configuration"
+        print "config = Config()"
+        next
+    }
+    !in_test { print }
+    END { if (classes != 1 || instances != 1) exit 1 }
+' config.py > "$production_context/config.py" || {
+    printf '无法生成生产配置，请检查 config.py 的 TestConfig 边界。\n' >&2
+    exit 1
+}
+
 docker build --platform "$platform" -f dockerfile \
+    --build-context "production_config=$production_context" \
     --build-arg "DEPS_IMAGE=$deps_image" \
     -t "$app_image" .
 
 if [ "$export_archive" = 1 ]; then
     # 导出成功后才替换旧包，构建或导出失败时保留原文件。
     archive_tmp=$(mktemp "$PWD/.myaiagent-app.tar.gz.XXXXXX")
-    trap 'rm -f -- "$archive_tmp"' EXIT
-    trap 'exit 130' INT
-    trap 'exit 143' TERM
     docker save "$app_image" | gzip > "$archive_tmp"
     mv -f -- "$archive_tmp" "$PWD/myaiagent-app.tar.gz"
     printf '已生成压缩包：%s/myaiagent-app.tar.gz\n' "$PWD"

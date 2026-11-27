@@ -10,6 +10,7 @@ from config import config
 logger = logging.getLogger(__name__)
 
 _CACHE_PREFIX = config.CACHE_PREFIX
+_CACHE_TTL_SECONDS = 7 * 24 * 3600
 
 
 class CacheService:
@@ -48,7 +49,7 @@ class CacheService:
                 'cached_at': datetime.now().isoformat(),
             }, ensure_ascii=False)
             client = await get_async_redis()
-            await client.setex(f'{_CACHE_PREFIX}{request_hash}', config.CACHE_TTL, value)
+            await client.setex(f'{_CACHE_PREFIX}{request_hash}', _CACHE_TTL_SECONDS, value)
             return True
         except Exception:
             logger.warning('保存异步缓存失败')
@@ -84,7 +85,7 @@ class CacheService:
                 "response_data": response_data,
                 "cached_at": datetime.now().isoformat(),
             }, ensure_ascii=False)
-            self.redis.setex(key, config.CACHE_TTL, value)
+            self.redis.setex(key, _CACHE_TTL_SECONDS, value)
             logger.debug("缓存已保存")
             return True
         except Exception as e:

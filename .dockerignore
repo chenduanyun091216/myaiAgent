@@ -1,4 +1,5 @@
 .git/
+/config.py
 .env*
 .myai-state/
 .venv/

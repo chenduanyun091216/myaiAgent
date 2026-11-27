@@ -54,7 +54,8 @@ from views.wichat_view import router as wichat_router
 from views.abao_inbox_view import router as abao_inbox_router
 from views.knowledge_base_view import router as knowledge_base_router
 
-from config import ENV, config, validate_install_configuration
+from config import ENV, config
+from runtime.install_configuration import validate_install_configuration
 from utils.chat_embed_auth import ChatEmbedAuthMiddleware, is_chat_embed_page, is_embed_ticket_path
 from utils.cors_middleware import AppConfigCORSMiddleware, add_cors_exception_headers
 from utils.response_encryption import ResponseEncryptionMiddleware, encrypt_exception_response

@@ -76,6 +76,7 @@
     function render() {
       const item = current();
       form.reset();
+      delete form.dataset.connectionDirty;
       form.hidden = !loaded || !picker.value;
       if (!item) {
         status.textContent = data.items.length ? '填写新连接的配置。' : '尚无连接，请填写配置并保存。';

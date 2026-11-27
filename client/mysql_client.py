@@ -9,6 +9,8 @@ from client.query_columns import unique_column_names
 
 logger = logging.getLogger(__name__)
 
+MYSQL_CHARSET = 'utf8mb4'
+
 
 class _ConnectionPool:
     """轻量级 MySQL 连接池，线程安全"""
@@ -50,7 +52,7 @@ class _ConnectionPool:
             'password': config.MYSQL_PASSWORD, 'database': config.MYSQL_DATABASE,
         }
         timeout = int(os.getenv('MYAI_MYSQL_IO_TIMEOUT', '60'))
-        return pymysql.connect(**options, charset='utf8mb4', autocommit=True, connect_timeout=5,
+        return pymysql.connect(**options, charset=MYSQL_CHARSET, autocommit=True, connect_timeout=5,
                                read_timeout=timeout, write_timeout=timeout, cursorclass=pymysql.cursors.DictCursor)
 
     def close(self):

@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 import aiomysql
 
 from config import config
+from client.mysql_client import MYSQL_CHARSET
 from client.query_columns import unique_column_names
 from utils.async_boundary import await_complete
 
@@ -198,6 +199,6 @@ async def get_async_mysql_client():
         if resources.mysql is None:
             resources.mysql = await AsyncMySQLClient.create(
                 host=config.MYSQL_HOST, port=config.MYSQL_PORT, user=config.MYSQL_USER,
-                password=config.MYSQL_PASSWORD, db=config.MYSQL_DATABASE, charset=config.MYSQL_CHARSET,
+                password=config.MYSQL_PASSWORD, db=config.MYSQL_DATABASE, charset=MYSQL_CHARSET,
             )
     return resources.mysql

@@ -6,10 +6,11 @@ import uuid
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import load_only
 
-from config import config
 from client.redis_client import get_async_redis
 from models.storage.database import get_async_database, insert_missing
-from models.chat.repository import ChatSession, ChatMessage, UserSession, ContextHistory, write_session_mode
+from models.chat.repository import (
+    MAX_SESSION_MESSAGES, ChatSession, ChatMessage, UserSession, ContextHistory, write_session_mode,
+)
 
 
 class AsyncSessionRepository:
@@ -28,7 +29,7 @@ class AsyncSessionRepository:
             session.add(ChatMessage(session_id=session_id, payload_json=json.dumps(message, ensure_ascii=False)))
             context = json.loads(row.context_json)
             context.append(message)
-            row.context_json = json.dumps(context[-config.MAX_SESSION_MESSAGES:], ensure_ascii=False)
+            row.context_json = json.dumps(context[-MAX_SESSION_MESSAGES:], ensure_ascii=False)
             row.updated_at = int(time.time() * 1000)
             row.revision = uuid.uuid4().hex
 

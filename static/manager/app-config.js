@@ -2,7 +2,15 @@ let managerAppConfigDirty=false;
 let managerAppConfigResetCookieKey=false;
 let managerAvailableRagCollections=[];
 let managerDefaultRagCollections=[];
-const markManagerAppConfigDirty=event=>{if(event?.target?.closest?.('[data-app-config-autosave="true"]'))return;managerAppConfigDirty=true;};
+const markManagerAppConfigDirty = event => {
+  const target = event?.target;
+  if (target?.closest?.('[data-app-config-autosave="true"]')) return;
+  if (target?.closest?.('.manager-connection-card')) {
+    if (target.name && target.form) target.form.dataset.connectionDirty = 'true';
+    return;
+  }
+  managerAppConfigDirty = true;
+};
 appView.addEventListener('input',markManagerAppConfigDirty);
 appView.addEventListener('change',markManagerAppConfigDirty);
 const validateRagConfigOnSave=()=>{const topK=Number($('appRagTopK')?.value),topN=Number($('appRagLlmTopN')?.value),batchSize=Number($('appImportBatchSize')?.value),maxFileMb=Number($('appImportMaxFileMb')?.value),timeoutMinutes=Number($('appImportTimeoutMinutes')?.value);if(!Number.isInteger(topK)||topK<2||topK>50)throw new Error('RAG召回候选数必须在2到50之间');const maxTopN=Math.floor(topK/2);if(!Number.isInteger(topN)||topN<1||topN>maxTopN)throw new Error(`送入LLM条数必须在1到召回候选数的50% 之间（当前最多${maxTopN}条）`);if(!Number.isInteger(batchSize)||batchSize<1||batchSize>8)throw new Error('导入批次必须是1到8的整数');if(!Number.isInteger(maxFileMb)||maxFileMb<1||maxFileMb>200)throw new Error('文件上限必须是1到200 MB的整数');if(!Number.isInteger(timeoutMinutes)||timeoutMinutes<1||timeoutMinutes>10)throw new Error('最长处理时间必须是1到10分钟的整数');};
@@ -10,8 +18,35 @@ const saveManagerAppConfig=async()=>{validateRagConfigOnSave();const payload={ra
 const addManagerConfigRestoreButtons=()=>{document.querySelectorAll('#view-app-config .app-config-card').forEach(card=>{if(card.dataset.noConfigRestore==='true'||card.querySelector('.app-config-restore'))return;const button=document.createElement('button');button.type='button';button.className='app-config-restore';button.textContent='恢复默认';button.dataset.configRestore='1';card.append(button);});};
 const restoreManagerConfigCard=card=>{const set=(id,value)=>{const input=$(id);if(input)input.value=value;};if($('appRagCollections')&&card.contains($('appRagCollections'))){set('appRagCollections',managerDefaultRagCollections.join('\n'));}else if($('appCorsAllowedOrigins')&&card.contains($('appCorsAllowedOrigins'))){set('appCorsAllowedOrigins','');}else if($('appProxyRoutes')&&card.contains($('appProxyRoutes'))){setProxyRoutes([]);}else if($('appCookieKey')&&card.contains($('appCookieKey'))){set('appCookieKey','');managerAppConfigResetCookieKey=true;}else if($('appSystemPrompt')&&card.contains($('appSystemPrompt'))){set('appSystemPrompt','');}else if($('appRagTopK')&&card.contains($('appRagTopK'))){set('appRagTopK','20');set('appTemperature','0.7');set('appTopP','1');}else if($('appPrivacy')&&card.contains($('appPrivacy'))){$('appPrivacy').checked=true;}else if($('appRerankEnabled')&&card.contains($('appRerankEnabled'))){$('appRerankEnabled').checked=true;set('appRagLlmTopN','8');}else if($('appManagerChatStream')&&card.contains($('appManagerChatStream'))){$('appManagerChatAnswerValidation').checked=true;$('appManagerChatStream').checked=managerChatStreamEnabled;set('appManagerChatTokensPerSecond',String(managerChatTokensPerSecond));}else if($('appImportBatchSize')&&card.contains($('appImportBatchSize'))){set('appImportBatchSize','4');set('appImportMaxFileMb','20');set('appImportTimeoutMinutes','5');}if(card.querySelector('.scope-editor'))card.querySelectorAll('.scope-editor').forEach(editor=>{const hidden=editor.querySelector('textarea'),rows=editor.querySelector('.scope-rows');rows.replaceChildren();(hidden.value?hidden.value.split('\n'):[]).forEach(value=>editor._addScope(value,false));});managerAppConfigDirty=true;};
 appView.addEventListener('click',event=>{const button=event.target.closest('[data-config-restore]');if(button)restoreManagerConfigCard(button.closest('.app-config-card'));});
-const managerSwitchView=switchView;switchView=async (name,...args)=>{if(name==='app-config'&&document.querySelector('#view-app-config')?.classList.contains('active')&&document.querySelector('#view-app-config [data-manager-app-config-tab][aria-selected="true"]'))return;if(name!== 'app-config'&&managerAppConfigDirty){if(await uiConfirm('应用配置有未保存的修改。点击“确定”保存后离开，点击“取消”放弃修改并离开。')){try{await saveManagerAppConfig();}catch(error){uiAlert(error.message);return;}}else{managerAppConfigDirty=false;managerAppConfigResetCookieKey=false;if(!await loadAppConfig())return;}}managerSwitchView(name,...args);};
-window.addEventListener('beforeunload',event=>{if(managerAppConfigDirty){event.preventDefault();event.returnValue='';}});
+const managerSwitchView=switchView;
+switchView = async (name, ...args) => {
+  if (name === 'app-config' && document.querySelector('#view-app-config')?.classList.contains('active')
+      && document.querySelector('#view-app-config [data-manager-app-config-tab][aria-selected="true"]')) return;
+  if (name !== 'app-config') {
+    const pending = '.manager-connection-card form[data-connection-dirty="true"]';
+    if (document.querySelector(pending) && !await uiConfirm('连接表单尚未保存。确定放弃本次编辑并离开？')) return;
+    if (managerAppConfigDirty) {
+      if (await uiConfirm('应用配置有未保存的修改。点击“确定”保存后离开，点击“取消”放弃修改并离开。')) {
+        try { await saveManagerAppConfig(); }
+        catch (error) { uiAlert(error.message); return; }
+      } else {
+        managerAppConfigDirty = false;
+        managerAppConfigResetCookieKey = false;
+        if (!await loadAppConfig()) return;
+      }
+    }
+    if (document.querySelector(pending)) {
+      for (const form of document.querySelectorAll(pending)) delete form.dataset.connectionDirty;
+    }
+  }
+  return managerSwitchView(name, ...args);
+};
+window.addEventListener('beforeunload', event => {
+  if (managerAppConfigDirty || document.querySelector('.manager-connection-card form[data-connection-dirty="true"]')) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
+});
 const appConfigGridContainer=appView.querySelector('.app-config-grid'),retainedImportBatchCard=appConfigGridContainer?.querySelector('.import-batch-card');if(appConfigGridContainer){appConfigGridContainer.innerHTML='<article class="template-card app-config-card"><h3>向量collection策略</h3><p class="hint">添加允许Chat检索的向量collection，可按知识域拆分。</p><div class="scope-editor" data-scope="rag"><div class="rag-collection-summary" aria-live="polite"></div><div class="rag-collection-picker"><button type="button" class="small-btn secondary scope-add rag-collection-trigger">＋ 选择collection</button><div id="appRagCollectionOptions" class="rag-collection-menu" role="group" aria-label="现有向量collection" hidden></div></div><div class="scope-rows" hidden></div><textarea id="appRagCollections" hidden></textarea></div></article><article class="template-card app-config-card"><h3>接口安全</h3><p class="hint">用于Cookie和接口AES加密。修改后旧的加密Cookie将失效。</p><label>Cookie/接口AES加密密钥</label><div class="secret-field"><input id="appCookieKey" type="text" autocomplete="off" spellcheck="false" style="-webkit-text-security:disc"></div></article><article class="template-card app-config-card"><h3>系统提示词</h3><p class="hint">仅注入 <code>/myai/apijson/llm/chat</code> 与 <code>/simple_chat</code>，用于统一约束输出风格和安全边界。</p><textarea id="appSystemPrompt" class="app-system-prompt" placeholder="输入系统级提示词"></textarea></article><article class="template-card app-config-card"><h3>模型参数</h3><p class="hint">控制向量检索数量和普通对话接口的生成参数。</p><div class="app-config-fields"><div><label>RAG Top-K</label><input id="appRagTopK" type="number" min="1" max="20"></div><div><label>LLM温度</label><input id="appTemperature" type="number" min="0" max="2" step="0.1"></div><div><label>LLM Top-P</label><input id="appTopP" type="number" min="0" max="1" step="0.05"></div></div><p class="config-note">Top-K越大召回内容越多；温度越高回答越有发散性。</p></article><article class="template-card app-config-card"><h3>隐私保护</h3><p class="hint">开启后，查询结果中的手机号、座机、身份证号、地址门牌等敏感信息会自动脱敏，以星号替换部分内容。</p><label class="app-config-check data-switch-label"><span>启用敏感信息脱敏</span><input id="appPrivacy" type="checkbox" role="switch"><i class="data-switch-control" aria-hidden="true"></i></label><p class="config-note">仅影响查询结果展示，不会修改数据库原始数据。</p></article>';if(retainedImportBatchCard)appConfigGridContainer.append(retainedImportBatchCard);}
 const corsConfigCard=document.createElement('article');corsConfigCard.className='template-card app-config-card';corsConfigCard.innerHTML='<h3>CORS跨域访问</h3><p class="hint">逐条添加允许的来源，支持 *。</p><label>允许的来源（Origin）</label><div class="scope-editor" data-scope="cors"><div class="scope-rows"></div><button type="button" class="small-btn secondary scope-add">＋ 添加来源</button><textarea id="appCorsAllowedOrigins" hidden></textarea></div>';appView.querySelector('.app-config-grid')?.append(corsConfigCard);
 const proxyConfigCard=document.createElement('article');proxyConfigCard.className='template-card app-config-card proxy-route-card';proxyConfigCard.innerHTML='<h3>接口转发</h3><p class="hint">配置请求地址与目标地址（默认HTTP）。验证登录后转发，保留方法、请求体和查询参数；请求地址不能覆盖管理台，也不能与目标地址同主机同端口。</p><div class="proxy-route-editor"><div class="proxy-route-rows manager-scrollbars"></div><button type="button" class="small-btn secondary proxy-route-add">＋ 添加转发规则</button><textarea id="appProxyRoutes" hidden></textarea></div>';appView.querySelector('.app-config-grid')?.append(proxyConfigCard);const proxyRouteStyle=document.createElement('style');proxyRouteStyle.textContent='.proxy-route-card{grid-column:1 / -1}.proxy-route-editor{display:flex;min-height:0;flex-direction:column;gap:10px;overflow:hidden}.proxy-route-rows{display:grid;height:calc(3 * var(--proxy-route-row-height, 32px) + 2 * 8px);align-content:start;gap:8px;overflow-y:auto;padding-right:4px;min-height:0}.proxy-route-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;gap:8px;align-items:center}.proxy-route-row input{min-width:0}.proxy-route-editor .proxy-route-add{align-self:flex-start}@media(max-width:760px){.proxy-route-row{grid-template-columns:minmax(0,1fr) 32px}.proxy-route-row input[data-route=\"upstream\"]{grid-column:1;grid-row:2}.proxy-route-row .scope-remove{grid-column:2;grid-row:1 / span 2}.proxy-route-rows{--proxy-route-row-height:72px}}';document.head.append(proxyRouteStyle);

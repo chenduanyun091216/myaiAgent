@@ -16,7 +16,7 @@ from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
 
 from views.manager_connections_view import router as connection_router
-from config import ENV, Config, chat_model_options, config, VERSION
+from config import Config, config, VERSION
 from models.manager.users import ManagerUserService
 from models.manager.async_users import run_user_operation
 from models.manager.async_activity import run_activity_operation

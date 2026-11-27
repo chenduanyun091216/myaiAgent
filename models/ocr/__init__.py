@@ -59,6 +59,9 @@ def _get_engine():
         if _ENGINE is not None:
             return _ENGINE
         model_dir = Path(__file__).resolve().parents[2] / "OCRmodels"
+        if not any((model_dir / name).exists() for name in _MODEL_FILES.values()):
+            from importlib.resources import files
+            model_dir = files("rapidocr") / "models"
         model_paths = {name: model_dir / filename for name, filename in _MODEL_FILES.items()}
         missing = [path.name for path in model_paths.values() if not path.is_file()]
         if missing:

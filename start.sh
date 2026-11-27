@@ -9,5 +9,4 @@ if [ ! -x "$PYTHON" ]; then
     exit 1
 fi
 
-exec "$PYTHON" -m uvicorn run:create_app --factory \
-    --host "${MYAI_APP_HOST:-127.0.0.1}" --port "${MYAI_APP_PORT:-28091}" "$@"
+exec "$PYTHON" -m runtime.local_main "$@"

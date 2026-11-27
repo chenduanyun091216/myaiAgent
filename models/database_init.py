@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 def init_database(first_admin=None):
     """Initialize an empty or interrupted MyAIAgent installation."""
-    from config import validate_install_configuration
+    from runtime.install_configuration import validate_install_configuration
     from models.storage.database import schema_initialization_lock
     from models.storage.ownership import SCHEMA_VERSION
     from sqlalchemy import text
@@ -74,7 +74,7 @@ def init_database(first_admin=None):
 
 
 def require_installed_database():
-    from config import validate_install_configuration
+    from runtime.install_configuration import validate_install_configuration
     from models.storage.database import schema_initialization_lock
 
     validate_install_configuration()

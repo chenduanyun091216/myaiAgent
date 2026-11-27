@@ -30,10 +30,20 @@ for (const type of ['input', 'change']) {
   assert.equal(config.context.isDirty(), true, `${type} from ordinary application config still marks the page dirty`);
 }
 
+const connection = harness();
+const form = {dataset: {}};
+const target = {form, name: 'model', closest: selector => selector === '.manager-connection-card'};
+connection.handlers.input({target});
+assert.equal(form.dataset.connectionDirty, 'true');
+assert.equal(connection.context.isDirty(), false, 'editing a connection leaves general settings clean');
+delete form.dataset.connectionDirty;
+connection.handlers.change({target: {...target, name: ''}});
+assert.equal(form.dataset.connectionDirty, undefined, 'selecting a test capability or default role is not a draft edit');
+
 const manual = harness();
 vm.runInContext('markManagerAppConfigDirty()', manual.context);
 assert.equal(manual.context.isDirty(), true, 'programmatic collection changes mark config dirty');
-assert.match(source, /document\.getElementById\("shell"\)\.append\(menu\)/, 'collection menu escapes transformed scroll containers');
+assert.match(source, /overlayRoot=document\.getElementById\("shell"\)[\s\S]*?overlayRoot\.append\(menu\)/, 'collection menu escapes transformed scroll containers');
 
 assert.match(promptSource, /query-prompts-log-toggle[^']*data-app-config-autosave="true"/, 'auto-saved controls declare their behavior in markup');
 

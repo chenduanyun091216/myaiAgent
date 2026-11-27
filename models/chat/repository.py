@@ -8,10 +8,10 @@ from sqlalchemy import BigInteger, Integer, String, Text, delete, func, select
 from sqlalchemy.dialects.mysql import LONGTEXT
 from sqlalchemy.orm import Mapped, load_only, mapped_column
 
-from config import config
 from client.redis_client import get_redis
 from models.storage.database import Base, get_database, identifier_type, insert_missing
 
+MAX_SESSION_MESSAGES = 30
 _JSON = Text().with_variant(LONGTEXT(), 'mysql')
 
 
@@ -69,7 +69,7 @@ class SessionRepository:
             session.add(ChatMessage(session_id=session_id, payload_json=json.dumps(message, ensure_ascii=False)))
             context = json.loads(row.context_json)
             context.append(message)
-            row.context_json = json.dumps(context[-config.MAX_SESSION_MESSAGES:], ensure_ascii=False)
+            row.context_json = json.dumps(context[-MAX_SESSION_MESSAGES:], ensure_ascii=False)
             row.updated_at = int(time.time() * 1000)
             row.revision = uuid.uuid4().hex
 

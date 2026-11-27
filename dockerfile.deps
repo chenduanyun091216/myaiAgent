@@ -22,10 +22,6 @@ RUN --mount=type=cache,target=/root/.cache/pip,sharing=locked \
     # 此处不要动——生产部署
     python -m pip uninstall -y kubernetes oauthlib requests-oauthlib websocket-client durationpy watchfiles
 
-# OCR 使用外部挂载模型；在复制到最终镜像前移除 wheel 自带的重复模型。
-RUN find /opt/venv/lib/python3.12/site-packages/rapidocr/models \
-    -maxdepth 1 -type f -name '*.onnx' -delete
-
 # Prune only package self-tests and regenerable bytecode in the builder.
 # Keep runtime helpers (numpy.testing/scipy._lib), metadata, licenses and binaries.
 RUN python -B /build/prune_docker_venv.py /opt/venv/lib/python3.12/site-packages

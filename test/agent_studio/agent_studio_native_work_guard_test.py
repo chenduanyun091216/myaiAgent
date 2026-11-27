@@ -133,8 +133,7 @@ def test_native_work_gateway_routes_and_round_trips_tool_results():
 
     with patch.multiple(llm, ENV="production", _SQL_LLM_BASE_URL="https://sql.example.invalid/v1",
                         _SQL_LLM_API_KEY="test-sql-key", _SQL_LLM_MODEL="sql-model", _SQL_LLM_USE_V2="0"), patch.multiple(
-        llm.config, LLM_BASE_URL="https://workspace.example.invalid", LLM_API_KEY="test-workspace-key",
-        LLM_MODEL="workspace-model", LLM_REQUEST_MAX_RETRIES=0,
+        llm.config, LLM_REQUEST_MAX_RETRIES=0,
     ), patch("agent.agent_studio.work_runtime.create_chat_model", new=mock_upstream), patch(
         "agent.async_llm_transport.record_llm_usage",
     ):

@@ -1,4 +1,5 @@
 import os
+from functools import cached_property
 import threading
 import logging
 
@@ -9,25 +10,39 @@ os.environ["ANONYMIZED_TELEMETRY"] = "false"
 import chromadb
 from chromadb.utils import embedding_functions
 from fastembed import TextEmbedding
-from config import config
+from config import BASE_DIR, config
 
 logger = logging.getLogger(__name__)
 
 _shared_embedding_model = None
+_embedding_model_lock = threading.Lock()
 _shared_chroma_client = None
 _chroma_db_cache = {}
 _chroma_cache_lock = threading.Lock()
+_EMBEDDING_CACHE_DIR = os.path.join(BASE_DIR, 'embedding_models')
 _ABAO_MEMORY_COLLECTION = 'myai-internal-abao-memory'
 
 
 class FastEmbedEmbeddingFunction(embedding_functions.EmbeddingFunction):
     """将 fastembed 包装成 ChromaDB 兼容的 EmbeddingFunction"""
 
-    def __init__(self, embedding_model):
+    def __init__(self, embedding_model=None):
         self._model = embedding_model
         self._counting_tokenizer = None
         self._tokenizer_lock = threading.Lock()
         self._embedding_token_limit = None
+
+    @property
+    def model(self):
+        global _shared_embedding_model
+        if self._model is not None:
+            return self._model
+        with _embedding_model_lock:
+            if _shared_embedding_model is None:
+                _shared_embedding_model = TextEmbedding(
+                    model_name=config.EMBEDDING_MODEL, cache_dir=_EMBEDDING_CACHE_DIR,
+                )
+            return _shared_embedding_model
 
     def _ensure_counting_tokenizer(self):
         if self._counting_tokenizer is not None:
@@ -36,7 +51,7 @@ class FastEmbedEmbeddingFunction(embedding_functions.EmbeddingFunction):
             if self._counting_tokenizer is not None:
                 return
             from tokenizers import Tokenizer
-            model = self._model.model
+            model = self.model.model
             if model.tokenizer is None:
                 model.load_onnx_model()
             source = model.tokenizer
@@ -60,7 +75,7 @@ class FastEmbedEmbeddingFunction(embedding_functions.EmbeddingFunction):
 
     def __call__(self, input):
         logger.debug("Chroma embedding 开始：documents=%d", len(input))
-        embeddings = list(self._model.embed(input))
+        embeddings = list(self.model.embed(input))
         logger.debug("Chroma embedding 完成：documents=%d dimensions=%d",
                     len(embeddings), len(embeddings[0]) if embeddings else 0)
         return embeddings
@@ -82,9 +97,12 @@ _INTERNAL_COLLECTIONS = {_ABAO_MEMORY_COLLECTION}
 
 
 class ChromaDBMain:
+    @cached_property
+    def embedding_model(self):
+        return self.embed_fn.model
+
     def __init__(self, collection_name=config.CHROMA_COLLECTION_NAME, *, existing_only=False, internal=False, get_or_create=False):
         global _shared_chroma_client
-        global _shared_embedding_model
         if collection_name in _INTERNAL_COLLECTIONS and not internal:
             raise ValueError("内部集合不可通过公共接口访问")
         self.collection_name = collection_name
@@ -102,20 +120,7 @@ class ChromaDBMain:
                 logger.debug("Chroma client 初始化完成：path=%s", config.CHROMA_PERSIST_DIR)
         self.client = _shared_chroma_client
 
-        # 加载 embedding 模型
-        if _shared_embedding_model is not None:
-            self.embedding_model = _shared_embedding_model
-        else:
-            os.makedirs(config.EMBEDDING_CACHE_DIR, exist_ok=True)
-            logger.debug("Embedding 模型加载开始：model=%s cache_dir=%s",
-                        config.EMBEDDING_MODEL, config.EMBEDDING_CACHE_DIR)
-            self.embedding_model = TextEmbedding(
-                model_name=config.EMBEDDING_MODEL,
-                cache_dir=config.EMBEDDING_CACHE_DIR,
-            )
-            _shared_embedding_model = self.embedding_model
-            logger.debug("Embedding 模型加载完成：model=%s", config.EMBEDDING_MODEL)
-        self.embed_fn = FastEmbedEmbeddingFunction(self.embedding_model)
+        self.embed_fn = FastEmbedEmbeddingFunction()
 
         if existing_only:
             self.collection = self.client.get_collection(

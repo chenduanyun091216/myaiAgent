@@ -90,12 +90,14 @@ class FileStorageService:
         except ValueError:
             pass
         else:
-            docker_volume_roots = {
+            installation_roots = {
+                PROJECT_ROOT / ".myai-state" / "files",
+                PROJECT_ROOT / ".myai-state" / "local-test" / "app" / "files",
                 (PROJECT_ROOT / "data" / "jxai-files").resolve(),
                 (PROJECT_ROOT / "jxai-files").resolve(),
             }
-            if self.root not in docker_volume_roots:
-                raise FileStorageError("文件存储目录必须位于项目目录之外")
+            if self.root not in installation_roots:
+                raise FileStorageError("请选择项目外的附件目录或安装默认的私有附件目录")
 
     def init_table(self):
         if not self.mysql_client.ensure_table_exists(StoredFile, FileGroup, FileGroupMember):

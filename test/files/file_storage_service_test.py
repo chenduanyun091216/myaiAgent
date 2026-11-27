@@ -150,6 +150,10 @@ class FileStorageServiceTest(unittest.TestCase):
             self.assertEqual(item["download_url"], f"/jxai/apijson/files/{item['file_id']}/download")
             self.assertTrue((Path(directory) / item["sha256"][:2] / item["sha256"][2:4] / item["sha256"]).is_file())
 
+    def test_fresh_install_private_directory_is_allowed(self):
+        root = Path(__file__).resolve().parents[2] / ".myai-state" / "files"
+        self.assertEqual(FileStorageService(MemoryDatabase(), root).root, root)
+
     def test_project_directory_is_rejected_as_storage_root(self):
         with self.assertRaises(FileStorageError):
             FileStorageService(MemoryDatabase(), Path(__file__).resolve().parents[2] / "file-storage-test")

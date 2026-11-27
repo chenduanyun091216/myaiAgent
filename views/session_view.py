@@ -26,13 +26,13 @@ from models.chat.attachments import build_chat_model_history, resolve_attachment
 from models.chat.sse import encode_json_event
 from models.chat.turn_state import append_user_turn, complete_non_stream_turn, save_user_turn
 from models.chat.response import build_chat_response_data, build_result_presentation
-from models.chat.summarization import schedule_session_summary
+from models.chat.summarization import SESSION_SUMMARIZE_ROUNDS, schedule_session_summary
 from models.chat.generation import (
     generate_chat_answer,
     prepare_stream_generation,
     stream_llm_answer,
 )
-from models.chat.modes import resolve_request_modes
+from models.chat.modes import DEFAULT_CHAT_MODE, resolve_request_modes
 from models.chat.search_outcome import (
     GENERAL_ANSWER_UNAVAILABLE_MESSAGE,
     SEARCH_UNAVAILABLE_MESSAGE,
@@ -58,7 +58,7 @@ from models.wichat.quote_context import aquoted_message_context as quoted_messag
 from models.wichat.async_memory import run_memory_operation
 from models.wichat.memory import AbaoMemoryService
 from models.wichat.memory_judge import capture_judged_memory
-from config import ENV, chat_model_options, config
+from config import config
 from utils.request_validator import RequestValidator
 from utils.manager_auth import aapproved_manager_user_from_token, manager_user_has_permission
 from utils.chat_embed_auth import EmbedAccess
@@ -316,7 +316,7 @@ def _chat_client_factory(data):
 
 
 def _turn_mode(data):
-    return resolve_request_modes(data, default_mode=config.CHAT_ROUTER_DEFAULT_MODE,
+    return resolve_request_modes(data, default_mode=DEFAULT_CHAT_MODE,
                                  default_sql_mode="agent_nl2sql")[0]
 
 
@@ -664,7 +664,7 @@ async def session_chat(request: Request, background_tasks: BackgroundTasks = Non
             **presentation,
         },
         namecode,
-        summarize_rounds=0 if manager_user or embed_access else getattr(config, 'SESSION_SUMMARIZE_ROUNDS', 10),
+        summarize_rounds=0 if manager_user or embed_access else SESSION_SUMMARIZE_ROUNDS,
         run_in_threadpool=call_service,
         schedule_summary=schedule_session_summary,
     )
@@ -854,7 +854,7 @@ async def session_chat_stream(request: Request):
         messages, name_code, temperature, top_p = await prepare_stream_generation(
             ss, messages, has_attachment_context, manager_user, data,
             default_name_code=DEFAULT_NAME_CODE,
-            default_mode=config.CHAT_ROUTER_DEFAULT_MODE,
+            default_mode=DEFAULT_CHAT_MODE,
             default_sql_mode="agent_nl2sql",
             add_attachment_policy=_add_attachment_policy,
             load_template=_load_chat_template,

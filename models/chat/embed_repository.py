@@ -8,9 +8,8 @@ from sqlalchemy import BigInteger, Index, Integer, String, Text, delete, func, s
 from sqlalchemy.dialects.mysql import LONGTEXT
 from sqlalchemy.orm import Mapped, mapped_column
 
-from config import config
 from models.chat.async_sessions import AsyncSessionService
-from models.chat.repository import ContextHistory, write_session_mode
+from models.chat.repository import MAX_SESSION_MESSAGES, ContextHistory, write_session_mode
 from models.storage.database import Base, get_async_database, get_database, identifier_type, insert_missing
 
 _JSON = Text().with_variant(LONGTEXT(), 'mysql')
@@ -80,7 +79,7 @@ class EmbedHistory:
             db.add(EmbedChatMessage(session_id=session_id,
                                     payload_json=json.dumps(message, ensure_ascii=False)))
             context.append(message)
-            row.context_json = json.dumps(context[-config.MAX_SESSION_MESSAGES:], ensure_ascii=False)
+            row.context_json = json.dumps(context[-MAX_SESSION_MESSAGES:], ensure_ascii=False)
             row.updated_at = time.time_ns() // 1_000_000
             row.revision = uuid.uuid4().hex
 

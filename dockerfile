@@ -6,6 +6,8 @@ ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     PYTHONFAULTHANDLER=1 \
     PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONPATH=/app \
+    CHROMA_PRODUCT_TELEMETRY_IMPL=client.chroma_telemetry.DisabledProductTelemetry \
     ANONYMIZED_TELEMETRY=false \
     MALLOC_ARENA_MAX=2 \
     MALLOC_TRIM_THRESHOLD_=131072
@@ -16,7 +18,8 @@ COPY requirements.txt ./requirements.txt
 RUN cmp -s requirements.txt /opt/myai-deps/requirements.txt || \
     { echo "requirements.txt 与依赖镜像不一致，请先重建依赖镜像并通过 DEPS_IMAGE 指定。" >&2; exit 1; }
 
-COPY --chown=1001:1001 run.py wsgi.py config.py gunicorn.conf.py ./
+COPY --chown=1001:1001 run.py wsgi.py gunicorn.conf.py ./
+COPY --from=production_config --chown=1001:1001 config.py ./config.py
 COPY --chown=1001:1001 runtime/ ./runtime/
 COPY --chown=1001:1001 scripts/init_database.py ./scripts/init_database.py
 COPY --chown=1001:1001 client/ ./client/

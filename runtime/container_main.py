@@ -8,7 +8,8 @@ import sys
 import time
 from urllib.request import urlopen
 
-from config import config, validate_install_configuration
+from config import config
+from runtime.install_configuration import validate_install_configuration
 
 
 def _start(command, env=None):

@@ -15,6 +15,8 @@ from models.exceptions import InvalidRequestException
 
 logger = logging.getLogger(__name__)
 
+CHAT_ROUTER_CONFIG_KEY = "myai:chat:router:config"
+
 _STRUCTURED_QUERY_RE = re.compile(
     r"多少|几(?:个|人|次|条|项|名|家)|数量|总数|统计|名单|清单|明细|记录|"
     r"排名|排行|占比|比例|平均|最大|最小|最高|最低|金额|费用|工资|薪资|余额|"
@@ -72,7 +74,7 @@ def get_chat_config():
     now = time.time()
     if _config_cache["cfg"] is not None and now - _config_cache["ts"] < _CONFIG_TTL:
         return _config_cache["cfg"]
-    stored = load_setting(config.CHAT_ROUTER_CONFIG_KEY)
+    stored = load_setting(CHAT_ROUTER_CONFIG_KEY)
     cfg = _merge_chat_config(stored)
     _config_cache["cfg"] = cfg
     _config_cache["ts"] = now
@@ -122,7 +124,7 @@ def update_chat_config(patch, *, config_reader=None, redis_getter=None):
     if not isinstance(patch, dict):
         raise InvalidRequestException("配置必须是 JSON 对象")
     current = (config_reader or get_chat_config)()
-    merged = save_setting(config.CHAT_ROUTER_CONFIG_KEY, patch,
+    merged = save_setting(CHAT_ROUTER_CONFIG_KEY, patch,
                           redis_getter or get_redis, defaults=current, normalize=_normalize_chat_config)
     _invalidate_chat_config_cache()
     return merged

@@ -1,25 +1,48 @@
 # 独立安装与配置
 
-当前文档用于 MyAIAgent 隔离验收。完整发布条件见[验收记录](validation.md)。
-
 ## 本地安装
 
-1. 准备独立的 MySQL 空 Schema 和 MyAIAgent 专用账号，并部署独立 Redis。MyAIAgent 负责系统表初始化。应用会检查系统库归属，并记录安装结构版本。
-2. 将 [.env.example](../../.env.example) 中的参数填入本地 `.env`。分别生成浏览器接口 AES 密钥、会话签名密钥和配置静态加密主密钥。使用不同的随机值并保存至安装者控制的凭据库。
-3. 安装 Python 3.12 依赖并使用本机命令创建首位管理员。命令会提示用户名和初始密码。
+从[首次安装与第一条对话](../../README.md)开始。启动器读取项目根目录的私有 `.env`，已导出的环境变量优先。全新安装默认使用生产配置和回环地址。已有测试安装保留原来的测试密钥、附件目录和端口；再次初始化不会重置已有管理员。源码包使用 RapidOCR 安装包自带的 OCR 权重；需要替换模型时可提供完整的 `OCRmodels/`。嵌入模型在首次使用向量功能时加载。
 
-   ```sh
-   uv venv --python 3.12 .venv
-   uv pip install --python .venv/bin/python -r requirements.txt
-   set -a
-   . ./.env
-   set +a
-   PYTHONPATH=. .venv/bin/python scripts/init_database.py
-   ./start.sh
-   ```
+## 生产容器
 
-4. 打开 [本地管理台](http://127.0.0.1:28091/myai/manager)。默认监听回环地址，WiChat、A宝和公开注册默认关闭。端口冲突由监听进程报错，启动脚本不会终止其他服务。
-5. 本地状态默认记录在项目下的 `.myai-state/`，包含附件、工作流产物、Chroma 与日志，可按示例配置分别指定目录。
+在解压后的源码根目录运行 `./build_docker.sh`。首次构建可回车使用 `latest`，按目标服务器选择 amd64 或 arm64，选择更新依赖基础镜像；仅在需要迁移镜像时选择导出。脚本只把生产配置交给 Docker。准备独立的 MySQL 空库和 Redis。部署文件中的数据库与 Redis 主机须能从应用容器访问；若它们也运行在 Docker 中，可将三个容器加入同一个用户自定义网络，通过容器名连接。将生产变量从部署环境导出，参照 [环境变量清单](../../.env.example) 用 `-e` 传入。启动脚本会把传入的 Docker 选项交给 `docker run` 并设置生产模式。
+
+```sh
+./run_docker.sh \
+  -e MYAI_MYSQL_HOST -e MYAI_MYSQL_PORT -e MYAI_MYSQL_USER \
+  -e MYAI_MYSQL_PASSWORD -e MYAI_MYSQL_DATABASE \
+  -e MYAI_REDIS_HOST -e MYAI_REDIS_PORT -e MYAI_REDIS_PASSWORD -e MYAI_REDIS_DB \
+  -e MYAI_COOKIE_AES_KEY -e MYAI_MANAGER_SESSION_SECRET -e MYAI_CONFIG_MASTER_KEY
+```
+
+也可从 `.env.example` 复制一份权限为 0600 的生产配置文件，填入 MySQL、Redis 连接参数，并按文件内的命令分别生成三项密钥。使用自定义标签、同一 Docker 网络和环境文件时，例如：
+
+```sh
+MYAI_IMAGE_TAG=release ./run_docker.sh --network myai-net --env-file /path/to/production.env
+docker inspect --format '{{.State.Health.Status}}' myaiagent-app
+docker exec myaiagent-app python -m runtime.container_main --readinesscheck
+```
+
+将 `release` 和 `myai-net` 替换为实际构建标签和已有网络名。健康状态达到 `healthy`，且就绪命令退出码为 0，说明应用、MySQL 和 Redis 均可用。在 Apple Silicon 上验证 AMD64 镜像时，可向启动脚本传入 `--platform linux/amd64`。这种方式使用指令仿真，耗时不宜用于原生 x86 服务器容量估算。
+
+容器启动并就绪后，在部署主机执行以下命令，按提示创建首位管理员，然后打开 [管理台](http://127.0.0.1:28091/myai/manager)。容器内的模型地址从容器自身解析；Docker Desktop 连接宿主机 Ollama 时使用 `http://host.docker.internal:11434/v1`，并确保该服务允许容器访问。使用新版本的 OCR 镜像时，构建菜单选择「更新依赖基础镜像」。
+
+```sh
+docker exec -it myaiagent-app python -m scripts.init_database
+```
+
+### 多 worker 部署
+
+单容器默认运行一个 Web worker。需要两个 Web worker 时，在生产环境文件中增加 `MYAI_GUNICORN_WORKERS=2`，然后按上文启动。容器入口会初始化系统库并启动容器内的 Chroma 服务、独立调度与后台任务进程，再启动 Gunicorn。多个 Web worker 共用平台 MySQL、Redis 和持久化目录。容器入口会将内部 Chroma 地址传给各进程。
+
+```sh
+docker exec myaiagent-app python -m runtime.container_main --readinesscheck
+docker top myaiagent-app
+docker restart --timeout 60 myaiagent-app
+```
+
+重启会中断正在执行的请求。待就绪检查再次返回 0 后，用原管理员登录，检查已保存的模型连接和已完成的会话，再发送下一条消息。重建容器时继续使用同一系统库、数据卷及原密钥。
 
 ## 系统配置
 
