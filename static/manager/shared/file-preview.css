@@ -1,0 +1,71 @@
+.manager-file-preview:not([open]) { display:none; }
+.manager-file-preview[open] { display:flex; flex-direction:column; }
+.manager-file-preview { box-sizing:border-box; width:min(1000px,calc(100vw - 32px)); height:min(68vh,680px,calc(100vh - 48px)); max-height:calc(100vh - 48px); padding:16px; border:1px solid var(--line,#dbe5ed); border-radius:12px; background:var(--panel,#fff); color:var(--text,#24334a); box-shadow:0 20px 70px #111c3d40; opacity:1; transform:translateY(0) scale(1); transform-origin:center; transition:opacity 360ms ease,transform 360ms cubic-bezier(.22,1,.36,1); }
+.manager-file-preview.is-opening,.manager-file-preview.is-closing { opacity:0; transform:translateY(8px) scale(.985); }
+.manager-file-preview.is-closing { pointer-events:none; }
+.manager-file-preview::backdrop { background-color:#0b183d80; transition:background-color 360ms ease; }
+.manager-file-preview:is(.is-opening,.is-closing)::backdrop { background-color:transparent; }
+.manager-file-preview > header { display:flex; flex:none; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.manager-file-preview > header h3 { min-width:0; margin:0; font-size:14px; overflow-wrap:anywhere; }
+.manager-file-preview > header button { flex:none; width:28px; height:28px; padding:0; border:1px solid var(--line,#dbe5ed); border-radius:7px; background:var(--panel,#fff); color:inherit; font-size:20px; cursor:pointer; }
+.manager-file-preview-body { flex:1; min-height:0; overflow:auto; max-height:none; }
+.manager-file-preview-office-hint { flex:none; margin:0 0 12px; color:#dc2626; font-size:12px; line-height:1.6; overflow-wrap:anywhere; }
+.manager-file-preview-office-hint:not([hidden]) + .manager-file-preview-body { max-height:calc(100vh - 240px); }
+.manager-file-preview-body > img { display:block; max-width:100%; max-height:100%; margin:auto; object-fit:contain; }
+.manager-file-preview[data-preview-type="image"] .manager-file-preview-body { display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.manager-file-preview[data-preview-type="image"] .manager-file-preview-body > img { flex:none; }
+.manager-file-preview-body > video { display:block; width:100%; max-height:100%; background:#000; }
+.manager-file-preview-body > audio { width:100%; }
+.manager-file-preview-body > iframe { width:100%; height:calc(100vh - 180px); border:0; }
+.manager-file-preview[data-pdf-preview="true"][open] { height:min(900px,calc(100vh - 48px)); }
+.manager-file-preview[data-pdf-preview="true"] .manager-file-preview-body { flex:1; min-height:0; max-height:none; overflow:hidden; }
+.manager-file-preview[data-pdf-preview="true"] .manager-file-preview-body > iframe { display:block; width:100%; height:100%; min-height:0; flex:1; }
+.manager-file-preview-actions { display:flex; flex:none; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; }
+.manager-file-preview-actions > [hidden], .manager-file-preview-actions > [role="status"]:empty { display:none; }
+.manager-file-preview-actions > :is(a, button):not([hidden]) { display:inline-flex; flex:none; align-self:flex-start; box-sizing:border-box; align-items:center; justify-content:center; min-height:28px; padding:4px 12px; border:1px solid #c7d7f5; border-radius:999px; background:linear-gradient(135deg,#eef4ff,#dfe9fc); color:#365d9d; font-family:inherit; box-shadow:0 3px 8px #5276b812; font-size:12px; font-weight:600; line-height:18px; text-decoration:none; cursor:pointer; transition:background .15s,border-color .15s,box-shadow .15s; }
+.manager-file-preview-actions > :is(a, button):hover { background:linear-gradient(135deg,#e2ecff,#ceddf8); border-color:#a7bfeb; color:#294d88; box-shadow:0 4px 10px #5276b81f; }
+.manager-file-preview-actions > :is(a, button):focus-visible { outline:2px solid #6388c7; outline-offset:3px; }
+.manager-file-preview-actions > :is(a, button):active { background:#ceddf8; box-shadow:none; }
+.manager-file-preview-error { color:var(--muted,#60728f); font-size:12px; }
+.manager-file-preview {
+    --panel: var(--file-preview-base-panel, #fff);
+    --text: var(--file-preview-base-text, #24334a);
+    --muted: var(--file-preview-base-muted, #60728f);
+    --line: var(--file-preview-base-line, #dbe5ed);
+    --brand: var(--file-preview-base-brand, #168b80);
+}
+body:has(#shell[data-theme="midnight"]) .manager-file-preview {
+    --panel: #172237;
+    --text: var(--midnight-control-text);
+    --muted: var(--manager-dropdown-muted);
+    --line: var(--midnight-panel-line);
+    --brand: var(--manager-dropdown-accent);
+    --file-preview-code-surface: #0f192b;
+}
+body:has(#shell[data-theme="midnight"]) .manager-file-preview-body :is(.file-code-preview, .markdown-preview, .markdown-preview pre) {
+    background: var(--file-preview-code-surface);
+}
+body:has(#shell[data-theme="midnight"]) .manager-file-preview-body pre > code {
+    background: transparent;
+    color: inherit;
+}
+body:has(#shell[data-theme="midnight"]) .manager-file-preview-body .markdown-preview :is(h1, h2, th, td, hr) { border-color: var(--line); }
+body:has(#shell[data-theme="midnight"]) .manager-file-preview-body .markdown-preview a { color: var(--brand); }
+body:has(#shell[data-theme="midnight"]) .manager-file-preview-body .markdown-preview blockquote { border-color: var(--brand); color: var(--muted); }
+body:has(#shell[data-theme="midnight"]) .manager-file-preview-body ::selection { background: color-mix(in srgb, var(--brand) 28%, transparent); }
+body:has(#shell[data-theme="midnight"]) .manager-file-preview-office-hint { color: #ff8f9e; }
+body:has(#shell[data-theme="midnight"]) .manager-file-preview :is(header button, .manager-file-preview-actions > a, .manager-file-preview-actions > button):not([hidden]) {
+    color: var(--midnight-control-text);
+    border-color: var(--midnight-control-line);
+    background: var(--midnight-control);
+    box-shadow: none;
+}
+body:has(#shell[data-theme="midnight"]) .manager-file-preview :is(header button, .manager-file-preview-actions > a, .manager-file-preview-actions > button):hover {
+    background: var(--midnight-control-hover);
+}
+body:has(#shell[data-theme="midnight"]) .manager-file-preview :is(header button, .manager-file-preview-actions > a, .manager-file-preview-actions > button):focus-visible {
+    outline: 1px solid var(--brand);
+    outline-offset: 2px;
+}
+@media(max-width:600px) { .manager-file-preview { padding:12px; width:calc(100vw - 24px); height:calc(100vh - 48px); } }
+@media(prefers-reduced-motion:reduce) { .manager-file-preview,.manager-file-preview::backdrop { transition:none; } }

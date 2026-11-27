@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>JXAI 嵌入测试</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; background: #f3f7f7; color: #192b31; font: 14px/1.5 system-ui, sans-serif; }
+    main { max-width: 1440px; margin-inline: auto; }
+    h1 { margin: 0 0 8px; font-size: 20px; }
+    form { display: grid; gap: 8px; }
+    textarea, button, select { border: 1px solid #bfcfce; border-radius: 8px; background: white; color: inherit; font: inherit; }
+    textarea { width: 100%; padding: 8px; resize: vertical; }
+    button, select { min-height: 36px; padding: 5px 12px; }
+    button { background: #0a6965; border-color: #0a6965; color: white; cursor: pointer; }
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .origin { margin: 0 0 12px; overflow-wrap: anywhere; }
+    #status { color: #9c2428; }
+    iframe { width: 100%; height: max(360px, calc(100dvh - 200px)); border: 1px solid #bfcfce; border-radius: 10px; background: white; margin: 12px auto 0; }
+    iframe:not([hidden]) { display: block; }
+    iframe.narrow { width: min(390px, 100%); height: 700px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>JXAI 嵌入测试</h1>
+    <p class="origin">宿主站点地址 <code id="origin"></code></p>
+    <form id="preview-form" autocomplete="off">
+      <label for="embed-url">嵌入链接</label>
+      <textarea id="embed-url" rows="2" required spellcheck="false"
+        placeholder="http://172.20.10.3:28081/jxai/chat-embed/110017?namecode=xujun&amp;theam=ocean&amp;bda-req-spell=有效凭据"></textarea>
+      <div class="controls">
+        <button type="submit">加载 iframe</button>
+        <label>预览尺寸
+          <select id="size">
+            <option value="auto">自适应宽度</option>
+            <option value="narrow">窄屏 390 × 700</option>
+          </select>
+        </label>
+        <span id="status" role="status"></span>
+      </div>
+    </form>
+    <iframe id="preview" title="JXAI 智能对话预览" referrerpolicy="no-referrer" hidden></iframe>
+  </main>
+  <script>
+    const frame = document.getElementById('preview');
+    const input = document.getElementById('embed-url');
+    const status = document.getElementById('status');
+    document.getElementById('origin').textContent = location.origin === 'null'
+      ? '请通过本地 HTTP 服务打开测试页'
+      : location.origin;
+
+    document.getElementById('size').addEventListener('change', event => {
+      frame.classList.toggle('narrow', event.target.value === 'narrow');
+    });
+
+    document.getElementById('preview-form').addEventListener('submit', event => {
+      event.preventDefault();
+      status.textContent = '';
+      try {
+        const url = new URL(input.value.trim());
+        if (!['http:', 'https:'].includes(url.protocol)
+            || !/^\/jxai\/chat-embed\/[A-Za-z0-9][A-Za-z0-9_-]{0,39}\/?$/.test(url.pathname)
+            || !url.searchParams.get('namecode') || !url.searchParams.get('bda-req-spell')) {
+          throw new Error('Invalid embed URL');
+        }
+        frame.src = url.href;
+        frame.hidden = false;
+      } catch {
+        status.textContent = '请粘贴带 namecode 和 bda-req-spell 的完整嵌入链接。';
+      }
+    });
+  </script>
+</body>
+</html>

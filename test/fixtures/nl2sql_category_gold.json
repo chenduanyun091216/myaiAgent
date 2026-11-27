@@ -1,0 +1,55 @@
+{
+  "mysql_setup": [
+    "CREATE TABLE IF NOT EXISTS roster (item INT PRIMARY KEY COMMENT '员工标识', edu VARCHAR(30) COMMENT '现学历', degree_title VARCHAR(30) COMMENT '现学位', entry_edu VARCHAR(30) COMMENT '入职学历') COMMENT='全省员工名册'",
+    "INSERT IGNORE INTO roster VALUES (1,'博士研究生毕业','工学博士','硕士'),(2,'博士生学历','工学博士','本科'),(3,'硕士','工学博士','博士'),(4,'非博士','无','本科'),(5,'曾为博士学历（已撤销）','无','博士'),(6,'博士','无','硕士')",
+    "CREATE TABLE IF NOT EXISTS sites (site INT PRIMARY KEY COMMENT '站点标识', zone_no INT COMMENT '区号') COMMENT='质检站点'",
+    "CREATE TABLE IF NOT EXISTS checks_log (item INT PRIMARY KEY COMMENT '检测记录标识', site INT COMMENT '所属站点', verdict VARCHAR(30) COMMENT '当前检测结论', cycle INT COMMENT '检测年份', FOREIGN KEY (site) REFERENCES sites(site)) COMMENT='质检记录'",
+    "INSERT IGNORE INTO sites VALUES (1,9),(2,3)",
+    "INSERT IGNORE INTO checks_log VALUES (11,1,'达标',2025),(12,1,'复核达标',2025),(13,1,'未达标',2025),(14,1,'历史达标已失效',2025),(15,2,'达标',2025),(16,1,'达标',2024)"
+  ],
+  "cases": [
+    {
+      "domain": "education",
+      "question": "全省有几个博士学历员工，列一下员工标识。",
+      "document": "全省员工当前博士学历按员工名册的现学历统计，学位和入职学历分别登记。",
+      "gold_sql": "SELECT item FROM roster WHERE edu IN ('博士研究生毕业','博士生学历','博士')",
+      "include": [
+        1,
+        2,
+        6
+      ],
+      "exclude": [
+        3,
+        4,
+        5
+      ],
+      "bad_predicates": [
+        "edu IN ('博士')",
+        "edu LIKE '%博士%'",
+        "edu='博士' AND degree_title='博士' AND entry_edu='博士'",
+        "edu LIKE '%博士%' OR degree_title LIKE '%博士%' OR entry_edu LIKE '%博士%'",
+        "edu LIKE '%博士%' AND degree_title LIKE '%博士%' AND entry_edu LIKE '%博士%'"
+      ]
+    },
+    {
+      "domain": "quality",
+      "question": "9号区的质检站点在2025年有多少条当前达标的检测记录？列出检测记录标识。",
+      "document": "质检记录的达标认定以检测年份内该站点的当前有效检测结论为准。",
+      "gold_sql": "SELECT c.item FROM checks_log c JOIN sites s ON s.site=c.site WHERE s.zone_no=9 AND c.cycle=2025 AND c.verdict IN ('达标','复核达标')",
+      "include": [
+        11,
+        12
+      ],
+      "exclude": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "bad_predicates": [
+        "c.verdict IN ('达标')",
+        "c.verdict LIKE '%达标%'"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" role="img" aria-labelledby="title desc">
+  <title id="title">JXAI 管理台 · 文字动效版</title>
+  <desc id="desc">带有轻微呼吸和流动底线动效的 JXAI 管理台文字标识</desc>
+  <text class="brand-wordmark" x="60" y="50" fill="#f5fffd" font-family="Avenir Next, Futura, Inter, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="1.6">JXAI</text>
+  <text class="brand-wordmark" x="149" y="50" fill="#f5fffd" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif" font-size="30" font-weight="800" letter-spacing="0">管理台</text>
+  <path class="brand-track" d="M59 59H241" fill="none" stroke="#72ded2" stroke-opacity=".34" stroke-width="1" stroke-linecap="round" stroke-dasharray="1 10"/>
+  <style>
+    .brand-wordmark { animation: brand-wordmark 5.8s ease-in-out infinite; }
+    .brand-track { animation: brand-track 4.8s linear infinite; }
+    @keyframes brand-wordmark { 0%,100% { opacity: .92; } 50% { opacity: 1; } }
+    @keyframes brand-track { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -22; } }
+    @media (prefers-reduced-motion: reduce) { .brand-wordmark, .brand-track { animation: none; } .brand-wordmark { opacity: .96; } }
+  </style>
+</svg>

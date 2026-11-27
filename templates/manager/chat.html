@@ -1,0 +1,69 @@
+<section id="view-chat" class="view chat-view">
+  <div class="chat-workspace">
+    <aside class="chat-sidebar">
+      <div class="chat-sidebar-head">
+        <h3 class="chat-history-bubble">对话历史</h3>
+        <div class="chat-kicker">MyAIAgent ASSISTANT</div>
+      </div>
+      <button id="managerChatNew" class="chat-new">＋ 新建对话</button>
+      <div id="managerChatSessions" class="chat-session-list"></div>
+    </aside>
+    <div class="chat-main">
+      <header class="chat-main-head">
+        <div class="chat-title-wrap">
+          <h2 id="managerChatTitle">新对话</h2>
+          <p>Enter发送，Shift + Enter换行</p>
+        </div>
+      </header>
+      <div id="managerChatMessages" class="chat-messages"></div>
+      <div class="chat-composer">
+        <div class="chat-mode-bar">
+          <div id="managerChatMode" class="chat-mode">
+            <button class="active" data-mode="llm"><span>直接对话</span></button>
+            <button type="button" data-mode="search"><span>查询检索</span></button>
+            {% if not embedded_chat %}<button type="button" data-mode="agent"><span>Agent</span></button>{% endif %}
+            <label id="managerChatDatabaseSearchLabel" class="data-switch-label" hidden>
+              <span>数据库检索</span>
+              <input id="managerChatDatabaseSearch" type="checkbox" role="switch" autocomplete="off">
+              <i class="data-switch-control" aria-hidden="true"></i>
+            </label>
+          </div>
+          <div class="chat-mode-hint">
+            <span data-hint="direct">查询检索使用知识库和数据库数据！</span>
+            <span data-hint="knowledge">当前默认检索知识库，可以打开数据库检索从数据库获取数据！</span>
+            <span data-hint="database">从所选业务数据源中查询获准的数据。</span>
+          </div>
+          <div class="chat-send-controls">
+            <select id="managerChatSource" class="chat-model-select" aria-label="业务数据源" hidden>
+              <option value="">选择业务数据源</option>
+            </select>
+            <select id="managerChatAgentModel" class="chat-model-select" aria-label="Agent 模型" hidden>
+              <option value="">默认 Agent 模型</option>
+              {% for model, label in (manager_agent_models or {}).items() %}
+              <option value="{{ model }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+            <select id="managerChatModel" class="chat-model-select" aria-label="对话模型"
+                    {% if manager_chat_models %}title="选择对话模型"{% else %}disabled
+                    title="当前对话模型"{% endif %}>
+              {% if not manager_chat_models %}
+              <option value="">{{ manager_chat_default_model or '当前模型' }}</option>
+              {% else %}
+              {% if manager_chat_default_model not in manager_chat_models %}
+              <option value="">默认模型</option>
+              {% endif %}
+              {% for model, label in manager_chat_models.items() %}
+              <option value="{{ model }}"{% if model == manager_chat_default_model %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+              {% endif %}
+            </select>
+            <button id="managerChatSend" class="chat-send manager-composer-send">发送</button>
+          </div>
+        </div>
+        <div class="chat-compose-row">
+          <textarea id="managerChatInput" aria-label="输入问题" rows="1" placeholder="输入您的问题，直接对话直接调用原始模型，查询检索支持检索数据库和知识库……"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

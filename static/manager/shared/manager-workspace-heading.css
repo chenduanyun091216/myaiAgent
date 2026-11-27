@@ -1,0 +1,189 @@
+#shell .page-workspace-header {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 59px;
+  align-items: end;
+  gap: 18px;
+  margin: 0 0 8px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid rgba(8, 104, 95, .15);
+}
+
+#shell #view-app-config > .view-title {
+  z-index: 0;
+}
+
+/* Keep lifted template and application-config cards above the page heading stacking context. */
+#shell #view-template > .view-scroll,
+#shell #view-app-config > .view-scroll {
+  z-index: 3;
+}
+
+#shell .page-workspace-heading {
+  display: grid;
+  min-width: 260px;
+  grid-template-rows: 10px 3px 28px 2px 16px;
+}
+
+#shell .page-workspace-eyebrow {
+  display: block;
+  grid-row: 1;
+  margin: 0;
+  color: #0b8278;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  line-height: 12px;
+  white-space: nowrap;
+}
+
+#shell .page-workspace-titleline {
+  display: flex;
+  min-width: 0;
+  grid-row: 3;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+#shell .page-workspace-titleline h2 {
+  flex: none;
+  margin: 0;
+  font-size: 19px;
+  line-height: 28px;
+}
+
+#shell .page-workspace-title-icon {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+  margin-right: -4px;
+  color: #087b72;
+}
+
+#shell .page-workspace-title-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+
+#shell[data-theme="midnight"] .page-workspace-title-icon {
+  color: #76d4c5;
+}
+
+#shell .page-workspace-header .current-collection {
+  gap: 3px;
+  padding: 3px 7px;
+  font-size: 11px;
+  line-height: 1.1;
+}
+
+#shell .page-workspace-header .current-collection strong {
+  font-size: 11px;
+}
+
+#shell .page-workspace-header .current-collection-owner {
+  font-size: 11px;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+#shell .page-workspace-heading p {
+  grid-row: 5;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#shell .page-workspace-header > :not(.page-workspace-heading) {
+  align-self: end;
+  margin: 0;
+}
+
+#shell #view-template > .page-workspace-header {
+  grid-template-rows: minmax(59px, auto);
+}
+
+#shell #view-template .page-workspace-heading {
+  grid-template-rows: 10px 3px 28px 2px auto;
+}
+
+#shell #view-template .page-workspace-heading p {
+  line-height: 1.6;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+#shell #view-vector.vector-view {
+  gap: 0;
+}
+
+#shell[data-theme="midnight"] .page-workspace-header {
+  border-bottom-color: #2d4260;
+}
+
+#shell[data-theme="midnight"] .page-workspace-eyebrow {
+  color: #76d4c5;
+}
+
+#shell #view-template > .view-scroll,
+#shell #view-app-config > .view-scroll,
+#shell #view-data-distribution > .view-scroll {
+  padding-top: 0;
+}
+
+#shell #view-app-config > .view-scroll > .app-config-grid {
+  padding-top: 0;
+}
+
+@media (max-width: 760px) {
+  #shell .page-workspace-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  #shell .page-workspace-heading {
+    display: block;
+    min-width: 0;
+  }
+
+  #shell .page-workspace-eyebrow {
+    margin-bottom: 6px;
+    line-height: normal;
+  }
+
+  #shell .page-workspace-titleline {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  #shell .page-workspace-titleline h2 {
+    line-height: 1.2;
+  }
+
+  #shell .page-workspace-heading p {
+    margin: 7px 0 0;
+    overflow: visible;
+    white-space: normal;
+  }
+
+  #shell .page-workspace-header > :not(.page-workspace-heading) {
+    align-self: flex-end;
+  }
+}

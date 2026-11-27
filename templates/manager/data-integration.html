@@ -1,0 +1,118 @@
+<section id="data-integration-panel" class="data-management-panel hidden">
+  <div class="data-distribution-layout data-integration-layout">
+    <article class="tool-card data-distribution-form-card">
+      <div class="data-card-heading">
+        <div class="data-management-title">
+          <span class="data-management-kicker">DATA INTEGRATION</span>
+          <h3><span>⇄</span>集成配置</h3>
+          <p class="hint">为源表和目标表分别选择业务数据源，再填写表名。</p>
+        </div>
+        <div><label>源数据源<select id="dataIntegrationSourceId"><option value="">请选择</option></select></label><label>目标数据源<select id="dataIntegrationTargetId"><option value="">请选择</option></select></label></div>
+      </div>
+      <div class="form-grid">
+        <div class="full data-inline-field">
+          <label for="dataIntegrationName">策略名称（可选）</label>
+          <input id="dataIntegrationName" placeholder="例如：书目库同步">
+        </div>
+        <div class="full data-inline-field">
+          <label for="dataIntegrationSourceTable">源表</label>
+          <input id="dataIntegrationSourceTable" placeholder="例如：业务表或模式.表名">
+        </div>
+        <div class="full data-inline-field">
+          <label for="dataIntegrationTargetTable">目标表</label>
+          <input id="dataIntegrationTargetTable" placeholder="例如：业务表或模式.表名">
+        </div>
+        <div class="full">
+          <label for="dataIntegrationSourceWhere">源表过滤SQL条件（可选）</label>
+          <textarea id="dataIntegrationSourceWhere" rows="3" placeholder="例如：updated_at >= '2026-09-01' AND status = 1
+只输入条件，不必写WHERE"></textarea>
+        </div>
+        <div class="full data-delete-toggle-row">
+          <label class="data-switch-label">
+            <span>执行前删除目标表数据</span>
+            <input id="dataIntegrationDeleteBeforeWrite" type="checkbox">
+            <i class="data-switch-control" aria-hidden="true"></i>
+          </label>
+        </div>
+        <div id="dataIntegrationDeleteFields" class="full hidden">
+          <label for="dataIntegrationDeleteWhere">目标表删除SQL条件（可选）</label>
+          <textarea id="dataIntegrationDeleteWhere" rows="2" placeholder="留空表示删除目标表全部数据，请谨慎使用"></textarea>
+          <p class="config-note">删除条件需要使用目标数据库支持的SQL写法。</p>
+        </div>
+        <div class="full data-schedule-toggle-row">
+          <label class="data-switch-label">
+            <span>启用定时执行</span>
+            <input id="dataIntegrationEnabled" type="checkbox" checked>
+            <i class="data-switch-control" aria-hidden="true"></i>
+          </label>
+        </div>
+        <div id="dataIntegrationScheduleTypeField" class="data-schedule-field">
+          <label for="dataIntegrationScheduleType">调度方式</label>
+          <select id="dataIntegrationScheduleType">
+            <option value="polling">轮询</option>
+            <option value="daily">每天固定时间</option>
+            <option value="monthly">每月固定日期和时间</option>
+          </select>
+        </div>
+        <div id="dataIntegrationPollingField" class="data-schedule-field">
+          <label for="dataIntegrationPollInterval">轮询周期（分钟）</label>
+          <input id="dataIntegrationPollInterval" type="number" min="1" max="10080" value="60">
+        </div>
+        <div id="dataIntegrationMonthDayField" class="data-schedule-field hidden">
+          <label for="dataIntegrationMonthDay">每月执行日期</label>
+          <select id="dataIntegrationMonthDay">
+            {% for day in range(1, 32) %}<option value="{{ day }}">{{ day }}日</option>{% endfor %}
+          </select>
+          <p class="config-note">没有该日期的月份将跳过本次执行。</p>
+        </div>
+        <div id="dataIntegrationDailyField" class="data-schedule-field hidden">
+          <label id="dataIntegrationTimeLabel" for="dataIntegrationDailyTime">每天执行时间</label>
+          <div id="dataIntegrationTimePicker" class="data-time-picker">
+            <div class="data-time-control">
+              <input id="dataIntegrationDailyTime" type="text" value="02:00" readonly aria-label="每天执行时间">
+              <button id="dataIntegrationTimeToggle" type="button" class="data-time-toggle" aria-label="打开时间选择器" aria-expanded="false">⌄</button>
+            </div>
+            <div id="dataIntegrationTimeMenu" class="data-time-menu hidden" popover="manual" role="dialog" aria-label="选择执行时间">
+              <div class="data-time-menu-head"><span>选择时间</span><button id="dataIntegrationTimeClose" type="button" class="data-time-close" aria-label="关闭时间选择器">×</button></div>
+              <div class="data-time-columns">
+                <div class="data-time-column"><span class="data-time-label">小时</span><div id="dataIntegrationHourOptions" class="data-time-options"></div></div>
+                <div class="data-time-column"><span class="data-time-label">分钟</span><div id="dataIntegrationMinuteOptions" class="data-time-options"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="view-actions data-distribution-actions">
+        <button id="runDataIntegration" class="small-btn secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V8m0 0 4 4m-4-4-4 4M4 4h16"/></svg><span>立即抽取</span></button>
+        <button id="saveDataIntegration" class="small-btn secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4m8-4v4M4 9h16M5 4h14a1 1 0 0 1 1 1v14H4V5a1 1 0 0 1 1-1Zm7 8v3l2 1"/></svg><span>保存为定时策略</span></button>
+        <button id="cancelDataIntegrationEdit" class="small-btn secondary hidden">取消编辑</button>
+      </div>
+      <div id="dataIntegrationProgress" class="data-action-progress hidden" role="status" aria-live="polite" aria-busy="false">
+        <span class="data-action-progress-spinner" aria-hidden="true"></span>
+        <span class="data-action-progress-label">正在处理…</span>
+        <span class="data-action-progress-time">0.0秒</span>
+      </div>
+      <pre id="dataIntegrationResult" class="result-box">等待执行…</pre>
+    </article>
+
+    <article class="panel data-distribution-strategies-card">
+      <div class="data-card-heading">
+        <div>
+          <h3>定时集成策略</h3>
+          <p class="hint">轮询按周期执行；重复执行时，有主键的目标表按主键更新或插入。</p>
+        </div>
+        <span id="dataIntegrationStrategyCount" class="data-strategy-count">0条</span>
+      </div>
+      <div class="data-distribution-table-wrap">
+        <table>
+          <thead>
+            <tr><th>策略</th><th>来源 / 目标</th><th>筛选条件</th><th>周期</th><th>最近执行</th><th>下次执行</th><th>操作</th></tr>
+          </thead>
+          <tbody id="dataIntegrationStrategyRows">
+            <tr><td colspan="7" class="data-table-empty">正在读取策略…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+</section>

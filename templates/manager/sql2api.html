@@ -1,0 +1,28 @@
+<section id="data-sql2api-panel" class="data-management-panel hidden" aria-label="sql2api工作区">
+  <div class="s2a-workspace tool-card">
+    <aside class="s2a-directory"><header><strong>接口目录</strong><span id="s2a-count">0个接口</span></header><div class="s2a-directory-tools"><button type="button" class="small-btn secondary" id="s2a-add-folder" aria-label="新建目录" title="新建目录"><svg class="s2a-add-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><input id="s2a-search" aria-label="搜索接口" placeholder="搜索接口"></div><div id="s2a-tree" class="s2a-tree"></div><footer>选择目录后，可在目录内新建接口。</footer></aside>
+    <main class="s2a-main"><div id="s2a-readonly" class="s2a-note hidden" role="status"></div><div class="s2a-config"><input id="s2a-db" type="hidden" value="mysql"><label>业务数据源<select id="s2a-data_source_id"><option value="">请选择已授权的 MySQL 数据源</option></select></label><label>接口名称<input id="s2a-name" maxlength="100" value=""></label><label>请求方式<select id="s2a-method"><option>GET</option><option selected>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></label><label class="s2a-path">路由（草稿）<span><span id="s2a-prefix">/myai/apijson/sql2api/</span><input id="s2a-path" value="" aria-label="接口路由" placeholder="/接口路由"></span></label></div>
+      <div class="s2a-editor-heading"><strong>SQL编辑器</strong><button type="button" id="s2a-detect" class="small-btn secondary"><svg class="manager-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6v6l-2 2 2 2v6h2M16 4h2v6l2 2-2 2v6h-2M10 10h4m-4 4h4"/></svg><span>识别入参</span></button></div><div class="s2a-resizable" id="s2a-split-area"><section class="s2a-sql-pane"><div class="s2a-editor"><pre id="s2a-lines" aria-hidden="true"></pre><div class="s2a-code"><div id="s2a-completions" role="listbox" aria-label="SQL代码提示" hidden></div><pre id="s2a-highlight" aria-hidden="true"></pre><textarea id="s2a-sql" aria-label="SQL编辑器" spellcheck="false" wrap="off">SELECT employee_id, employee_name, org_name
+FROM books
+WHERE title = ${title}
+ORDER BY title</textarea></div></div><div class="s2a-editor-foot"><span>使用${params}绑定入参</span><span id="s2a-dialect">MySQL · SQL</span></div></section><div class="s2a-splitter" id="s2a-splitter" role="separator" aria-label="调整SQL编辑器与试运行结果区域高度" aria-orientation="horizontal" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" tabindex="0"></div>
+      <section class="s2a-results"><header><strong>试运行结果</strong><button id="s2a-issue-credential" class="small-btn secondary" type="button" hidden>签发凭据</button><button id="s2a-revoke-credential" class="small-btn secondary" type="button" hidden>撤销凭据</button><button id="s2a-call" class="small-btn secondary" type="button" disabled>调用已发布</button><button id="s2a-run" class="small-btn" type="button" disabled>试运行</button></header><div id="s2a-result" class="s2a-empty"><strong>等待试运行</strong><p>在右侧填写参数值并试运行。<br>查询结果与输出字段将在这里展示。</p><span>仅允许单条只读查询 · 最多1000行</span></div></section></div>
+    </main>
+    <aside class="s2a-parameters"><div class="s2a-param-tabs" role="tablist" aria-label="接口参数"><button type="button" role="tab" aria-selected="true" data-s2a-param="input" aria-controls="s2a-input-panel"><span class="data-management-tab-label" data-tab-label="入参配置"><span>入参配置</span></span> <span id="s2a-param-count">2</span></button><button type="button" role="tab" aria-selected="false" data-s2a-param="output" aria-controls="s2a-output-panel"><span class="data-management-tab-label" data-tab-label="输出参数"><span>输出参数</span></span></button></div><section id="s2a-input-panel" role="tabpanel"><p class="s2a-note">从SQL绑定参数识别，可填写描述与试运行值。</p><div id="s2a-params"></div><p id="s2a-param-empty" class="s2a-note hidden">暂无入参，在SQL中使用${params}后点击识别入参。</p></section><section id="s2a-output-panel" role="tabpanel" class="hidden"><p class="s2a-note">试运行后自动读取字段名称与类型，可编辑字段描述。</p><div id="s2a-outputs"></div></section><footer>参数将由服务端绑定执行。</footer></aside>
+    <button id="s2a-empty-selection" class="s2a-empty-selection" type="button" hidden></button>
+  </div>
+  <dialog id="s2a-folder-dialog" class="modal-card s2a-folder-dialog" aria-labelledby="s2a-folder-title">
+    <form id="s2a-folder-form" novalidate>
+      <h3 id="s2a-folder-title">新建目录</h3>
+      <label for="s2a-folder-name">目录名称</label>
+      <input id="s2a-folder-name" maxlength="80" placeholder="例如：联网诊断" autocomplete="off" aria-describedby="s2a-folder-name-error">
+      <p id="s2a-folder-name-error" class="s2a-field-error" role="alert"></p>
+      <label for="s2a-folder-prefix">英文目录标识</label>
+      <input id="s2a-folder-prefix" maxlength="64" placeholder="例如：lwzd" autocomplete="off" spellcheck="false" aria-describedby="s2a-folder-prefix-error s2a-folder-route">
+      <p id="s2a-folder-prefix-error" class="s2a-field-error" role="alert"></p>
+      <p id="s2a-folder-route" class="s2a-folder-route">接口路径：/myai/apijson/sql2api/英文前缀/…</p>
+      <p id="s2a-folder-error" class="s2a-field-error" role="alert"></p>
+      <footer><button id="s2a-folder-cancel" class="small-btn secondary" type="button">取消</button><button id="s2a-folder-submit" class="small-btn" type="submit">创建目录</button></footer>
+    </form>
+  </dialog>
+</section>

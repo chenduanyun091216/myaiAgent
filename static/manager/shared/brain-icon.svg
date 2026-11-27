@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JXAI 智能助手">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#36b6a5"/>
+      <stop offset="1" stop-color="#14776e"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="20" y1="16" x2="44" y2="49" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#d7fff2"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="20" fill="url(#bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="19" fill="none" stroke="#fff" stroke-opacity=".16"/>
+  <path d="M30 14C32.7 26.7 35.3 29.3 48 32C35.3 34.7 32.7 37.3 30 50C27.3 37.3 24.7 34.7 12 32C24.7 29.3 27.3 26.7 30 14Z" fill="url(#shine)"/>
+  <path d="M47 12C47.8 16 49 17.2 53 18C49 18.8 47.8 20 47 24C46.2 20 45 18.8 41 18C45 17.2 46.2 16 47 12Z" fill="#d7fff2"/>
+</svg>

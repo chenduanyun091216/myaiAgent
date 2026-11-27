@@ -1,0 +1,276 @@
+<section id="view-agent-studio" class="view agent-studio-view">
+  <div class="view-title page-workspace-header">
+    <div class="page-workspace-heading">
+      <div class="page-workspace-titleline"><span class="page-workspace-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.2 5.2 5.6 2.2-5.6 2.2L12 18l-2.2-5.4-5.6-2.2 5.6-2.2L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></span><h2>智能体工坊</h2></div>
+      <p>组合专用指令与受控工具，创建后可立即试运行并查看执行轨迹。</p>
+    </div>
+    <div class="agent-studio-page-actions">
+      <button id="agentStudioMore" class="agent-studio-more" type="button" title="查看已发布API" aria-label="查看已发布API">…</button>
+    </div>
+  </div>
+  <section id="agentStudioApiPanel" class="agent-studio-api-panel hidden" aria-labelledby="agentStudioApiTitle">
+    <header class="agent-studio-api-panel-head">
+      <div><h2 id="agentStudioApiTitle">已发布API</h2><p>查看调用地址和请求参数；调用者需要通过系统通用接口认证。</p></div>
+      <div class="agent-studio-api-panel-tools">
+        <div class="agent-studio-api-search"><input id="agentStudioApiSearch" type="search" aria-label="搜索智能体API名称或URL" placeholder="搜索接口名称或URL"><button id="agentStudioApiSearchButton" type="button">搜索</button></div>
+        <button id="agentStudioApiClose" class="agent-studio-more" type="button" aria-label="返回智能体工坊">×</button>
+      </div>
+    </header>
+    <div id="agentStudioApiList" class="agent-studio-api-list" aria-live="polite"></div>
+  </section>
+  <div class="agent-studio-layout">
+    <aside class="agent-studio-panel agent-studio-list-panel">
+      <div class="agent-studio-list-head">
+        <div class="agent-studio-list-heading"><h3>智能体列表</h3></div>
+        <p class="agent-studio-list-description">浏览系统Agent，管理我的Agent。</p>
+        <button id="agentStudioCreate" class="small-btn" type="button" data-manager-icon="none" aria-label="新建智能体"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="6.5" width="13" height="11" rx="4"/><path d="M12 1.8v2.5"/><circle cx="12" cy="1.8" r="1.1"/><path d="M8.6 10.5h.01M15.4 10.5h.01"/><path d="M10.1 15.2h3.8M12 13.3v3.8"/></svg>新建</button>
+      </div>
+      <div id="agentStudioTabs" data-tab-panels="agentStudioList agentStudioDetails" class="agent-studio-tabs" role="tablist" aria-label="智能体分类">
+        <button id="agentStudioSystemTab" class="agent-studio-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="agentStudioList" data-agent-tab="system"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6M1 12v4m22-4v4"/></svg><span class="agent-studio-tab-label data-management-tab-label" data-tab-label="系统Agent"><span>系统Agent</span></span><span id="agentStudioSystemCount">5</span></button>
+        <button id="agentStudioMineTab" class="agent-studio-tab" type="button" role="tab" aria-selected="false" aria-controls="agentStudioList" data-agent-tab="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span class="agent-studio-tab-label data-management-tab-label" data-tab-label="我的Agent"><span>我的Agent</span></span><span id="agentStudioMineCount">0</span></button>
+      </div>
+      <div id="agentStudioList" class="agent-studio-list" role="tabpanel" aria-labelledby="agentStudioSystemTab" aria-live="polite"></div>
+      <p class="agent-studio-list-note">系统Agent由平台维护；我的Agent按创建者隔离。</p>
+    </aside>
+
+    <div class="agent-studio-center-column">
+      <section id="agentStudioDetails" class="agent-studio-panel agent-studio-config-panel" aria-labelledby="agentStudioFormTitle">
+        <form id="agentStudioForm">
+          <header class="agent-studio-panel-head">
+            <h3 id="agentStudioFormTitle">智能体详情</h3>
+            <p>查看名称、类型、模型与系统指令。</p>
+            <div class="agent-studio-actions"><button id="agentStudioSave" class="small-btn" type="submit">保存智能体</button></div>
+          </header>
+          <input id="agentStudioId" type="hidden">
+          <div class="agent-studio-fields">
+            <label class="agent-studio-field agent-studio-field-inline"><span>输入名称</span><input id="agentStudioName" maxlength="120" required placeholder="例如：产品知识助手"></label>
+            <label class="agent-studio-field agent-studio-field-inline"><span>选择类型</span><select id="agentStudioType"><option value="dialogue" selected>对话型</option><option value="work">工作型</option><option value="scenario">场景型</option></select></label>
+            <label class="agent-studio-field agent-studio-field-inline"><span>执行引擎</span><select id="agentStudioEngine"><option value="agent">Agent+工具调用</option><option value="chat" selected>纯Chat</option><option value="builtin" disabled>平台内置</option></select></label>
+            <label class="agent-studio-field agent-studio-field-inline"><span>选择模型</span><input id="agentStudioModel" maxlength="255" placeholder="留空使用系统默认"></label>
+            <div id="agentStudioProjectPicker" class="agent-studio-field agent-studio-field-wide hidden">
+              <span>本地项目文件夹</span>
+              <div class="agent-studio-project-select"><button id="agentStudioChooseProject" class="small-btn secondary" type="button">选择文件夹</button><span id="agentStudioProjectName">尚未选择项目</span><div id="agentStudioLocalBridgeInstall" class="agent-studio-local-bridge-warning" role="status" aria-live="polite" hidden><span>检测到浏览器桥接插件未生效，请确认已安装并激活。</span><a href="/myai/manager/assets/manager/agent-studio/local-file-bridge-install.html?v=20261104-extension-context-reload-01" target="_blank" rel="noopener" title="插件安装点这里">插件安装点这里 ↗</a></div></div>
+              <input id="agentStudioProjectInput" type="file" webkitdirectory directory multiple hidden aria-label="选择本地项目文件夹">
+            </div>
+            <label class="agent-studio-field agent-studio-field-wide"><span>简介</span><input id="agentStudioDescription" maxlength="500" placeholder="描述智能体适合处理的任务"></label>
+            <label class="agent-studio-field agent-studio-field-wide"><span>系统指令</span><textarea id="agentStudioInstructions" rows="7" maxlength="16000" required placeholder="说明角色、目标、回答风格和禁止事项"></textarea></label>
+          </div>
+        </form>
+      </section>
+
+      {% include "manager/agent-studio-scenario.html" %}
+
+      <section id="agentStudioTestPanel" class="agent-studio-panel agent-studio-test-panel" aria-labelledby="agentStudioTestTitle">
+      <header class="agent-studio-panel-head agent-studio-test-head">
+        <h3 id="agentStudioTestTitle">试运行</h3>
+        <p id="agentStudioTestDescription">测试对话不保存；仅保留运行状态、耗时和工具调用数。</p>
+      </header>
+      <div id="agentStudioScenarioIntro" class="agent-studio-scenario-intro" aria-labelledby="agentStudioTestTitle" hidden>
+        <div class="agent-studio-scenario-lead">
+          <div class="agent-studio-scenario-lead-copy"><span id="agentStudioScenarioType" class="agent-studio-scenario-type"></span><p id="agentStudioScenarioSummary"></p>
+            <div class="agent-studio-scenario-highlights" aria-label="能力要点"><span class="agent-studio-scenario-tag is-teal"><i></i><span id="agentStudioScenarioTag1"></span></span><span class="agent-studio-scenario-tag is-violet"><i></i><span id="agentStudioScenarioTag2"></span></span><span class="agent-studio-scenario-tag is-amber"><i></i><span id="agentStudioScenarioTag3"></span></span></div>
+            <div id="agentStudioScenarioEndpointRow" class="agent-studio-scenario-endpoint" hidden><span class="agent-studio-scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 14.5 14.5 9.5M8 16l-1 1a4 4 0 0 1-5.5-5.5l4-4A4 4 0 0 1 11 7M16 8l1-1a4 4 0 0 1 5.5 5.5l-4 4A4 4 0 0 1 13 17"/></svg></span><small>接口路径</small><code id="agentStudioScenarioEndpoint"></code><span class="agent-studio-scenario-api-badge">API</span></div>
+          </div>
+        </div>
+        <div class="agent-studio-scenario-facts" aria-label="场景说明">
+          <article class="is-subject"><span class="agent-studio-scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg></span><div><small>处理对象</small><p id="agentStudioScenarioSubject"></p></div></article>
+          <article class="is-basis"><span class="agent-studio-scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/></svg></span><div><small>依据与方式</small><p id="agentStudioScenarioBasis"></p></div></article>
+          <article class="is-result"><span class="agent-studio-scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5z"/><path d="M8 15.5v-3M12 15.5v-6M16 15.5v-4M8 8h.01"/></svg></span><div><small>形成结果</small><p id="agentStudioScenarioResult"></p></div></article>
+        </div>
+      </div>
+      <label id="agentStudioQuestionField" class="agent-studio-field"><span>测试问题</span><textarea id="agentStudioQuestion" rows="2" maxlength="4000" placeholder="描述一个真实任务，观察智能体是否选择了合适的工具"></textarea></label>
+      <div id="agentStudioRunActions" class="agent-studio-run-actions"><button id="agentStudioRun" class="small-btn" type="button" disabled>运行测试</button><span id="agentStudioRunStatus" role="status"></span></div>
+      <section id="agentStudioOutputSection" class="agent-studio-output-section" aria-label="智能体回答">
+        <div class="agent-studio-output-title"><h4>回答</h4><span id="agentStudioRunMeta"></span></div>
+        <div id="agentStudioAnswer" class="agent-studio-answer chat-markdown" aria-live="polite">保存一个智能体后即可试运行。</div>
+      </section>
+      <section id="agentStudioTraceSection" class="agent-studio-trace-section" aria-label="工具执行轨迹" hidden>
+        <div class="agent-studio-output-title"><h4>执行轨迹</h4><span id="agentStudioTraceCount">0次工具调用</span></div>
+        <div id="agentStudioTrace" class="agent-studio-trace"><p class="agent-studio-empty">调用过的工具及其执行结果会显示在这里。</p></div>
+      </section>
+      </section>
+
+      <section id="agentStudioChatAgentPanel" class="agent-studio-panel agent-studio-chat-agent" aria-labelledby="agentStudioChatAgentTitle" hidden>
+        <header class="agent-studio-chat-agent-head">
+          <div class="agent-studio-chat-agent-heading">
+            <span class="agent-studio-chat-agent-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.5h14v10H9l-4 3z"/><path d="M8.5 10h7M8.5 13h4.5"/></svg></span>
+            <div><h3 id="agentStudioChatAgentTitle">ChatAgent</h3><p>默认纯 Chat 对话；需要工具时在输入框左下角切换为 Agent+工具。</p></div>
+          </div>
+          <div class="agent-studio-chat-agent-actions"><button id="agentStudioChatAgentClear" class="agent-studio-chat-clear" type="button" aria-label="清空 ChatAgent 对话">清空对话</button><button id="agentStudioChatAgentClose" class="agent-studio-icon-btn agent-studio-chat-agent-close" type="button" aria-label="关闭对话模式" title="关闭对话模式">×</button></div>
+        </header>
+        <div id="agentStudioChatAgentMessages" class="agent-studio-chat-agent-messages" aria-live="polite">
+          <div class="agent-studio-chat-empty">
+            <span class="agent-studio-chat-empty-mark" aria-hidden="true">✦</span>
+            <strong>开始和 ChatAgent 对话</strong>
+            <p>默认使用纯 Chat；需要查询数据、检索知识库或使用工具时，切换到 Agent+工具。</p>
+          </div>
+        </div>
+        <form id="agentStudioChatAgentForm" class="agent-studio-chat-agent-composer">
+          <div id="agentStudioChatAgentFiles" class="agent-studio-chat-agent-files" aria-live="polite" hidden></div>
+          <div class="agent-studio-chat-agent-input-row">
+            <textarea id="agentStudioChatAgentInput" aria-label="智能体对话消息" rows="2" maxlength="4000" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+            <input id="agentStudioChatAgentUploadInput" type="file" multiple accept=".docx,.pptx,.xls,.xlsx,.xlsm,.pdf,.txt,.md,.markdown,.csv,.json,.log,.xml,.html,.htm,.css,.js,.py,.java,.go,.rs,.bash,.c,.cc,.conf,.cpp,.h,.hpp,.ini,.sh,.sql,.toml,.ts,.tsx,.vue,.yaml,.yml,.png,.jpg,.jpeg,.gif,.webp,.bmp,.tif,.tiff,.heic,.heif,text/*,image/*" hidden>
+            <button id="agentStudioChatAgentUpload" class="agent-studio-chat-agent-upload" type="button" aria-label="上传文档、文本文件或图片" title="上传文档、文本文件或图片"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div id="agentStudioChatAgentMode" class="agent-studio-chat-agent-mode" data-glass-tabs role="group" aria-label="对话引擎">
+              <button type="button" data-chat-agent-engine="chat" class="is-active" aria-pressed="true">纯Chat</button>
+              <button type="button" data-chat-agent-engine="agent" aria-pressed="false">Agent+工具</button>
+            </div>
+            <button id="agentStudioChatAgentSend" class="small-btn" type="submit">发送</button>
+          </div>
+          <div class="agent-studio-chat-agent-foot">
+            <select id="agentStudioChatSource" aria-label="业务数据源" hidden><option value="">业务数据源</option></select>
+            <span id="agentStudioChatAgentStatus" role="status"></span></div>
+        </form>
+      </section>
+    </div>
+
+    <aside class="agent-studio-panel agent-studio-tools-panel" aria-label="可用工具">
+      <div id="agentStudioToolSection" class="agent-studio-tool-section">
+        <div id="agentStudioCatalogErrors" role="status" hidden><span id="agentStudioCatalogErrorText"></span> <button type="button" id="agentStudioCatalogRetry" class="small-btn secondary">重试</button></div>
+        <header class="agent-studio-section-title">
+          <h4 id="agentStudioToolsTitle">可用工具</h4>
+          <button id="agentStudioCustomTools" class="small-btn secondary" type="button" aria-haspopup="dialog" aria-controls="agentStudioCustomToolDialog" data-manager-icon="none">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18m-11 3-2.5 2.5L10 17m4-5 2.5 2.5L14 17"/></svg><span>新增工具</span>
+          </button>
+          <p id="agentStudioToolsDescription">按需为我的Agent启用工具。</p>
+        </header>
+        <div id="agentStudioTools" class="agent-studio-tools" aria-live="polite"><p class="agent-studio-empty">正在读取工具目录…</p></div>
+        <div id="agentStudioCollections" class="agent-studio-collection-menu" popover="auto" role="dialog" aria-label="配置知识库">
+          <span id="agentStudioCollectionSummary" role="status">选择集合</span>
+          <label class="agent-studio-collection-search"><span class="sr-only">搜索集合</span><input id="agentStudioCollectionSearch" type="search" placeholder="搜索集合"></label>
+          <div id="agentStudioCollectionOptions" class="agent-studio-collection-options" role="group" aria-label="授权知识库集合"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <dialog id="agentStudioWorkbench" class="agent-studio-workbench" aria-labelledby="agentStudioWorkbenchTitle">
+    <div class="agent-studio-workbench-shell">
+      <header class="agent-studio-workbench-header">
+        <div class="agent-studio-workbench-heading"><span class="agent-studio-workbench-mark" aria-hidden="true">⌘</span><div><div class="agent-studio-workbench-titleline"><h2 id="agentStudioWorkbenchTitle">工作模式</h2><span id="agentStudioWorkbenchDirectory" class="agent-studio-workbench-directory" aria-label="项目目录"></span></div><p id="agentStudioWorkbenchProject"></p></div></div>
+        <div class="agent-studio-workbench-header-actions"><span id="agentStudioWorkspaceStatus" role="status"></span><button id="agentStudioDownloadAllButton" class="small-btn secondary agent-studio-download-all" type="button" title="将服务器项目文件和空文件夹打包下载" disabled>下载全部</button><button id="agentStudioWorkbenchClose" class="agent-studio-icon-btn" type="button" popover="manual" aria-label="关闭工作模式">×</button></div>
+      </header>
+      <div id="agentStudioWorkspaceProgress" class="agent-studio-workspace-progress" role="status" aria-live="polite" hidden>
+        <span id="agentStudioWorkspaceProgressLabel">正在检查本地项目文件…</span>
+        <div id="agentStudioWorkspaceProgressBar" class="agent-studio-workspace-progress-track" role="progressbar" aria-label="本地文件检查进度" aria-valuetext="正在检查本地项目文件"><span></span></div>
+      </div>
+      <div id="agentStudioWorkbenchLayout" class="agent-studio-workbench-layout">
+        <aside class="agent-studio-workbench-conversations chat-sidebar" aria-label="对话列表">
+          <div class="chat-sidebar-head"><h3>对话历史</h3><div class="chat-kicker">AGENT STUDIO</div></div>
+          <button id="agentStudioNewConversation" class="chat-new" type="button">＋ 新建对话</button>
+          <div id="agentStudioConversationList" class="agent-studio-conversation-list chat-session-list" aria-live="polite"><p class="agent-studio-empty">正在加载对话…</p><button id="agentStudioConversationSelectAll" class="chat-select-all" type="button" hidden>全选</button></div>
+          <div class="chat-session-actions"><button id="agentStudioConversationBatch" class="chat-batch-btn" type="button">批量操作</button></div>
+        </aside>
+        <section class="agent-studio-workbench-chat" aria-label="与智能体沟通">
+          <div id="agentStudioWorkMessages" class="agent-studio-work-messages" aria-live="polite"><div class="chat-empty"><div class="chat-empty-mark">✦</div><h3>开始一个项目任务</h3><p>用自然语言描述任务，智能体会先阅读项目文件，再生成新文件、排查并修复代码问题，或修改现有功能。例如：“新增导出功能”或“修复登录页报错”。</p></div></div>
+          <form id="agentStudioWorkComposer" class="agent-studio-work-composer chat-composer">
+            <div id="agentStudioWorkCompletion" class="agent-work-completion" role="listbox" aria-label="文件、目录和工具候选" hidden></div>
+            <div id="agentStudioWorkAttachments" class="agent-studio-chat-agent-files" hidden></div>
+            <label class="sr-only" for="agentStudioWorkInput">发送给工作型智能体</label>
+            <div class="chat-compose-row">
+              <textarea id="agentStudioWorkInput" rows="1" maxlength="8000" placeholder="通过自然语言驱动Agent编辑/新增/删除文件，@ 引用文件或目录，/ 选择本轮工具"></textarea>
+              <input id="agentStudioWorkAttachmentInput" type="file" multiple hidden>
+              <button id="agentStudioWorkAttach" class="agent-studio-chat-agent-upload" type="button" aria-label="上传对话附件"></button>
+              <div class="agent-studio-work-composer-footer"><span id="agentStudioWorkModeHint">Agent引擎操作临时项目目录；每轮完成后自动同步到本地目录</span></div>
+              <button id="agentStudioWorkSend" class="chat-send manager-composer-send" type="submit" aria-label="发送">发送</button>
+            </div>
+          </form>
+        </section>
+        <aside class="agent-studio-workbench-files" aria-label="项目文件">
+          <div class="agent-studio-workbench-pane-head agent-studio-workbench-files-head">
+            <div class="agent-studio-workbench-files-heading"><strong>项目文件</strong><small id="agentStudioWorkspaceFileCount">0个文件 · 0个文件夹</small></div>
+            <div class="agent-studio-workbench-files-controls"><label class="agent-studio-workspace-search"><span class="sr-only">搜索项目文件</span><input id="agentStudioWorkspaceSearch" type="search" placeholder="搜索文件" aria-label="搜索文件"></label></div>
+          </div>
+          <div class="agent-studio-workbench-files-controls agent-studio-workspace-uploads">
+            <button id="agentStudioManualFileUploadButton" class="small-btn secondary agent-studio-manual-upload" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4M4 14v6h16v-6"/></svg><span>上传文件</span></button>
+            <input id="agentStudioManualFileUploadInput" type="file" multiple hidden>
+            <button id="agentStudioManualUploadButton" class="small-btn secondary agent-studio-manual-upload" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7V5h7l2 2h9v13H3zM12 11v5m-2.5-2.5h5"/></svg><span>上传文件夹</span></button>
+            <input id="agentStudioManualUploadInput" type="file" webkitdirectory directory multiple hidden>
+          </div>
+          <div id="agentStudioWorkspaceMenu" class="agent-studio-agent-menu-items agent-studio-workspace-menu" popover="auto" role="menu" aria-label="项目文件操作"></div>
+          <div id="agentStudioWorkspaceFiles" class="agent-studio-workspace-files" aria-live="polite"><p class="agent-studio-empty">正在读取项目…</p></div>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="agentStudioCustomToolDialog" class="agent-studio-custom-tool-drawer" aria-labelledby="agentStudioCustomToolTitle" data-manager-select-dialog>
+    <header class="agent-studio-custom-tool-header">
+      <div><h3 id="agentStudioCustomToolTitle">新建自定义工具</h3><p id="agentStudioCustomToolHint">保存后，可在对话型智能体中勾选此工具。</p></div>
+      <button id="agentStudioCustomToolClose" class="agent-studio-custom-tool-close" type="button" title="关闭" aria-label="关闭" data-manager-icon="none" autofocus>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 4 8 8m0-8-8 8"/></svg>
+      </button>
+    </header>
+    <form id="agentStudioCustomToolForm">
+      <fieldset id="agentStudioCustomToolFields">
+        <label class="agent-studio-field" id="agentStudioCustomToolPicker" hidden><span>管理我的工具</span><select name="tool"><option value="">新建工具</option></select></label>
+        <div class="agent-studio-custom-tool-row">
+          <label class="agent-studio-field"><span>工具名称</span><input name="name" maxlength="120" required placeholder="例如：计算订单金额"></label>
+          <label class="agent-studio-field"><span>执行方式</span><select name="kind"><option value="python">Python代码</option><option value="http">HTTP接口</option></select></label>
+        </div>
+        <label class="agent-studio-field"><span>用途与调用条件</span><textarea name="description" rows="2" maxlength="1200" required placeholder="说明工具做什么、何时调用及调用限制"></textarea></label>
+        <div class="agent-studio-field">
+          <label for="agentStudioCustomToolParameters">输入参数（JSON Schema）</label>
+          <div class="agent-studio-tool-code-editor">
+            <pre aria-hidden="true"><code></code></pre>
+            <textarea id="agentStudioCustomToolParameters" name="parameters" rows="5" wrap="off" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="agentStudioCustomToolParameterHint" required></textarea>
+          </div>
+          <small id="agentStudioCustomToolParameterHint" class="agent-studio-tool-help">
+            <span>在 <code>properties</code> 中填写参数名、类型和说明。无参数时保留默认内容。</span>
+            <span class="agent-studio-tool-example"><code>"city_name": {"type": "string", "description": "城市名称"}</code></span>
+            <span>如果城市名必填，将 <code>required</code> 设为 <code>["city_name"]</code>。</span>
+          </small>
+        </div>
+        <label class="agent-studio-field"><span>返回值说明</span><textarea name="returns" rows="2" maxlength="1000" required placeholder="说明返回字段、含义和单位"></textarea></label>
+        <div class="agent-studio-field" id="agentStudioCustomToolPython">
+          <label for="agentStudioCustomToolCode">Python函数</label>
+          <div class="agent-studio-tool-code-editor">
+            <pre aria-hidden="true"><code></code></pre>
+            <textarea id="agentStudioCustomToolCode" name="code" rows="6" maxlength="12500" wrap="off" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="agentStudioCustomToolCodeHint" required></textarea>
+          </div>
+          <small id="agentStudioCustomToolCodeHint" class="agent-studio-tool-help">
+            <span>在 <code>run(input_data)</code> 中按参数名取值，键名与 <code>properties</code> 一致。</span>
+            <span class="agent-studio-tool-example"><code>city = input_data["city_name"]</code></span>
+            <span>用 <code>return {"city": city, "weather": "晴天"}</code> 返回结果。</span>
+          </small>
+        </div>
+        <fieldset id="agentStudioCustomToolHttp" hidden disabled>
+          <div class="agent-studio-custom-tool-http-row">
+            <label class="agent-studio-field"><span>请求方法</span><select name="method"><option>GET</option><option>POST</option></select></label>
+            <label class="agent-studio-field"><span>接口地址</span><input name="url" type="url" maxlength="1500" required placeholder="https://api.example.com/orders/query"></label>
+          </div>
+          <p>地址和请求方法须由部署管理员登记。GET使用查询参数，POST发送JSON请求体。</p>
+        </fieldset>
+      </fieldset>
+      <footer class="agent-studio-custom-tool-footer">
+        <span id="agentStudioCustomToolStatus" role="status" aria-live="polite"></span>
+        <div class="agent-studio-custom-tool-buttons">
+          <button id="agentStudioCustomToolDelete" class="small-btn danger" type="button" data-manager-icon="none" hidden>删除工具</button>
+          <button id="agentStudioCustomToolSave" class="small-btn" type="submit" data-manager-icon="none" disabled>保存工具</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="agentStudioBridgeInstallDialog" class="agent-studio-bridge-install-dialog" aria-labelledby="agentStudioBridgeInstallTitle" aria-describedby="agentStudioBridgeInstallDescription" tabindex="-1">
+    <div class="agent-studio-bridge-install-card">
+      <div class="agent-studio-bridge-install-head">
+        <span class="agent-studio-bridge-install-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="15" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/><path d="M13.5 12.5h4v4h-4z"/></svg>
+          <i class="agent-studio-bridge-install-alert">!</i>
+        </span>
+        <span class="agent-studio-bridge-install-kicker">LOCAL FILE BRIDGE</span>
+        <h2 id="agentStudioBridgeInstallTitle">未检测到浏览器桥接插件</h2>
+        <p id="agentStudioBridgeInstallDescription">安装并激活本地文件桥接扩展后，WorkAgent 才能读写你选择的项目文件夹。</p>
+      </div>
+      <ol class="agent-studio-bridge-install-steps" aria-label="安装步骤">
+        <li><span>1</span><div><b>安装插件</b><small>打开安装页添加扩展</small></div></li>
+        <li><span>2</span><div><b>激活扩展</b><small>在扩展中授权目录</small></div></li>
+        <li><span>3</span><div><b>重新进入</b><small>返回工坊打开工作模式</small></div></li>
+      </ol>
+      <div class="agent-studio-bridge-install-actions">
+        <a class="agent-studio-bridge-install-link" href="/myai/manager/assets/manager/agent-studio/local-file-bridge-install.html?v=20261104-extension-context-reload-01" target="_blank" rel="noopener" title="插件安装点这里">插件安装点这里 <span aria-hidden="true">↗</span></a>
+        <button id="agentStudioBridgeInstallClose" class="small-btn secondary" type="button">关闭</button>
+      </div>
+      <p class="agent-studio-bridge-install-note">安装后仍提示未检测到？请刷新页面，并确认扩展已在浏览器中启用。</p>
+    </div>
+  </dialog>
+</section>

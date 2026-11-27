@@ -1,0 +1,288 @@
+#shell #view-app-config:not(:has(#view-runtime-logs.active)) > .view-scroll > .app-config-grid {
+  display: block;
+  width: 100%;
+  margin-inline: 0;
+  padding-top: 4px;
+  padding-bottom: 12px;
+  transform: translateY(-4px);
+}
+
+#shell #view-app-config .app-config-card-grid {
+  --app-config-grid-gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(210px, calc((100% - 4 * var(--app-config-grid-gap)) / 5))), 1fr));
+  grid-auto-rows: 224px;
+  gap: var(--app-config-grid-gap);
+  align-items: stretch;
+}
+
+#shell #view-app-config .app-config-card-grid > [hidden] {
+  display: none !important;
+}
+
+#shell #view-app-config .app-config-card {
+  box-sizing: border-box;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+  gap: 6px;
+  overflow: auto;
+}
+
+#shell #view-app-config .app-config-card > * {
+  flex-shrink: 0;
+  max-width: 100%;
+  min-width: 0;
+}
+
+#shell #view-app-config .app-config-card button {
+  display: inline-flex;
+  height: 28px;
+  min-width: 0;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  box-sizing: border-box;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+#shell #view-app-config .app-config-card button svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+}
+
+#shell #view-app-config .app-config-card button.scope-remove {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  place-items: center;
+  padding: 0;
+  font-size: 13px;
+}
+
+#shell #view-app-config .app-config-card .secret-field button {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+}
+
+#shell #view-app-config .app-config-card .secret-field button svg {
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+}
+
+#shell #view-app-config .app-config-card:has(> .secret-field > #appCookieKey) > :is(h3, .hint) {
+  margin-block: 0;
+}
+
+#shell .embed-app-dialog button.rag-collection-remove,
+#shell #view-app-config .app-config-card button.rag-collection-remove {
+  display: grid;
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  min-height: 14px;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+
+#shell .embed-app-dialog button.rag-collection-remove svg,
+#shell #view-app-config .app-config-card button.rag-collection-remove svg {
+  display: block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+#shell #view-app-config .app-config-card h3 {
+  overflow: visible;
+  padding-right: 51px;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+#shell #view-app-config .app-config-title-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+#shell #view-app-config .app-config-card .app-config-restore {
+  top: 12px;
+  right: 12px;
+  height: 24px;
+  min-height: 24px;
+  padding: 2px 6px;
+  font-size: 11px;
+}
+
+#shell #view-app-config .app-config-card .hint,
+#shell #view-app-config .app-config-card label,
+#shell #view-app-config .app-config-card .config-note {
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+#shell #view-app-config .app-config-card :is(input:not([type="checkbox"]):not([type="radio"]), select) {
+  min-width: 0;
+  height: 32px;
+  min-height: 32px;
+  padding: 5px 7px;
+  box-sizing: border-box;
+  font-size: 12px;
+}
+
+#shell #view-app-config .app-config-card textarea {
+  min-height: 88px;
+  font-size: 12px;
+}
+
+#shell #view-app-config .app-config-card .app-system-prompt {
+  flex-grow: 1;
+  height: 88px;
+  min-height: 88px;
+}
+
+#shell #view-app-config .app-config-fields {
+  gap: 6px;
+}
+
+#shell #view-app-config .app-config-card:has(#appManagerChatTokensPerSecond) .manager-chat-fields {
+  gap: 4px;
+}
+
+#shell #view-app-config .app-config-fields > div {
+  grid-template-rows: 16px 32px;
+  gap: 4px;
+}
+
+#shell #view-app-config .app-config-fields > div label {
+  height: 16px;
+  line-height: 16px;
+}
+
+#shell #view-app-config .import-batch-card .app-config-fields > div {
+  grid-template-columns: minmax(0, 1fr) 72px;
+  grid-template-rows: auto;
+  gap: 6px;
+}
+
+#shell #view-app-config .import-batch-card .app-config-fields > div label {
+  height: auto;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+#shell #view-app-config .group-abao-config-card {
+  box-sizing: border-box;
+  padding-block: 10px;
+  gap: 3px;
+}
+
+#shell #view-app-config .group-abao-config-card > * {
+  flex-shrink: 0;
+  margin-block: 0;
+}
+
+#shell #view-app-config .group-abao-config-card .data-switch-label {
+  width: 100%;
+  min-height: 20px;
+}
+
+#shell #view-app-config .group-abao-time-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+
+#shell #view-app-config .group-abao-config-card input[type="time"] {
+  height: 28px;
+  min-height: 28px;
+}
+
+#shell #view-app-config .group-abao-config-card [role="status"]:empty {
+  display: none;
+}
+
+#shell #view-app-config .app-config-card-grid > :nth-child(-n + 5 of .app-config-card) {
+  gap: 4px;
+}
+
+#shell #view-app-config .app-config-card-grid > :nth-child(-n + 5 of .app-config-card) > :is(h3, .hint) {
+  margin-block: 0;
+}
+
+#shell #view-app-config .manager-chat-fields > div {
+  grid-template-rows: 32px;
+  gap: 6px;
+}
+
+#shell #view-app-config .manager-chat-fields > div label {
+  height: auto;
+  line-height: 1.3;
+}
+
+#shell #view-app-config .manager-chat-fields > div:has(> #appManagerChatSqlMode) {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#shell #view-app-config #appManagerChatSqlMode {
+  flex: 1 1 190px;
+  max-width: 190px;
+  margin-inline-start: auto;
+  padding-inline-end: 28px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+#shell #view-app-config .manager-chat-fields > div:has(> #appManagerChatSqlMode)::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 12px;
+  bottom: 15px;
+  width: 6px;
+  height: 6px;
+  border: solid var(--manager-dropdown-muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+#shell #view-app-config .manager-chat-fields > div:has(> #appManagerChatSqlMode[aria-expanded="true"])::after {
+  bottom: 12px;
+  transform: rotate(225deg);
+}
+
+#shell #view-app-config .app-config-card:has(#appRagLlmTopN) .app-config-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#shell #view-app-config .manager-connection-card { height: auto; min-height: 0; }
+#shell #view-app-config .manager-connection-card [hidden] { display: none; }
+.manager-connection-card form { display: grid; gap: 8px; width: 100%; }
+.manager-connection-card label { display: grid; gap: 4px; min-width: 0; }
+.manager-connection-card fieldset { margin: 0; border: 1px solid var(--line); min-width: 0; }
+.manager-connection-card .connection-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.manager-connection-card label:has(input[type="checkbox"]) { display: inline-flex; align-items: center; }
+.manager-connection-card .connection-controls select { min-width: 9ch; max-width: 100%; }

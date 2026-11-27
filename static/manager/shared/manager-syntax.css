@@ -1,0 +1,72 @@
+:is(#shell, .wichat-window) .chat-markdown pre,
+:is(#shell, .wichat-window) .chat-code-block,
+:is(#shell, .wichat-window) .chat-code-block pre,
+#shell .help-doc .chat-code-block {
+    color: #26374d !important;
+    background: #f7f9fc !important;
+    border-color: #d8e2ee !important;
+}
+:is(#shell, .wichat-window) .chat-code-block { overflow: hidden; border: 1px solid #d8e2ee !important; box-shadow: 0 6px 16px rgba(40, 72, 110, .08); }
+:is(#shell, .wichat-window) .chat-code-header { color: #5b6b82 !important; background: #edf3f8 !important; border-bottom-color: #d8e2ee !important; }
+:is(#shell, .wichat-window) .chat-code-copy { color: #49647f !important; border-color: #b8c9dc !important; background: transparent !important; }
+:is(#shell, .wichat-window) .chat-code-copy:hover { color: #1f5fae !important; border-color: #7ea9d2 !important; background: #e5eef7 !important; }
+:is(#shell, .wichat-window) .chat-markdown pre code,
+:is(#shell, .wichat-window) .chat-code-block pre code,
+#shell .help-doc .chat-code-block pre code { color: #26374d !important; background: transparent !important; }
+:is(#shell, .wichat-window) .manager-numbered-code .manager-code-number { color: #7890a6 !important; border-right-color: #d5e0ec !important; }
+:is(#shell, .wichat-window) .manager-numbered-code .manager-code-text { color: #26374d; }
+:is(#shell, .wichat-window, .manager-file-preview) .syntax-token-comment { color: #6b7280; font-style: italic; }
+:is(#shell, .wichat-window, .manager-file-preview) .syntax-token-string { color: #0f766e; }
+:is(#shell, .wichat-window, .manager-file-preview) .syntax-token-keyword { color: #1d4ed8; font-weight: 650; }
+:is(#shell, .wichat-window, .manager-file-preview) .syntax-token-number { color: #b45309; }
+:is(#shell, .wichat-window, .manager-file-preview) .syntax-token-literal { color: #be185d; }
+:is(#shell, .wichat-window, .manager-file-preview) .syntax-token-function { color: #7c3aed; }
+:is(#shell, .wichat-window, .manager-file-preview) .syntax-token-property { color: #0f4c81; }
+
+/* Midnight code surfaces stay dark while token colors remain language-aware. */
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) .wichat-window) .chat-markdown pre,
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) .wichat-window) .chat-code-block,
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) .wichat-window) .chat-code-block pre,
+#shell[data-theme="midnight"] .help-doc .chat-code-block {
+    color: #d8e3f1 !important;
+    background: #0f192b !important;
+    border-color: #2e4565 !important;
+}
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) .wichat-window) .chat-code-block {
+    border-color: #2e4565 !important;
+    box-shadow: 0 8px 20px rgba(3, 8, 20, .32);
+}
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) .wichat-window) .chat-code-header {
+    color: #c4d2e6 !important;
+    background: #182943 !important;
+    border-bottom-color: #2e4565 !important;
+}
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) .wichat-window) .chat-code-copy {
+    color: #b9d0ff !important;
+    border-color: #49678f !important;
+    background: transparent !important;
+}
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) .wichat-window) .chat-code-copy:hover {
+    color: #fff !important;
+    border-color: #6d91cc !important;
+    background: #263b5e !important;
+}
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) .wichat-window) .chat-markdown pre code,
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) .wichat-window) .chat-code-block pre code,
+#shell[data-theme="midnight"] .help-doc .chat-code-block pre code {
+    color: #d8e3f1 !important;
+    background: transparent !important;
+}
+#shell[data-theme="midnight"] .manager-numbered-code .manager-code-number,
+body:has(#shell[data-theme="midnight"]) .wichat-window .manager-numbered-code .manager-code-number {
+    color: #8fa3bd !important;
+    border-right-color: #405579 !important;
+}
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) .wichat-window) .manager-numbered-code .manager-code-text { color: #d8e3f1; }
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) :is(.wichat-window, .manager-file-preview)) .syntax-token-comment { color: #8fa3bd; }
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) :is(.wichat-window, .manager-file-preview)) .syntax-token-string { color: #7fd6a5; }
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) :is(.wichat-window, .manager-file-preview)) .syntax-token-keyword { color: #a9b6ff; }
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) :is(.wichat-window, .manager-file-preview)) .syntax-token-number { color: #ffbe7a; }
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) :is(.wichat-window, .manager-file-preview)) .syntax-token-literal { color: #f0a3e0; }
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) :is(.wichat-window, .manager-file-preview)) .syntax-token-function { color: #cbb0ff; }
+:is(#shell[data-theme="midnight"], body:has(#shell[data-theme="midnight"]) :is(.wichat-window, .manager-file-preview)) .syntax-token-property { color: #8fc2ff; }

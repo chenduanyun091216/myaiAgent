@@ -1,0 +1,12 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const css = fs.readFileSync('static/manager/database-workbench/database-workbench.css', 'utf8');
+const html = fs.readFileSync('templates/manager/database-workbench.html', 'utf8');
+const aurora = fs.readFileSync('static/manager/shared/manager-aurora-theme.css', 'utf8');
+assert.match(css, /#dbwQueryTabs\s*\{[^}]*scrollbar-width: none !important;/);
+assert.match(css, /#dbwQueryTabs::-webkit-scrollbar\s*\{[^}]*display: none;/);
+assert.match(css, /\.dbw-object-editor-header \.dbw-back\s*\{[^}]*width: 24px;[^}]*height: 24px;[^}]*padding: 0;/);
+assert.match(html, /id="dbwObjectBack"[^>]*><svg[^>]*aria-hidden="true"/);
+assert.match(aurora, /\.common-tools-workbench-button\s*\{\s*color: #fff;/);
+assert.match(aurora, /\.common-tools-workbench-button:hover:not\(:disabled\)\s*\{\s*color: #fff;/);
+console.log('PASS query tab scrollbar, compact centered back icon and Aurora primary action contrast');

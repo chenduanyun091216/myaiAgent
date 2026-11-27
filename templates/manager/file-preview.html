@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ filename }}</title>
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/file-preview-content.css?v=20261005-03">
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/manager-syntax.css?v=20260927-01">
+<script defer src="/myai/manager/assets/manager/shared/syntax-highlight.js?v=20261013-04"></script>
+<script defer src="/myai/manager/assets/manager/vendor/marked-12.0.2.min.js"></script>
+<script defer src="/myai/manager/assets/manager/vendor/dompurify-3.4.17.min.js"></script>
+<script defer src="/myai/manager/assets/manager/shared/file-preview-content.js?v=20261028-bounded-preview-01"></script>
+</head><body id="shell" class="file-preview-page"><header><h1>{{ filename }}</h1><a href="{{ download_url }}" download>下载文件</a></header>{% if notice %}<p class="office-preview-notice">{{ notice }}</p>{% endif %}<pre id="{{ 'fileMarkdownPreview' if language == 'markdown' else 'fileCodePreview' }}" data-language="{{ language }}">{{ source }}</pre></body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {
+    "domain": "tickets",
+    "table": "tariffs",
+    "ddl": "CREATE TABLE tariffs (id INT PRIMARY KEY COMMENT '票档编号', tier VARCHAR(64) COMMENT '票档名称', price INT COMMENT '票价') COMMENT='演出票档'",
+    "rows": [[401,"看台甲",80],[402,"看台乙",120],[403,"看台丙",140],[404,"内场",4000],[405,"非看台",250],[406,"看台丁",10]],
+    "fill": [501,40,"普通票区",5],
+    "question": "演出票档中，票档名称以“看台”开头且票价高于全场所有票档平均票价的有多少个？列出全部票档编号。",
+    "document": "演出票档的全场平均票价按所有票档等权计算，包含内场和看台。每个票档编号唯一。",
+    "oracle": "SELECT id FROM tariffs WHERE LEFT(tier,2)='看台' AND price*(SELECT COUNT(*) FROM tariffs)>(SELECT SUM(price) FROM tariffs)"
+  }
+]

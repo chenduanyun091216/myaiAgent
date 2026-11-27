@@ -1,0 +1,184 @@
+/* Suppress the pointer-focus halo only. Keyboard focus keeps a themed ring,
+   restored at the end of this file, so keyboard users always see where they are.
+   Business selection, validation and connection states keep their own styles. */
+:is(body:has(#shell), [data-manager-select-root] body) :is(button, a[href], input, select, textarea, summary, [tabindex], [contenteditable="true"], [role="button"]):focus:not(:focus-visible),
+:is(body:has(#shell), [data-manager-select-root] body) :is(.chat-composer, .wichat-compose-field, .data-file-picker):focus-within {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* The selected sidebar accent is a selection state, including while focused. */
+#shell:not([data-layout="topbar"]) #managerNav button.active:focus:not(.nav-selection-moving) {
+    box-shadow: inset 3px 0 currentColor !important;
+}
+
+/* One pale hairline for native, searchable and multi-select controls in every Manager view.
+   Include the standalone Swagger document, which has no #shell ancestor. */
+:is(body:has(#shell), [data-manager-select-root] body) :is(
+    select, .manager-select-search, .workflow-multi-search, .dbw-structure-multi-search,
+    .agent-studio-collection-search input, .workflow-multi-trigger, .dbw-structure-multi-trigger,
+    .rag-collection-trigger, .agent-studio-collection-picker > summary
+) {
+    border: 1px solid var(--manager-dropdown-border, var(--line, #cce4dd)) !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+:is(body:has(#shell), [data-manager-select-root] body) :is(
+    select, .manager-select-search, .workflow-multi-search, .dbw-structure-multi-search,
+    .agent-studio-collection-search input, .workflow-multi-trigger, .dbw-structure-multi-trigger,
+    .rag-collection-trigger, .agent-studio-collection-picker > summary
+):is(:hover, :focus, :focus-visible, .manager-select-open, [aria-expanded="true"]),
+:is(body:has(#shell), [data-manager-select-root] body) .agent-studio-collection-picker[open] > summary {
+    border-color: color-mix(in srgb, var(--manager-dropdown-accent, #08766d) 12%, var(--manager-dropdown-border, var(--line, #cce4dd))) !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Overlays live beside #shell, so their subtle border token must also live on body. */
+:is(body:has(#shell), [data-manager-select-root] body) { --manager-control-border: #cce4dd; }
+body:has(#shell[data-theme="aurora"]), [data-manager-select-root][data-theme="aurora"] body { --manager-control-border: #c9dcef; }
+body:has(#shell[data-theme="midnight"]), [data-manager-select-root][data-theme="midnight"] body { --manager-control-border: #405579; }
+body:has(#shell) :is(.theme-card.active, .layout-card.active) {
+    border: 1px solid var(--manager-control-border) !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+:is(body:has(#shell), [data-manager-select-root] body) :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]),
+    textarea
+):focus:not([aria-invalid="true"]):not(.is-invalid):not(:user-invalid) {
+    border-color: var(--manager-dropdown-border, var(--manager-control-border)) !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+body:has(#shell) :is(
+    .user-activity-range > summary, .data-time-toggle, .template-more > summary,
+    .agent-studio-agent-menu > summary
+):is(:hover, :focus, :focus-visible, [aria-expanded="true"]),
+body:has(#shell) :is(.user-activity-range, .template-more, .agent-studio-agent-menu)[open] > summary {
+    border-color: var(--manager-dropdown-border, var(--manager-control-border)) !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+/* Smart Chat and WiChat composers are the exception: their resting hairline is
+   the whole frame. Focusing them changes neither border nor outline — the caret
+   and the text being typed are the focus cue (2026-11-05). */
+body:has(#shell) .data-file-picker:focus-within {
+    border-color: var(--manager-dropdown-border, var(--manager-control-border)) !important;
+}
+
+#manager-validation-hint {
+    box-sizing: border-box;
+    z-index: 2147483000;
+    width: max-content;
+    max-width: min(260px, calc(100vw - 24px));
+    padding: 7px 10px;
+    border: 1px solid #f1c7a6;
+    border-radius: 8px;
+    color: #75421f;
+    background: #fffaf6;
+    box-shadow: 0 5px 16px #1720332b;
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
+#manager-validation-hint[popover] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+}
+#manager-validation-hint[hidden] {
+    display: none;
+}
+body:has(#shell[data-theme="midnight"]) #manager-validation-hint {
+    border-color: #78563f;
+    color: #f5d7c3;
+    background: #34271f;
+}
+
+/* Keyboard focus ring. Pointer focus stays quiet (suppressed above); anything
+   reached by Tab, Shift+Tab or arrow keys gets a theme-coloured ring that is
+   distinguishable from selection, validation and connection states.
+   Selector prefixes use #shell and the overlay containers so the ring cannot be
+   cancelled by the per-control "hairline" rules earlier in this file. */
+body:has(#shell) #shell :is(
+    button, a[href], summary, [role="button"], [tabindex],
+    input, select, textarea, [contenteditable="true"]
+):focus-visible,
+body:has(#shell) :is(#modal, .modal-backdrop, .wichat-window, .personal-favorites-panel, [data-manager-select-root])
+    :is(button, a[href], summary, [role="button"], [tabindex], input, select, textarea, [contenteditable="true"]):focus-visible,
+/* The login and registration views also live beside #shell, so they need the
+   same ring; their forms are the first controls a keyboard user meets. */
+body:has(#shell) :is(#loginView, #passwordChangeView, .login-wrap)
+    :is(button, a[href], input, select, textarea, [tabindex]):focus-visible,
+[data-manager-select-root] body :is(
+    button, a[href], summary, [role="button"], [tabindex], input, select, textarea, [contenteditable="true"]
+):focus-visible {
+    outline: 1px solid color-mix(in srgb, var(--manager-dropdown-accent, #08766d) 58%, #fff) !important;
+    outline-offset: 2px !important;
+    box-shadow: none !important;
+}
+
+/* The rail keeps a dark gradient in every theme, so its ring uses a light tint
+   (#7fd8c9 measures 7.4:1 on #064a4b); the default accent would sit at 2.1:1. */
+body:has(#shell) #shell .sidebar :is(button, a[href], summary, [role="button"], [tabindex], input, select, textarea):focus-visible {
+    outline-color: color-mix(in srgb, #7fd8c9 72%, #064a4b) !important;
+}
+
+/* Form controls carry the ring inside their own box. Drawn outside, it spills
+   into the 8px row gap, gets clipped by scrolling containers such as
+   .scope-rows, and reads as a second border floating off the rounded field.
+   Controls sitting in clipped rows (list rows, table cells, scope rows) get the
+   same inset treatment, so no ring can escape the container it lives in.
+   The :not() chain outbids the ring rule's :is() specificity without !important. */
+body:has(#shell) #shell :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus-visible,
+body:has(#shell) #shell :is(.manager-select-search, .workflow-multi-search):focus-visible,
+body:has(#shell) #shell :is(.scope-row, th, td, .chat-session, .template-card, tr)
+    :is(button, a[href], summary, [role="button"], [tabindex]):focus-visible,
+/* Body-level overlays are outside #shell, so they need their own inset rule:
+   without it the modal, WiChat, the favourites drawer and the select popover
+   draw the ring outside the field again. */
+body:has(#shell) :is(#modal, .modal-backdrop, .wichat-window, .personal-favorites-panel, [data-manager-select-root])
+    :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus-visible,
+body:has(#shell) :is(#loginView, #passwordChangeView, .login-wrap)
+    :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus-visible {
+    outline-offset: -1px !important;
+}
+
+/* Keep the ring legible on the midnight theme's dark surfaces. */
+body:has(#shell[data-theme="midnight"]) #shell :is(button, a[href], summary, [role="button"], [tabindex], input, select, textarea, [contenteditable="true"]):focus-visible,
+body:has(#shell[data-theme="midnight"]) :is(#modal, .modal-backdrop, .wichat-window, .personal-favorites-panel, #loginView, #passwordChangeView)
+    :is(button, a[href], summary, [role="button"], [tabindex], input, select, textarea):focus-visible {
+    outline-color: color-mix(in srgb, #7fd8c9 72%, #162238) !important;
+}
+
+/* Smart Chat, WiChat and the Agent Studio work composer opt out of focus lines:
+   the resting hairline stays exactly as-is, and the writing field draws no
+   keyboard ring — the caret is the focus cue. This must come after the shared
+   ring rules to win. */
+body:has(#shell) #shell #view-chat .chat-composer:focus-within,
+body:has(#shell) #shell .agent-studio-work-composer:focus-within {
+    border-color: color-mix(in srgb, var(--manager-dropdown-accent, #0b7273) 6%, transparent) !important;
+}
+
+body:has(#shell) #shell #managerChatInput:focus,
+body:has(#shell) #shell #managerChatInput:focus-visible,
+body:has(#shell) #shell #agentStudioWorkInput:focus,
+body:has(#shell) #shell #agentStudioWorkInput:focus-visible,
+body:has(#shell) #wichat-window #wichat-input:focus,
+body:has(#shell) #wichat-window #wichat-input:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Large editors keep the keyboard ring, while pointer focus stays quiet. */
+body[data-manager-focus-modality="pointer"] #shell :is(
+    #view-data-distribution #commonToolsSql,
+    #view-database-workbench #dbwSql,
+    #view-common-tools textarea,
+    #data-sql2api-panel #s2a-sql
+):focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}

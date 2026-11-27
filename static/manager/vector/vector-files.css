@@ -1,0 +1,908 @@
+#shell #view-vector {
+  --vector-panel-gap: 6px;
+  --vector-library-inline-padding: 14px;
+  --vector-library-border-width: 1px;
+  --vector-accent: #0b8278;
+  --vector-accent-strong: #075e63;
+  --vector-accent-soft: #e8f7f3;
+  --vector-surface: rgba(255, 255, 255, .9);
+  --vector-surface-soft: #f6fbfa;
+  --vector-border: rgba(8, 104, 95, .15);
+  --vector-shadow: 0 14px 34px rgba(19, 73, 68, .08);
+}
+
+#view-vector.vector-view {
+  gap: 12px;
+  padding-bottom: 24px;
+}
+
+#shell #view-vector > .page-workspace-header {
+  margin-bottom: var(--vector-panel-gap);
+}
+
+#view-vector .vector-workspace-header {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  align-items: flex-end;
+  gap: 18px;
+  margin: 0;
+  padding: 0 0 4px;
+  border-bottom: 1px solid var(--vector-border);
+}
+
+#view-vector .vector-heading {
+  display: block;
+  min-width: 260px;
+}
+
+#view-vector .vector-eyebrow,
+#view-vector .vector-section-kicker {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--vector-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+#view-vector .vector-title-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#view-vector .vector-title-line h2 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+#view-vector .vector-heading p {
+  margin: 7px 0 0;
+}
+
+#view-vector .current-collection {
+  min-width: 0;
+  max-width: 320px;
+}
+
+#view-vector .current-collection strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#view-vector .collection-control {
+  display: grid;
+  grid-template-columns: minmax(160px, 200px) repeat(4, auto);
+  align-items: center;
+  gap: 8px;
+  transform: none;
+}
+
+#shell #view-vector .collection-control {
+  margin-inline-end: calc(var(--vector-library-inline-padding) + var(--vector-library-border-width));
+}
+
+#view-vector .collection-control select {
+  width: 100%;
+  min-width: 0;
+}
+
+#view-vector .collection-control .small-btn {
+  width: 76px;
+  min-width: 76px;
+  padding-inline: 11px;
+}
+
+.modal-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 16px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.modal-card .modal-toggle input {
+  position: absolute;
+  right: 0;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+
+
+
+@media (min-width: 1001px) {
+  #view-vector .collection-control {
+    align-self: flex-start;
+    margin-top: 12px;
+  }
+}
+
+#view-vector .vector-workspace {
+  display: grid;
+  grid-template-columns: minmax(310px, 360px) minmax(0, 1fr);
+  gap: var(--vector-panel-gap);
+  min-height: 0;
+  flex: 1;
+}
+
+#view-vector .vector-actions {
+  --vector-card-hover-lift: 1px;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--vector-panel-gap);
+  overflow: auto;
+  padding: var(--vector-card-hover-lift) 2px 3px 1px;
+}
+
+#view-vector .vector-action-card,
+#view-vector .vector-imported-files,
+#view-vector .vector-library-header,
+#view-vector .vector-documents-panel {
+  border: 1px solid var(--vector-border);
+  background: var(--vector-surface);
+  box-shadow: var(--vector-shadow);
+}
+
+#shell[data-theme] #view-vector :is(.vector-action-card, .vector-imported-files, .vector-library-header, .vector-documents-panel) {
+  border-color: var(--manager-workspace-outline) !important;
+  border-shape: none !important;
+  box-shadow: none !important;
+}
+
+#view-vector :is(.vector-action-card, .vector-imported-files, .vector-documents-panel) {
+  border-radius: 16px;
+}
+
+#view-vector .vector-action-card,
+#view-vector .vector-imported-files {
+  display: block;
+  min-width: 0;
+  flex: 0 0 auto;
+  padding: 14px;
+  backdrop-filter: blur(12px);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+#view-vector .vector-action-card:hover,
+#view-vector .vector-imported-files:hover {
+  transform: translateY(calc(-1 * var(--vector-card-hover-lift)));
+}
+
+#view-vector .import-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0, rgba(43, 190, 160, .13), transparent 42%),
+    var(--vector-surface);
+}
+
+#view-vector .import-card::before {
+  content: none;
+}
+
+#view-vector .vector-card-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-bottom: 15px;
+}
+
+#view-vector .vector-card-heading > div {
+  min-width: 0;
+}
+
+#view-vector .vector-card-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+#view-vector .vector-card-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+#view-vector .vector-step {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border: 1px solid rgba(11, 130, 120, .18);
+  border-radius: 9px;
+  color: var(--vector-accent);
+  background: var(--vector-accent-soft);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+#view-vector .vector-action-card h3 .vector-action-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+#view-vector .import-card .vector-import-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  align-items: end;
+  gap: 10px;
+}
+
+#view-vector .import-card .vector-import-options {
+  position: static;
+  display: grid;
+  grid-column: 1;
+  grid-row: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+#view-vector .vector-import-options label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+#view-vector .vector-import-options input {
+  width: 100%;
+  height: 32px !important;
+  min-height: 32px !important;
+  box-sizing: border-box;
+}
+
+#view-vector .import-card .vector-import-button {
+  position: static;
+  grid-column: 2;
+  grid-row: 1;
+  width: 112px !important;
+  min-width: 112px;
+  height: 32px !important;
+  margin: 0;
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .18s ease;
+}
+/* 悬浮/聚焦时轻微上浮，与卡片及全局按钮的交互方向保持一致，不再下移。 */
+#shell[data-theme] #view-vector .import-card .vector-import-button:is(:hover, :focus-visible):not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--vector-accent) 22%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-vector .import-card .vector-import-button { transition: none; }
+  #shell[data-theme] #view-vector .import-card .vector-import-button:is(:hover, :focus-visible) { transform: none; }
+}
+
+#view-vector .vector-format-hint {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+#view-vector .vector-import-status {
+  margin-top: 9px;
+}
+
+#view-vector .add-document-card .doc-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  width: 100%;
+  transform: none;
+}
+
+#view-vector .add-document-card {
+  padding: 12px;
+}
+
+#view-vector .add-document-card .vector-card-heading {
+  margin-bottom: 11px;
+}
+
+#view-vector .vector-field {
+  display: block;
+  margin: 0;
+}
+
+#view-vector .vector-field > span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#view-vector .add-document-card .doc-form textarea {
+  width: 100%;
+  height: 42px !important;
+  min-height: 42px !important;
+  overflow: auto;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+#view-vector .add-document-card #docMetadata {
+  height: 42px !important;
+  min-height: 42px !important;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+#view-vector .add-document-card #docText::placeholder,
+#view-vector .add-document-card #docMetadata::placeholder {
+  font-size: 11px;
+}
+
+#view-vector .vector-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+#view-vector .add-document-card .doc-form #saveDocument,
+#view-vector .add-document-card .doc-form #cancelDocument {
+  width: auto !important;
+  min-width: 88px;
+}
+
+#view-vector .add-document-card .doc-form #saveDocument {
+  width: 112px !important;
+  min-width: 112px;
+  height: 32px !important;
+  min-height: 32px !important;
+}
+
+#view-vector .vector-imported-files {
+  display: flex;
+  height: auto;
+  min-height: 118px;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 15px 17px;
+}
+
+#view-vector .vector-files-heading {
+  flex: none;
+  margin-bottom: 11px;
+}
+
+#view-vector .vector-imported-files-list {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+#view-vector .vector-files-empty {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 44px;
+  place-items: center;
+  border: 1px dashed var(--vector-border);
+  border-radius: 10px;
+  color: var(--muted);
+  background: var(--vector-surface-soft);
+  font-size: 11px;
+}
+
+#view-vector .vector-files-heading h3 .vector-action-icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  object-fit: contain;
+}
+
+#view-vector .vector-imported-file {
+  position: relative;
+  display: block;
+  min-width: 0;
+  max-width: none;
+  flex: none;
+  padding: 8px 32px 8px 10px;
+  border: 1px solid var(--vector-border);
+  border-radius: 10px;
+  background: var(--vector-surface-soft);
+}
+
+#view-vector .vector-imported-file:hover {
+  border-color: var(--vector-accent);
+  background: var(--vector-accent-soft);
+}
+
+#view-vector .vector-imported-file-link {
+  min-width: 0;
+  color: var(--vector-accent);
+  text-decoration: none;
+}
+
+#view-vector .vector-imported-file-link:hover {
+  color: var(--vector-accent-strong);
+}
+
+#view-vector .vector-imported-file-link span,
+#view-vector .vector-imported-file small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#view-vector .vector-imported-file-link span {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#view-vector .vector-imported-file small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#view-vector .vector-imported-file-delete {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  background: transparent;
+  font-size: 17px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+#view-vector .vector-imported-file-delete:hover {
+  color: var(--danger);
+  background: rgba(220, 38, 38, .08);
+}
+
+#view-vector .vector-library {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--vector-panel-gap);
+}
+
+#view-vector .vector-library-header {
+  display: grid;
+  grid-template-columns: minmax(210px, .72fr) minmax(420px, 1.28fr);
+  align-items: center;
+  gap: 18px;
+  flex: none;
+  padding: 10px var(--vector-library-inline-padding);
+  border-width: var(--vector-library-border-width);
+  border-radius: 16px;
+}
+
+#view-vector .vector-library-header > div:first-child {
+  min-width: 0;
+}
+
+#view-vector .vector-library-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+#view-vector .vector-library-header h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 18px;
+}
+
+#view-vector .vector-library-title .vector-section-kicker {
+  margin: 0;
+}
+
+#view-vector .vector-library-header p {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+#view-vector .vector-document-search {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+#view-vector .vector-search-controls {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr) 76px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+#view-vector .vector-search-controls select,
+#view-vector .vector-search-controls input {
+  width: 100%;
+}
+
+#view-vector .vector-search-controls .vector-search-action {
+  width: 76px;
+  min-width: 76px;
+}
+
+#view-vector .vector-documents-panel {
+  position: relative;
+  --vector-table-header-height: 40px;
+  --vector-table-header-background: var(--vector-surface-soft);
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow: clip;
+  margin: 0;
+  padding: 0;
+}
+
+#shell.compact #view-vector .vector-documents-panel {
+  padding: 0;
+}
+
+#view-vector .vector-table-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+}
+
+#view-vector .vector-table-scroll::-webkit-scrollbar-track:vertical {
+  margin-top: var(--vector-table-header-height);
+}
+
+#view-vector .vector-documents-panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  width: 8px;
+  height: var(--vector-table-header-height);
+  background: var(--vector-table-header-background);
+  pointer-events: none;
+}
+
+#view-vector .vector-documents-panel table {
+  width: 100%;
+  min-width: 720px;
+  overflow: visible;
+}
+
+#shell #view-vector .vector-documents-panel th {
+  border-radius: 0;
+  box-sizing: border-box;
+  height: var(--vector-table-header-height);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-top: 11px;
+  padding-bottom: 11px;
+  background: var(--vector-table-header-background);
+}
+
+#shell #view-vector .vector-documents-panel th:first-child,
+#shell #view-vector .vector-documents-panel td:first-child {
+  text-align: center;
+}
+
+#shell #view-vector .vector-documents-panel th:last-child,
+#shell #view-vector .vector-documents-panel td:last-child {
+  width: 220px;
+}
+
+#shell #view-vector .vector-documents-panel th:last-child {
+  padding-inline: 12px;
+  text-align: center;
+}
+
+#shell #view-vector .vector-documents-panel td:last-child {
+  padding-inline: 12px;
+  text-align: center;
+}
+
+#view-vector .vector-documents-panel .scheduler-row-actions {
+  display: inline-flex;
+  max-width: 100%;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+#shell #view-vector .vector-documents-panel td:last-child .small-btn {
+  width: auto;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 3px 8px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+#shell #view-vector .vector-documents-panel td:last-child .vector-document-action {
+  min-height: 26px;
+  border-radius: 7px;
+}
+
+@media (max-width: 760px) {
+  #shell #view-vector .vector-documents-panel th:last-child,
+  #shell #view-vector .vector-documents-panel td:last-child {
+    width: 148px;
+  }
+}
+
+#shell #view-vector .vector-documents-panel td {
+  vertical-align: middle;
+}
+
+#view-vector .vector-documents-panel .metadata-cell {
+  font-family: inherit !important;
+  font-size: 12px !important;
+}
+
+#shell #view-vector .vector-documents-panel .metadata-cell {
+  vertical-align: top;
+}
+
+#view-vector .metadata-preview {
+  max-height: 144px;
+}
+
+#view-vector .vector-documents-panel .pager {
+  flex: none;
+  margin: 0;
+  padding: 5px 12px;
+  border-top: 1px solid var(--vector-border);
+  background: var(--vector-surface-soft);
+}
+
+#view-vector .vector-documents-panel .pager button {
+  min-height: 28px;
+  padding: 5px 10px;
+}
+
+#shell[data-theme="midnight"] #view-vector {
+  --vector-accent: #76d4c5;
+  --vector-accent-strong: #b5eee5;
+  --vector-accent-soft: #203c43;
+  --vector-surface: #172237;
+  --vector-surface-soft: #111b2c;
+  --vector-border: #2d4260;
+  --vector-shadow: 0 16px 36px rgba(3, 8, 20, .22);
+}
+
+#shell[data-theme="midnight"] #view-vector .vector-card-heading h3,
+#shell[data-theme="midnight"] #view-vector .vector-library-header h3 {
+  color: #dce7f5;
+}
+
+#shell[data-theme="midnight"] #view-vector .vector-card-heading p,
+#shell[data-theme="midnight"] #view-vector .vector-library-header p,
+#shell[data-theme="midnight"] #view-vector .vector-format-hint,
+#shell[data-theme="midnight"] #view-vector .vector-field > span,
+#shell[data-theme="midnight"] #view-vector .vector-files-empty {
+  color: #9eb0c8;
+}
+
+#shell[data-theme="midnight"] #view-vector .import-card {
+  background: radial-gradient(circle at 100% 0, rgba(79, 193, 174, .13), transparent 42%), var(--vector-surface);
+}
+
+#shell[data-theme="white"] #view-vector {
+  --vector-surface: #fff;
+  --vector-surface-soft: #f7faf9;
+  --vector-shadow: 0 7px 22px rgba(16, 35, 31, .055);
+}
+
+/* Reuse the Manager surface transparency defined by appearance.js. */
+#shell:not([data-theme="midnight"]) #view-vector {
+  --vector-surface: var(--surface-glass);
+  --vector-surface-soft: var(--surface-soft);
+}
+#shell:not([data-theme="midnight"]) #view-vector .vector-action-card,
+#shell:not([data-theme="midnight"]) #view-vector .vector-imported-files {
+  backdrop-filter: none;
+}
+#shell:not([data-theme="midnight"]) #view-vector .vector-documents-panel {
+  --vector-table-header-background: color-mix(in srgb, var(--brand) 8%, var(--bg));
+}
+
+@media (max-width: 1180px) {
+  #view-vector .vector-workspace {
+    grid-template-columns: 310px minmax(0, 1fr);
+  }
+
+  #view-vector .vector-library-header {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  #view-vector .collection-control {
+    grid-template-columns: minmax(150px, 190px) repeat(4, auto);
+  }
+}
+
+@media (max-width: 1000px) {
+  #view-vector.vector-view {
+    overflow: auto;
+  }
+
+  #view-vector .vector-workspace-header {
+    align-items: stretch;
+  }
+
+  #view-vector .collection-control {
+    width: auto;
+  }
+
+  #view-vector .vector-workspace {
+    grid-template-columns: 1fr;
+    flex: none;
+  }
+
+  #view-vector .vector-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    padding: 0;
+  }
+
+  #view-vector .vector-imported-files {
+    grid-column: 1 / -1;
+  }
+
+  #view-vector .vector-imported-files-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 180px;
+  }
+
+  #view-vector .vector-library {
+    height: 580px;
+    min-height: 580px;
+    max-height: 580px;
+  }
+}
+
+@media (max-width: 760px) {
+  #view-vector .vector-workspace-header {
+    gap: 14px;
+  }
+
+  #view-vector .vector-title-line {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #view-vector .collection-control {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #view-vector .collection-control {
+    width: calc(100% - var(--vector-library-inline-padding) - var(--vector-library-border-width));
+  }
+
+  #view-vector .collection-control select {
+    grid-column: 1 / -1;
+  }
+
+  #view-vector .collection-control .small-btn {
+    width: 72px;
+    min-width: 72px;
+    padding-inline: 7px;
+  }
+
+  #view-vector .collection-control #syncVectorDocuments {
+    justify-self: end;
+  }
+
+  #view-vector .vector-actions {
+    grid-template-columns: 1fr;
+  }
+
+  #view-vector .vector-imported-files {
+    grid-column: auto;
+  }
+
+  #view-vector .import-card .vector-import-head {
+    grid-template-columns: 1fr;
+  }
+
+  #view-vector .import-card .vector-import-button {
+    width: 100% !important;
+  }
+
+  #view-vector .vector-imported-files-list {
+    grid-template-columns: 1fr;
+  }
+
+  #view-vector .vector-search-controls {
+    grid-template-columns: 1fr 72px;
+  }
+
+  #view-vector .vector-search-controls select {
+    grid-column: 1 / -1;
+  }
+
+  #view-vector .vector-search-controls .vector-search-action {
+    width: 72px;
+    min-width: 72px;
+  }
+
+  #view-vector .vector-library {
+    height: 540px;
+    min-height: 540px;
+    max-height: 540px;
+  }
+}
+
+/* Align the marked vector-page controls to the requested 32px height. */
+#view-vector .collection-control select,
+#view-vector .collection-control .vector-control-action,
+#view-vector .vector-search-controls select,
+#view-vector .vector-search-controls input,
+#view-vector .vector-search-controls .vector-search-action,
+#view-vector .vector-import-options input,
+#view-vector .import-card .vector-import-button,
+#view-vector .add-document-card .doc-form #saveDocument {
+  box-sizing: border-box;
+  height: 32px !important;
+  min-height: 32px !important;
+}
+
+#view-vector .collection-control .vector-control-action,
+#view-vector .vector-search-controls .vector-search-action,
+#view-vector .import-card .vector-import-button,
+#view-vector .add-document-card .doc-form #saveDocument {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}

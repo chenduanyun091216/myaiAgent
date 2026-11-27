@@ -1,0 +1,77 @@
+#shell #view-runtime-logs.active{height:calc(100dvh - 88px);max-height:calc(100dvh - 88px);display:flex;flex-direction:column;min-height:0;overflow:hidden;padding-bottom:0}
+.runtime-logs-panel{display:flex;flex-direction:column;flex:1;min-height:0;gap:8px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--manager-dropdown-accent,var(--brand)) 16%,transparent);border-radius:var(--radius-panel);background:var(--panel)}
+#runtimeLogsContent{flex:1;min-height:160px;overflow:auto;margin:0;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:12px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+#refreshRuntimeLogs,#autoRefreshRuntimeLogs,#copyRuntimeLogs{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 16px;flex-shrink:0}
+
+#shell #view-runtime-logs > .view-scroll{padding-bottom:0;display:flex;flex:1;min-height:0;overflow:hidden}
+#view-runtime-logs .view-title{flex-shrink:0}
+@media(max-width:600px){#view-runtime-logs .view-title{flex-wrap:wrap}.runtime-logs-panel{padding:8px 10px}}
+
+#shell[data-layout="topbar"] #view-runtime-logs.active{height:calc(100dvh - 60px);max-height:calc(100dvh - 60px)}
+
+#view-runtime-logs{--log-info:#087f8c;--log-debug:#64748b;--log-warning:#985b0a;--log-error:#c6283e;--log-critical:#a91635}
+.runtime-log-level{font-weight:700}
+.runtime-log-info .runtime-log-level{color:var(--log-info)}
+.runtime-log-debug{color:var(--log-debug)}
+.runtime-log-warning{color:var(--log-warning)}
+.runtime-log-error{color:var(--log-error)}
+.runtime-log-critical{color:var(--log-critical)}
+#shell[data-theme="midnight"] #view-runtime-logs{--log-info:#6bd8df;--log-debug:#94a3b8;--log-warning:#f5c46b;--log-error:#ff929e;--log-critical:#ffb1c1;color:#dbe6f5}
+#shell[data-theme="midnight"] .runtime-logs-panel{background:#172237}
+#shell[data-theme="midnight"] #runtimeLogsContent{background:#0d1626;border-color:#35465f;color:#dbe6f5;color-scheme:dark}
+#shell[data-theme="midnight"] #runtimeLogsStatus,#shell[data-theme="midnight"] #view-runtime-logs .page-workspace-heading p{color:#aabbd2}
+#shell[data-theme="midnight"] #view-runtime-logs h2{color:#edf4ff}
+#shell[data-theme="midnight"] #view-runtime-logs .page-workspace-eyebrow{color:#6bd8df}
+#shell[data-theme="midnight"] #autoRefreshRuntimeLogs,#shell[data-theme="midnight"] #copyRuntimeLogs{background:#253650;color:#cbdcf2;border:1px solid #435875}
+#shell[data-theme="midnight"] #autoRefreshRuntimeLogs[aria-pressed="true"]{background:#14483f;color:#9ce9ca;border-color:#307e68}
+
+/* Keep message text neutral; reserve strong colors for severity and request fields. */
+#view-runtime-logs{--log-time:#64748b;--log-module:#087f8c;--log-method:#6843a8;--log-success:#247344}
+.runtime-log-time{color:var(--log-time)}
+.runtime-log-module{color:var(--log-module)}
+.runtime-log-method{color:var(--log-method)}
+.runtime-log-status-success{color:var(--log-success)}
+.runtime-log-status-warning,.runtime-log-slow{color:var(--log-warning);font-weight:700}
+.runtime-log-status-error{color:var(--log-error);font-weight:700}
+.runtime-log-duration:not(.runtime-log-slow){color:var(--log-time)}
+#shell[data-theme="midnight"] #view-runtime-logs{--log-time:#94a3b8;--log-module:#6bd8df;--log-method:#c4a5ff;--log-success:#83dba5}
+
+/* CSS counters add no text nodes, so copying still returns the original log. */
+#runtimeLogsContent{counter-reset:runtime-log-line;white-space:normal}
+.runtime-log-line{display:block;position:relative;box-sizing:border-box;min-height:1.8em;padding-left:5.5ch;white-space:pre-wrap;counter-increment:runtime-log-line}
+.runtime-log-line::before{content:counter(runtime-log-line);position:absolute;left:0;top:0;width:4ch;text-align:right;color:var(--log-time);font-weight:400;user-select:none;pointer-events:none}
+
+.runtime-logs-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 16px;min-height:28px}
+#runtimeLogsStatus{margin:0}
+#shell:not([data-theme="midnight"]) #runtimeLogsStatus{color:var(--brand)}
+#runtimeLogsMetrics{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px;font-variant-numeric:tabular-nums}
+.runtime-metric-pill{display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:0 10px;border:1px solid transparent;border-radius:999px;font-size:12px;line-height:1.2;white-space:nowrap}
+.runtime-metric-pill b{font-weight:700}
+.runtime-metric-scope{color:#53657d;background:#eef2f7;border-color:#dce4ed}
+.runtime-metric-cpu{color:#176d9b;background:#eaf5fc;border-color:#c8e5f5}
+.runtime-metric-memory{color:#16745b;background:#e9f7f1;border-color:#c8eadd}
+.runtime-metric-unavailable{color:#8a5c12;background:#fff6e5;border-color:#f3dfb4}
+#shell[data-theme="midnight"] .runtime-metric-scope{color:#c2d1e5;background:#26364d;border-color:#3b506c}
+#shell[data-theme="midnight"] .runtime-metric-cpu{color:#93d8ff;background:#153449;border-color:#245675}
+#shell[data-theme="midnight"] .runtime-metric-memory{color:#94e4c5;background:#153c36;border-color:#286254}
+#shell[data-theme="midnight"] .runtime-metric-unavailable{color:#f4d18b;background:#42351f;border-color:#71592a}
+@media(max-width:600px){.runtime-logs-summary{align-items:flex-start;flex-direction:column}.runtime-logs-summary #runtimeLogsMetrics{justify-content:flex-start}}
+#shell #view-app-config:has(#view-runtime-logs.active)>.view-scroll{padding-bottom:0}
+#shell .content:has(#view-runtime-logs.active){padding-bottom:var(--floating-base-padding,0px)}
+#shell #view-app-config:has(#view-runtime-logs.active){padding-bottom:0}
+#shell #view-app-config:has(#view-runtime-logs.active){height:100%}
+
+/* The separate log window shares authentication and log controls with Manager. */
+#shell.runtime-logs-window{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;grid-template-areas:'content'!important;height:100dvh;min-height:0}
+#shell.runtime-logs-window>.sidebar,#shell.runtime-logs-window .content-header,
+#shell.runtime-logs-window #view-app-config>.view-title,
+#shell.runtime-logs-window .system-management-tabs,
+#shell.runtime-logs-window #openRuntimeLogsWindow,
+#shell.runtime-logs-window #openPersonalFavorites,
+body:has(#shell.runtime-logs-window) #wichat-pet{display:none!important}
+#shell.runtime-logs-window>.content{grid-area:content;margin:0!important;padding:16px!important;height:100dvh;min-height:0;overflow:hidden;box-sizing:border-box}
+#shell.runtime-logs-window #view-app-config{height:100%;padding:0!important;min-height:0}
+#shell.runtime-logs-window .system-management-tab-bar{justify-content:space-between;flex-shrink:0}
+#shell.runtime-logs-window .system-management-tab-bar::before{content:'运行日志';font-size:20px;font-weight:600;color:var(--text)}
+#shell.runtime-logs-window #runtimeLogsContent{min-height:0}
+@media(max-width:600px){#shell.runtime-logs-window>.content{padding:8px!important}}

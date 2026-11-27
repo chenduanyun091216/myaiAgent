@@ -1,0 +1,197 @@
+<section id="view-database-workbench" class="view database-workbench-view">
+  <button type="button" class="dbw-icon-button dbw-close" data-close-workbench popover="manual" aria-label="关闭数据工坊" title="关闭数据工坊">×</button>
+  <div class="database-workbench">
+    <header class="dbw-header">
+      <div class="dbw-heading">
+        <span class="dbw-brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="8" rx="10" ry="4"/><path d="M6 8v16c0 2.2 4.5 4 10 4s10-1.8 10-4V8M6 16c0 2.2 4.5 4 10 4s10-1.8 10-4"/></svg></span>
+        <div>
+          <div class="dbw-eyebrow">DATA WORKSHOP</div>
+          <h2>数据工坊</h2>
+        </div>
+        <span class="dbw-connection-state" id="dbwConnectionState"><i></i><span>等待连接</span></span>
+      </div>
+      <div class="dbw-header-actions">
+        <span id="dbwDraftStatus" aria-live="polite">等待恢复查询</span>
+        <p class="dbw-header-hint" title="单击对象生成查询预览；双击查看属性或创建脚本"><span aria-hidden="true">ⓘ</span> 单击预览 · 双击查看详情</p>
+        <label class="dbw-database-picker"><span class="dbw-connection-label">连接</span><select id="dbwDatabase"><option value="">请选择业务数据源</option></select></label>
+      </div>
+    </header>
+
+    <div class="dbw-layout">
+      <aside class="dbw-navigator" aria-label="数据库对象">
+        <div class="dbw-navigator-heading"><span>对象导航</span><span class="dbw-navigator-count" id="dbwObjectCount">—</span></div>
+        <label class="dbw-filter-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="dbwObjectFilter" type="search" autocomplete="off" placeholder="筛选表、视图、过程" aria-label="筛选数据库对象">
+        </label>
+        <div class="dbw-connection-card"><span class="dbw-database-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span id="dbwConnectionLabel">未选择业务数据源</span><button type="button" class="dbw-icon-button" id="dbwRefreshObjects" aria-label="刷新对象列表" title="刷新对象列表">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.8 9a7 7 0 0 1 11.8-2L20 12M4 12l2.4 5a7 7 0 0 0 11.8-2"/></svg>
+        </button></div>
+        <div id="dbwMetadataUpdated" class="dbw-metadata-updated" aria-live="polite"></div>
+        <div id="dbwObjectTree" class="dbw-object-tree" aria-live="polite"><div class="dbw-empty">正在读取数据库对象…</div></div>
+      </aside>
+      <div id="dbwNavigatorSplitter" class="dbw-navigator-splitter" role="separator" aria-label="调整对象导航宽度" aria-orientation="vertical" aria-valuemin="200" aria-valuemax="520" aria-valuenow="260" tabindex="0"><span></span></div>
+
+      <main class="dbw-workspace">
+        <div id="dbwQueryWorkspace" class="dbw-query-workspace">
+        <div class="dbw-query-bar">
+          <div id="dbwQueryTabs" data-tab-panels="dbwEditorBody dbwResultContent" class="dbw-query-tabs" role="tablist" aria-label="SQL查询页签"></div>
+          <button type="button" class="dbw-new-query" id="dbwNewQuery" aria-label="新建SQL查询" title="新建查询">+</button>
+          <button type="button" id="dbwQueryOverflow" class="dbw-query-overflow" aria-label="更多查询" aria-haspopup="menu" aria-expanded="false" aria-controls="dbwQueryOverflowMenu" title="更多查询" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="2" cy="6" r="1"/><circle cx="6" cy="6" r="1"/><circle cx="10" cy="6" r="1"/></svg></button>
+        </div>
+
+        <section class="dbw-editor-panel" aria-label="SQL编辑器">
+          <div class="dbw-panel-toolbar">
+            <div class="dbw-panel-label"><span class="dbw-sql-mark">SQL</span><span>查询编辑器</span></div>
+            <div class="dbw-actions">
+              <div class="dbw-font-controls" role="group" aria-label="SQL编辑器字体大小">
+                <button type="button" class="dbw-font-button" id="dbwFontSizeDown" aria-label="缩小SQL编辑器字体" title="缩小字体">−</button>
+                <span id="dbwFontSizeLabel" aria-live="polite">12px</span>
+                <button type="button" class="dbw-font-button" id="dbwFontSizeUp" aria-label="放大SQL编辑器字体" title="放大字体">＋</button>
+              </div>
+              <button type="button" class="dbw-secondary-button dbw-ai-button" id="dbwOpenAiSql" aria-label="sqlAI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 14 .8 2.3L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.7L19 14Z"/></svg>sqlAI</button>
+              <button type="button" class="dbw-secondary-button" id="dbwFormatSql">格式化</button>
+              <button type="button" class="dbw-run-button" id="dbwRunSql" aria-label="运行SQL"><svg id="dbwRunSqlPlay" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg><svg id="dbwRunSqlStop" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><svg id="dbwRunSqlLoading" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M12 3a9 9 0 1 1-9 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span id="dbwRunSqlLabel">运行SQL</span></button>
+            </div>
+          </div>
+          <div id="dbwEditorBody" class="dbw-editor-body">
+            <div class="dbw-gutter" id="dbwGutter" aria-hidden="true"><span>1</span></div>
+            <pre class="dbw-editor-highlight" aria-hidden="true"><code></code></pre>
+            <textarea id="dbwSql" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="SQL查询编辑器" aria-describedby="dbwEditorHint"></textarea>
+            <div id="dbwSqlCompletions" class="dbw-sql-completions" role="listbox" aria-label="SQL补全" hidden></div>
+            <div id="dbwAiSqlInline" class="dbw-ai-inline" hidden>
+              <span class="dbw-ai-inline-icon" aria-hidden="true">✦</span>
+              <textarea id="dbwAiSqlQuestion" maxlength="2000" rows="1" aria-label="描述要生成的SQL" placeholder="描述要查询的内容，按Enter生成，Shift + Enter换行"></textarea>
+              <div class="dbw-ai-inline-footer">
+                <span id="dbwAiSqlIndexStatus" role="status" aria-live="polite"></span>
+                <button type="button" id="dbwAiSqlRefresh" class="dbw-secondary-button" hidden>重试索引</button>
+                <span class="dbw-ai-inline-hint">Enter生成 · Shift + Enter换行 · Esc关闭</span>
+              </div>
+            </div>
+          </div>
+          <div class="dbw-editor-footer" id="dbwEditorHint"><span>输入表名或字段名前缀查看补全 · 空行行首输入 / 打开行内AI SQL · ⌘ / Ctrl + Enter执行</span><span id="dbwEditorPosition">第1行</span></div>
+        </section>
+
+        <div id="dbwQuerySplitter" class="dbw-query-splitter" role="separator" aria-label="调整SQL编辑区与查询结果区高度" aria-orientation="horizontal" aria-valuemin="260" aria-valuemax="600" aria-valuenow="400" tabindex="0"><span></span></div>
+
+        <section class="dbw-result-panel" aria-label="查询结果">
+          <div class="dbw-result-toolbar">
+            <div class="dbw-panel-label"><svg class="dbw-grid-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M9 4.5v15M15 4.5v15"/></svg><span>结果</span><span class="dbw-result-count" id="dbwResultCount"></span><span id="dbwEditability" class="dbw-editability" hidden></span></div>
+            <div class="dbw-result-toolbar-actions">
+              <div class="dbw-font-controls" role="group" aria-label="查询结果字体大小"><button type="button" class="dbw-font-button" id="dbwResultFontSizeDown" aria-label="缩小查询结果字体">−</button><span id="dbwResultFontSizeLabel" aria-live="polite">12px</span><button type="button" class="dbw-font-button" id="dbwResultFontSizeUp" aria-label="放大查询结果字体">＋</button></div>
+              <button type="button" class="dbw-secondary-button" id="dbwExportResult" data-dbw-export disabled title="重新执行当前结果的原始SQL，导出全部匹配记录为CSV">导出</button>
+              <div id="dbwEditActions" class="dbw-edit-actions" hidden>
+                <button type="button" class="dbw-secondary-button" id="dbwAddResultRow" aria-disabled="true">新增</button>
+                <button type="button" class="dbw-secondary-button" id="dbwDeleteResultRow" aria-disabled="true" title="请先单击选择一行">删除</button>
+                <button type="button" class="dbw-secondary-button" id="dbwRevertRows">撤销</button>
+                <button type="button" class="dbw-run-button" id="dbwSaveRows" aria-disabled="true">保存</button>
+              </div>
+            </div>
+          </div>
+          <div id="dbwResultContent" class="dbw-result-content" tabindex="0"><div class="dbw-result-empty"><span class="dbw-result-empty-icon">↳</span><strong>查询结果将在这里显示</strong><span>从左侧选择表或视图，或输入SQL后运行</span></div></div>
+          <div id="dbwResultPagination" class="dbw-more-row" hidden>
+            <button type="button" id="dbwLoadMoreRows" class="dbw-more-button">继续加载20行</button>
+            <button type="button" id="dbwLoadAllRows" class="dbw-more-button">查看全部</button>
+          </div>
+        </section>
+        </div>
+
+        <section id="dbwObjectEditor" class="dbw-object-editor" hidden aria-label="数据库对象编辑器">
+          <header class="dbw-object-editor-header">
+            <button type="button" id="dbwObjectBack" class="dbw-back" aria-label="返回SQL编辑器"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button>
+            <div class="dbw-object-title"><strong id="dbwObjectName">对象</strong><span id="dbwObjectType">表属性</span></div>
+            <div id="dbwObjectTabs" class="dbw-object-tabs" role="tablist" aria-label="对象编辑页签">
+              <button type="button" class="dbw-object-tab is-active" data-object-tab="properties" aria-controls="dbwObjectProperties" role="tab" aria-selected="true">表格属性</button>
+              <button type="button" class="dbw-object-tab" data-object-tab="ddl" aria-controls="dbwObjectDdlPanel" role="tab" aria-selected="false">创建脚本</button>
+            </div>
+          </header>
+          <div id="dbwObjectUpdated" class="dbw-metadata-updated" aria-live="polite"></div>
+          <div id="dbwObjectProperties" class="dbw-object-panel" data-object-panel="properties">
+            <nav class="dbw-object-sections" id="dbwObjectSections" aria-label="表属性分类">
+              <button type="button" class="dbw-object-section is-active" data-object-section="overview" aria-controls="dbw-section-overview" aria-current="page"><svg class="dbw-section-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>概览</button>
+              <button type="button" class="dbw-object-section" data-object-section="data" aria-controls="dbw-section-data"><svg class="dbw-section-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>数据</button>
+              <button type="button" class="dbw-object-section" data-object-section="columns" aria-controls="dbw-section-columns"><svg class="dbw-section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h14M9 3v18"/></svg>字段</button>
+              <button type="button" class="dbw-object-section" data-object-section="indexes" aria-controls="dbw-section-indexes"><svg class="dbw-section-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4"/><path d="m11 11 9 9m-4-4 3-3m-6 0 3-3"/></svg>索引与键</button>
+              <button type="button" class="dbw-object-section" data-object-section="foreign-keys" aria-controls="dbw-section-foreign-keys"><svg class="dbw-section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8H6a4 4 0 0 0 0 8h3m6-8h3a4 4 0 0 1 0 8h-3M7 12h10"/></svg>外键</button>
+              <button type="button" class="dbw-object-section" data-object-section="partitions" aria-controls="dbw-section-partitions"><svg class="dbw-section-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h18M10 10v11"/></svg>分区</button>
+              <div class="dbw-schema-actions">
+                <button type="button" class="dbw-secondary-button" id="dbwRefreshObject" title="重新读取当前对象并更新共享缓存">刷新</button>
+                <button type="button" class="dbw-run-button" id="dbwApplySchema">应用结构修改</button>
+              </div>
+            </nav>
+            <div class="dbw-object-panel-scroll">
+              <section class="dbw-object-section-panel" id="dbw-section-overview" data-object-section-panel="overview">
+                <div class="dbw-section-heading"><strong>表概览</strong><span>查看并修改表名与描述</span></div>
+                <div class="dbw-table-properties">
+                  <label><span>表名</span><input id="dbwTableName" maxlength="128" autocomplete="off"></label>
+                  <label><span>表描述</span><textarea id="dbwTableComment" rows="2"></textarea></label>
+                  <div class="dbw-table-facts"><span id="dbwTableEngine">引擎 —</span><span id="dbwTableCharset">字符集 —</span><span id="dbwTableAutoIncrement">自增值 —</span><span id="dbwTableTablespace"></span></div>
+                </div>
+              </section>
+              <section class="dbw-object-section-panel" id="dbw-section-data" data-object-section-panel="data" hidden>
+                <div class="dbw-table-data-toolbar"><strong>表数据</strong><span id="dbwTableDataCount"></span><button type="button" class="dbw-secondary-button" id="dbwExportTableData" data-dbw-export>导出CSV</button><button type="button" class="dbw-secondary-button" id="dbwRefreshTableData">刷新</button></div>
+                <div id="dbwTableDataContent" class="dbw-table-data-content"><div class="dbw-result-empty"><strong>正在加载表数据…</strong></div></div>
+              </section>
+              <section class="dbw-object-section-panel" id="dbw-section-columns" data-object-section-panel="columns" hidden>
+                <div class="dbw-column-editor-heading"><div><strong>字段定义</strong><span>删除字段会永久移除该字段的数据</span></div><button type="button" class="dbw-secondary-button" id="dbwAddColumn">添加字段</button></div>
+                <div class="dbw-column-editor-scroll">
+                  <table class="dbw-column-editor-table">
+                    <thead><tr><th>字段名</th><th>数据类型</th><th>允许NULL</th><th>默认值</th><th>自增</th><th>描述</th><th></th></tr></thead>
+                    <tbody id="dbwColumnEditorBody"></tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="dbw-object-section-panel" id="dbw-section-indexes" data-object-section-panel="indexes" hidden>
+                <div class="dbw-section-heading"><strong>索引与键</strong><span>新增定义将在应用结构修改时提交，现有定义不会被覆盖</span></div>
+                <div id="dbwIndexesList" class="dbw-metadata-list"></div>
+                <div class="dbw-section-heading dbw-subsection-heading"><strong>键与约束</strong></div>
+                <div id="dbwConstraintsList" class="dbw-metadata-list"></div>
+                <div class="dbw-section-heading dbw-subsection-heading"><strong>新增结构</strong><span>主键、索引、唯一/检查/外键约束</span></div>
+                <div class="dbw-structure-builder">
+                  <label><span>结构类型</span><select id="dbwStructureKind">
+                    <option value="primary">主键</option><option value="index">普通索引</option><option value="unique_index">唯一索引</option>
+                    <option value="unique">唯一约束</option><option value="check">检查约束</option><option value="foreign_key">外键</option>
+                  </select></label>
+                  <label id="dbwStructureNameField"><span>名称</span><input id="dbwStructureName" maxlength="128" autocomplete="off" placeholder="索引或约束名称"></label>
+                  <div class="dbw-structure-builder-field" id="dbwStructureColumnsField"><span>本表字段（可多选）</span><div class="dbw-structure-multi-select" id="dbwStructureColumnsPicker" data-empty="1"><button type="button" class="dbw-structure-multi-trigger" id="dbwStructureColumnsToggle" aria-expanded="false" aria-controls="dbwStructureColumnsMenu"><span id="dbwStructureColumnsSummary">请选择字段</span><i aria-hidden="true">⌄</i></button><div class="dbw-structure-multi-menu" id="dbwStructureColumnsMenu" role="group" aria-label="选择本表字段" hidden></div></div><select id="dbwStructureColumns" multiple hidden aria-hidden="true" tabindex="-1"></select></div>
+                  <label id="dbwStructureExpressionField" hidden><span>检查表达式</span><input id="dbwStructureExpression" autocomplete="off" placeholder="例如age >= 0"></label>
+                  <label id="dbwStructureReferenceTableField" hidden><span>引用表</span><input id="dbwStructureReferenceTable" autocomplete="off" placeholder="同一数据库中的表"></label>
+                  <label id="dbwStructureReferenceColumnsField" hidden><span>引用字段</span><input id="dbwStructureReferenceColumns" autocomplete="off" placeholder="与本表字段顺序对应"></label>
+                  <button type="button" class="dbw-secondary-button" id="dbwAddStructure">添加</button>
+                </div>
+                <div id="dbwPendingStructures" class="dbw-pending-structures" aria-live="polite"></div>
+              </section>
+              <section class="dbw-object-section-panel" id="dbw-section-foreign-keys" data-object-section-panel="foreign-keys" hidden>
+                <div class="dbw-section-heading"><strong>外键关系</strong><span>显示本表关联的引用表和字段</span></div>
+                <div id="dbwForeignKeysList" class="dbw-metadata-list"></div>
+              </section>
+              <section class="dbw-object-section-panel" id="dbw-section-partitions" data-object-section-panel="partitions" hidden>
+                <div class="dbw-section-heading"><strong>分区信息</strong><span>分区元数据仅供查看</span></div>
+                <div id="dbwPartitionSummary" class="dbw-partition-summary"></div>
+                <div id="dbwPartitionsList" class="dbw-metadata-list"></div>
+              </section>
+            </div>
+          </div>
+          <div id="dbwObjectDdlPanel" class="dbw-object-panel" data-object-panel="ddl" hidden>
+            <div id="dbwDdlToolbar" class="dbw-ddl-toolbar"><span>对象创建脚本</span><span id="dbwDdlStatus" class="dbw-ddl-status" role="status" aria-live="polite"></span><div id="dbwDdlActions" class="dbw-ddl-actions"><button type="button" class="dbw-secondary-button" id="dbwSaveDdl" hidden>保存</button><button type="button" class="dbw-secondary-button" id="dbwEditDdl">载入查询编辑器</button><button type="button" class="dbw-secondary-button" id="dbwCopyDdl">复制脚本</button></div></div>
+            <div id="dbwDdlContent" class="dbw-ddl-content dbw-ddl-viewer"><div id="dbwDdlGutter" class="dbw-ddl-gutter" aria-hidden="true"></div><pre><code id="dbwDdlCode"></code></pre></div>
+            <div id="dbwDdlEditorWrap" class="dbw-ddl-content dbw-ddl-editor-wrap" hidden><div id="dbwDdlEditorGutter" class="dbw-ddl-gutter" aria-hidden="true"></div><pre class="dbw-ddl-editor-highlight" aria-hidden="true"><code id="dbwDdlEditorHighlight"></code></pre><textarea id="dbwDdlEditor" class="dbw-ddl-editor" aria-label="对象创建脚本编辑器" spellcheck="false" wrap="off"></textarea></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer class="dbw-statusbar"><span id="dbwStatusDatabase">MySQL</span><span class="dbw-status-divider"></span><span>查询默认每页20行</span><span id="dbwExportStatus" class="dbw-action-status" role="status" aria-live="polite"></span><span class="dbw-status-spacer"></span><span>MyAIAgent Database Workbench</span></footer>
+  </div>
+  <div id="dbwTableMenu" class="dbw-context-menu" role="menu" aria-label="数据库对象操作" hidden>
+    <button type="button" role="menuitem" data-table-action="properties">查看属性</button>
+    <button type="button" role="menuitem" data-table-action="rename">重命名</button>
+    <button type="button" role="menuitem" data-table-action="import">导入数据</button>
+    <button type="button" role="menuitem" data-table-action="export">导出数据</button>
+    <button type="button" role="menuitem" data-table-action="drop" class="is-danger">删除表</button>
+  </div>
+  <div id="dbwQueryOverflowMenu" class="dbw-context-menu dbw-query-overflow-menu" role="menu" aria-label="更多查询" hidden></div>
+  <div id="dbwQueryMenu" class="dbw-context-menu" role="menu" aria-label="查询页签操作" hidden>
+    <button type="button" role="menuitem" data-query-action="pin">置顶查询</button>
+    <button type="button" role="menuitem" data-query-action="rename">修改名称</button>
+  </div>
+</section>

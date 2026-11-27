@@ -1,0 +1,343 @@
+<section id="data-scheduler-panel" class="data-management-panel scheduler-view">
+  <div class="data-distribution-layout scheduler-layout">
+    <article class="tool-card data-distribution-form-card scheduler-overview-card">
+      <div class="data-card-heading">
+        <div class="scheduler-overview-copy data-management-title">
+          <span class="data-management-kicker">TASK CONTROL CENTER</span>
+          <h3><span aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span>定时调度</h3>
+        </div>
+        <button id="schedulerCreateTask" class="small-btn secondary" type="button">＋ 新建任务</button>
+      </div>
+
+      <div class="scheduler-stats">
+        <button type="button" class="scheduler-stat" data-scheduler-filter="all" aria-pressed="true">
+          <span class="scheduler-stat-copy">
+            <span class="scheduler-stat-label">任务总数</span>
+            <strong id="schedulerStatTotal">0</strong>
+            <span class="scheduler-stat-breakdown">
+              <span class="scheduler-type-badge is-sql">调度<span id="schedulerStatScheduled">0</span>个</span>
+              <span class="scheduler-type-badge is-data_integration">数据集成<span id="schedulerStatIntegration">0</span>个</span>
+            </span>
+          </span>
+          <span class="scheduler-stat-icon" aria-hidden="true"><img src="/myai/manager/assets/manager/shared/icons/scheduler-task-total.png?v=20261029-icons-01" alt=""></span>
+        </button>
+        <button type="button" class="scheduler-stat" data-scheduler-filter="enabled" aria-pressed="false">
+          <span class="scheduler-stat-copy">
+            <span class="scheduler-stat-label">已启用</span>
+            <strong id="schedulerStatEnabled">0</strong>
+            <small>到点自动触发</small>
+          </span>
+          <span class="scheduler-stat-icon" aria-hidden="true"><img src="/myai/manager/assets/manager/shared/icons/scheduler-enabled.png?v=20261029-icons-01" alt=""></span>
+        </button>
+        <button type="button" class="scheduler-stat" data-scheduler-filter="today" aria-pressed="false">
+          <span class="scheduler-stat-copy">
+            <span class="scheduler-stat-label">今日执行</span>
+            <strong id="schedulerStatToday">0</strong>
+            <small>含手动触发</small>
+          </span>
+          <span class="scheduler-stat-icon" aria-hidden="true"><img src="/myai/manager/assets/manager/shared/icons/scheduler-executions.png?v=20261029-icons-01" alt=""></span>
+        </button>
+        <button type="button" class="scheduler-stat" data-scheduler-filter="success" aria-pressed="false">
+          <span class="scheduler-stat-copy">
+            <span class="scheduler-stat-label">今日成功</span>
+            <strong id="schedulerStatSuccess">0</strong>
+            <small>成功完成的执行</small>
+          </span>
+          <span class="scheduler-stat-icon" aria-hidden="true"><img src="/myai/manager/assets/manager/shared/icons/scheduler-success.png?v=20261114-icons-01" alt=""></span>
+        </button>
+        <button type="button" class="scheduler-stat is-alert" data-scheduler-filter="failed" aria-pressed="false">
+          <span class="scheduler-stat-copy">
+            <span class="scheduler-stat-label">今日失败</span>
+            <strong id="schedulerStatFailed">0</strong>
+            <small>需要关注的执行</small>
+          </span>
+          <span class="scheduler-stat-icon" aria-hidden="true"><img src="/myai/manager/assets/manager/shared/icons/scheduler-failures.png?v=20261029-icons-01" alt=""></span>
+        </button>
+      </div>
+    </article>
+
+    <div class="scheduler-results-column">
+      <article class="panel scheduler-tasks-card">
+        <div class="data-card-heading">
+          <div>
+            <h3>调度任务</h3>
+            <p class="hint">点击任务行查看运行记录，通过「打开配置」进入对应的数据策略页。</p>
+          </div>
+          <div class="scheduler-task-head-actions">
+            <span id="schedulerTaskCount" class="data-strategy-count">0条</span>
+            <label class="scheduler-search-field">
+              <span class="sr-only">搜索调度任务</span>
+              <input id="schedulerTaskSearch" type="search" placeholder="搜索任务名称、类型或执行内容" autocomplete="off">
+            </label>
+          </div>
+        </div>
+        <div class="scheduler-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>任务</th>
+                <th>类型 / 执行内容</th>
+                <th>调度规则</th>
+                <th>状态</th>
+                <th>最近执行</th>
+                <th>下次执行</th>
+                <th class="scheduler-col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="schedulerTaskRows">
+              <tr><td colspan="7" class="data-table-empty">正在读取调度任务…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel scheduler-runs-card">
+        <div class="data-card-heading">
+          <div>
+            <h3>运行记录</h3>
+            <p class="hint" id="schedulerRunsHint">点击任务行查看该任务的执行历史。</p>
+          </div>
+        </div>
+        <div id="schedulerRunsScroll" class="scheduler-table-wrap" tabindex="0" role="region" aria-label="运行记录列表">
+          <table>
+            <thead>
+              <tr>
+                <th>开始时间</th>
+                <th>触发方式</th>
+                <th>状态</th>
+                <th>耗时</th>
+                <th>执行结果</th>
+                <th class="scheduler-col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="schedulerRunRows">
+              <tr><td colspan="6" class="data-table-empty">尚未选择任务</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="schedulerRunsStatus" role="status"></div>
+        <div id="schedulerRunDetailWrap" class="scheduler-run-detail hidden">
+          <div class="scheduler-run-detail-head">
+            <div>
+              <strong id="schedulerRunDetailTitle">运行详情</strong>
+              <span id="schedulerRunDetailMeta" class="scheduler-run-detail-meta"></span>
+            </div>
+            <button id="schedulerRunDetailClose" class="settings-close" type="button" aria-label="关闭运行详情">×</button>
+          </div>
+          <pre id="schedulerRunDetail" class="result-box">—</pre>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div id="schedulerDrawer" class="scheduler-drawer-backdrop hidden">
+  <section class="scheduler-drawer" role="dialog" aria-modal="true" aria-labelledby="schedulerDrawerTitle">
+    <header class="scheduler-drawer-head">
+      <div>
+        <span class="scheduler-drawer-kicker">SCHEDULER TASK</span>
+        <h2 id="schedulerDrawerTitle">新建定时任务</h2>
+      </div>
+      <button id="closeSchedulerDrawer" class="settings-close" type="button" aria-label="关闭任务配置">×</button>
+    </header>
+
+    <div class="scheduler-drawer-body">
+      <p class="scheduler-section-title">基本信息</p>
+      <div class="form-grid">
+        <div class="full scheduler-field">
+          <label for="schedulerTaskName">任务名称</label>
+          <input id="schedulerTaskName" maxlength="128" placeholder="例如：每日订单汇总写入">
+        </div>
+        <div class="scheduler-field">
+          <label for="schedulerTaskType">任务类型</label>
+          <select id="schedulerTaskType">
+            <option value="sql">执行SQL / 存储过程</option>
+            <option value="workflow">执行工作流</option>
+            <option value="http">调用HTTP接口</option>
+            <option value="python">执行Python脚本</option>
+          </select>
+        </div>
+        <div class="scheduler-field">
+          <label for="schedulerEnabled">任务状态</label>
+          <label class="data-switch-label scheduler-switch">
+            <span id="schedulerEnabledText">已启用</span>
+            <input id="schedulerEnabled" type="checkbox" checked>
+            <i class="data-switch-control" aria-hidden="true"></i>
+          </label>
+        </div>
+      </div>
+
+      <p class="scheduler-section-title">执行配置</p>
+      <div id="schedulerSqlFields" class="form-grid scheduler-type-fields">
+        <div class="scheduler-field">
+          <label for="schedulerSqlDb">目标数据库</label>
+          <select id="schedulerSqlDb">
+            <option value="">请选择业务数据源</option>
+          </select>
+        </div>
+        <div class="scheduler-field">
+          <label for="schedulerSqlMode">执行方式</label>
+          <select id="schedulerSqlMode">
+            <option value="auto">自动判断</option>
+            <option value="query">查询（读取结果集）</option>
+            <option value="update">更新（含存储过程 / DDL）</option>
+          </select>
+        </div>
+        <div class="full scheduler-field">
+          <label for="schedulerSqlText">SQL内容</label>
+          <div class="scheduler-sql-editor">
+            <pre id="schedulerSqlHighlight" class="scheduler-code" aria-hidden="true" hidden></pre>
+            <textarea id="schedulerSqlText" class="scheduler-code" rows="7" wrap="off" spellcheck="false" placeholder="例如：CALL sp_sync_daily_data('2026-09-15')&#10;或：UPDATE t_stat SET flag = 1 WHERE ds = CURDATE()"></textarea>
+          </div>
+          <p class="config-note">自动判断：以SELECT / SHOW / WITH等开头按查询执行，其余按更新执行；存储过程建议选「更新」。</p>
+        </div>
+      </div>
+
+      <div id="schedulerWorkflowFields" class="form-grid scheduler-type-fields hidden">
+        <div class="full scheduler-field">
+          <label for="schedulerWorkflowId">工作流</label>
+          <select id="schedulerWorkflowId"><option value="">正在读取工作流…</option></select>
+        </div>
+        <div class="full scheduler-field">
+          <label for="schedulerWorkflowInput">入参（JSON对象，可留空）</label>
+          <textarea id="schedulerWorkflowInput" class="scheduler-code" rows="5" spellcheck="false" placeholder='{"question": "今日订单情况"}'>{}</textarea>
+          <p class="config-note">键名要与工作流开始节点声明的输入参数一致；留空表示使用默认值。</p>
+        </div>
+      </div>
+
+        <div id="schedulerHttpFields" class="form-grid scheduler-type-fields hidden">
+        <div class="scheduler-field">
+          <label for="schedulerHttpMethod">请求方法</label>
+          <select id="schedulerHttpMethod">
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="PATCH">PATCH</option>
+            <option value="DELETE">DELETE</option>
+            <option value="HEAD">HEAD</option>
+            <option value="OPTIONS">OPTIONS</option>
+          </select>
+        </div>
+        <div class="scheduler-field">
+          <label for="schedulerHttpUrl">接口地址</label>
+          <input id="schedulerHttpUrl" placeholder="https://host/path">
+        </div>
+        <div class="full scheduler-field">
+          <label for="schedulerHttpHeaders">请求头（JSON对象，可留空）</label>
+          <textarea id="schedulerHttpHeaders" class="scheduler-code" rows="3" spellcheck="false" placeholder='{"Content-Type": "application/json"}'></textarea>
+        </div>
+        <div class="full scheduler-field">
+          <label for="schedulerHttpBody">请求体（可留空）</label>
+          <textarea id="schedulerHttpBody" class="scheduler-code" rows="4" spellcheck="false" placeholder='{"ds": "2026-09-15"}'></textarea>
+          <p class="config-note">未指定Content-Type时，JSON样式的请求体会按application/json发送；返回2xx视为成功。</p>
+        </div>
+      </div>
+
+      <div id="schedulerPythonFields" class="form-grid scheduler-type-fields hidden">
+        <div class="full scheduler-field">
+          <div class="scheduler-python-head">
+            <label for="schedulerPythonText">Python代码</label>
+            <label class="scheduler-file-picker" title="读取 .py文件内容">
+              <span><i class="manager-arrow-icon manager-arrow-up" aria-hidden="true"></i> 读取 .py文件</span>
+              <input id="schedulerPythonFile" type="file" accept=".py,text/x-python,text/plain" hidden>
+            </label>
+          </div>
+          <textarea id="schedulerPythonText" class="scheduler-code scheduler-python-text" rows="14" spellcheck="false" placeholder="import datetime\n\nprint(datetime.datetime.now().isoformat())"></textarea>
+          <p id="schedulerPythonFileHint" class="config-note">脚本仅读取内容填入编辑器，不保存上传文件；运行时使用独立Python进程，不读取项目数据库、环境变量或运行时上下文。</p>
+        </div>
+      </div>
+
+      <p class="scheduler-section-title">调度规则</p>
+      <div class="form-grid">
+        <div class="scheduler-field">
+          <label for="schedulerScheduleType">定时方式</label>
+          <select id="schedulerScheduleType">
+            <option value="interval">按固定间隔轮询</option>
+            <option value="daily">每天固定时间</option>
+            <option value="weekly">每周固定时间</option>
+            <option value="monthly">每月固定时间</option>
+            <option value="cron">Cron表达式（高级）</option>
+          </select>
+        </div>
+        <div id="schedulerIntervalField" class="scheduler-field">
+          <label for="schedulerIntervalValue">间隔时长</label>
+          <div class="scheduler-inline-split">
+            <input id="schedulerIntervalValue" type="number" min="10" max="2592000" value="30">
+            <select id="schedulerIntervalUnit" aria-label="间隔单位">
+              <option value="second">秒</option>
+              <option value="minute" selected>分钟</option>
+              <option value="hour">小时</option>
+              <option value="day">天</option>
+            </select>
+          </div>
+        </div>
+        <div id="schedulerTimeField" class="scheduler-field hidden">
+          <label for="schedulerDailyTime">执行时间</label>
+          <div id="schedulerTimePicker" class="data-time-picker">
+            <div class="data-time-control">
+              <input id="schedulerDailyTime" type="text" value="02:00" readonly aria-label="执行时间">
+              <button id="schedulerTimeToggle" type="button" class="data-time-toggle" aria-label="打开时间选择器" aria-expanded="false">⌄</button>
+            </div>
+            <div id="schedulerTimeMenu" class="data-time-menu hidden" popover="manual" role="dialog" aria-label="选择执行时间">
+              <div class="data-time-menu-head"><span>选择时间</span><button id="schedulerTimeClose" type="button" class="data-time-close" aria-label="关闭时间选择器">×</button></div>
+              <div class="data-time-columns">
+                <div class="data-time-column"><span class="data-time-label">小时</span><div id="schedulerHourOptions" class="data-time-options"></div></div>
+                <div class="data-time-column"><span class="data-time-label">分钟</span><div id="schedulerMinuteOptions" class="data-time-options"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="schedulerWeekdayField" class="scheduler-field hidden">
+          <label for="schedulerWeekday">星期</label>
+          <select id="schedulerWeekday">
+            <option value="1">周一</option>
+            <option value="2">周二</option>
+            <option value="3">周三</option>
+            <option value="4">周四</option>
+            <option value="5">周五</option>
+            <option value="6">周六</option>
+            <option value="7">周日</option>
+          </select>
+        </div>
+        <div id="schedulerMonthDayField" class="scheduler-field hidden">
+          <label for="schedulerMonthDay">每月第几天</label>
+          <input id="schedulerMonthDay" type="number" min="1" max="31" value="1">
+        </div>
+        <div id="schedulerCronField" class="full scheduler-field hidden">
+          <label for="schedulerCron">Cron表达式（分钟 小时 日 月 星期）</label>
+          <input id="schedulerCron" class="scheduler-code-input" placeholder="0 2 * * *">
+          <p class="config-note">常用示例：<button type="button" class="scheduler-cron-preset" data-cron="0 * * * *">每小时</button><button type="button" class="scheduler-cron-preset" data-cron="0 2 * * *">每天02:00</button><button type="button" class="scheduler-cron-preset" data-cron="*/10 * * * *">每10分钟</button><button type="button" class="scheduler-cron-preset" data-cron="0 9 * * 1-5">工作日09:00</button></p>
+        </div>
+      </div>
+
+      <p class="scheduler-section-title">高级设置</p>
+      <div class="form-grid">
+        <div class="scheduler-field">
+          <label for="schedulerTimeout">超时时间（秒）</label>
+          <input id="schedulerTimeout" type="number" min="5" max="3600" value="300">
+        </div>
+        <div class="scheduler-field">
+          <label for="schedulerRetryTimes">失败重试次数</label>
+          <input id="schedulerRetryTimes" type="number" min="0" max="5" value="0">
+        </div>
+        <div class="scheduler-field">
+          <label for="schedulerRetryInterval">重试间隔（秒）</label>
+          <input id="schedulerRetryInterval" type="number" min="0" max="600" value="10">
+        </div>
+      </div>
+
+      <div id="schedulerFormError" class="scheduler-form-error hidden" role="alert"></div>
+    </div>
+
+    <footer class="scheduler-drawer-foot">
+      <div class="scheduler-preview">
+        <span class="scheduler-preview-label">接下来三次执行</span>
+        <span id="schedulerPreviewTimes">—</span>
+      </div>
+      <div class="view-actions">
+        <button id="schedulerSaveBtn" class="small-btn" type="button">保存任务</button>
+        <button id="cancelSchedulerEdit" class="small-btn secondary" type="button">取消</button>
+      </div>
+    </footer>
+  </section>
+</div>

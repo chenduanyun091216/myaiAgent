@@ -1,0 +1,60 @@
+html[data-manager-booting="true"] body > * { visibility: hidden !important; }
+html[data-manager-booting="true"] body { background: var(--brand-dark, #07544f); }
+html[data-manager-booting="true"][data-auth-theme="midnight"] body { background: #07112e; }
+html[data-auth-theme="midnight"],
+html[data-auth-theme="midnight"] body { background-color: #07112e; }
+
+/* Auth views consume the shared DESIGN.md palette. The light branch (ocean / white /
+   aurora) is the default declared in templates/manager/styles.html :root; only the
+   midnight tokens are overridden here, so the login page follows the theme switch
+   without duplicating component rules. */
+html[data-auth-theme="midnight"] {
+  --auth-brand: #8fb1ff;
+  --auth-brand-strong: #8fb1ff;
+  --auth-on-brand: #0b1a2e;
+  --auth-ink: #e3ebf7;
+  --auth-muted: #a1b1c9;
+  --auth-eyebrow: #8fb1ff;
+  --auth-card-bg: #18263aef;
+  --auth-card-border: #3b4d67;
+  --auth-card-shadow: #00000080;
+  --auth-label: #c6d3e6;
+  --auth-field-bg: #101c2e;
+  --auth-field-border: #40536e;
+  --auth-focus: #8fb1ff;
+  --auth-brand-mark: #8fb1ff;
+  --auth-brand-text: #8fb1ff;
+  --auth-brand-chip-ink: #8fb1ff;
+  --auth-brand-chip-line: #40536e;
+  --auth-brand-chip-fill: #243650;
+  --auth-secondary-ink: #8fb1ff;
+  --auth-secondary-line: #40536e;
+  --auth-secondary-fill: #243650;
+  --auth-secondary-hover: #304767;
+}
+html[data-auth-theme="midnight"] .login-wrap { color-scheme: dark; }
+html[data-auth-theme="midnight"] body:has(#shell) .login-wrap {
+  --text: #e3ebf7;
+  --muted: #a1b1c9;
+  --danger: #ff9caa;
+  background-color: #07112e;
+  background-image: linear-gradient(100deg, #07112ee6 0%, #07112e99 42%, #07112e80 100%), var(--login-bg);
+}
+html[data-auth-theme="midnight"] body:has(#shell) .auth-card input:autofill {
+  -webkit-text-fill-color: var(--auth-ink);
+  box-shadow: 0 0 0 1000px var(--auth-field-bg) inset;
+}
+
+html[data-runtime-logs-pending="true"] body > * { visibility: hidden !important; }
+html[data-runtime-logs-pending="true"] body { background: var(--page, #f4f7fa); }
+html[data-runtime-logs-pending="true"][data-auth-theme="midnight"] body { background: #07112e; }
+html[data-runtime-logs-pending="true"] body::before {
+  content: '正在加载日志…';
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted, #64748b);
+  font: 14px/1.5 system-ui, sans-serif;
+}
+html[data-runtime-logs-pending="true"][data-auth-theme="midnight"] body::before { color: #a1b1c9; }

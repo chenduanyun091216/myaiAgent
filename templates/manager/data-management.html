@@ -1,0 +1,36 @@
+<section id="view-data-distribution" class="view data-distribution-view">
+  <div class="view-title page-workspace-header">
+    <div class="page-workspace-heading">
+      <div class="page-workspace-titleline"><span class="page-workspace-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M12 7v4M12 11H6v5m6-5h6v5"/></svg></span><h2>数据管理</h2></div>
+      <p>查询业务数据，配置集成、导入、调度和 SQL2API。</p>
+    </div>
+    <div class="data-management-tab-actions">
+      <button id="refreshDataIntegration" class="small-btn secondary hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.9 9a7.5 7.5 0 0 1 12.7-2L20 12M4 17v-5h5m10.1 3a7.5 7.5 0 0 1-12.7 2L4 12"/></svg><span>刷新</span></button>
+      <button id="refreshDataImport" class="small-btn secondary hidden">重置</button>
+      <button id="refreshDataScheduler" class="small-btn secondary hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.9 9a7.5 7.5 0 0 1 12.7-2L20 12M4 17v-5h5m10.1 3a7.5 7.5 0 0 1-12.7 2L4 12"/></svg><span>刷新</span></button>
+    </div>
+  </div>
+  <div class="data-management-tabs">
+    <div class="data-management-tab-list" role="tablist" aria-label="数据管理功能">
+      <button type="button" class="data-management-tab is-active" data-data-management-tab="scheduler" role="tab" aria-selected="true" aria-controls="data-scheduler-panel"><span class="data-management-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="data-management-tab-label" data-tab-label="定时调度"><span>定时调度</span></span></button>
+      <button type="button" class="data-management-tab" data-data-management-tab="integration" aria-controls="data-integration-panel"><span class="data-management-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h4a3 3 0 0 1 3 3v4a3 3 0 0 0 3 3h1"/><path d="m15 14 3 3-3 3"/><circle cx="5" cy="7" r="2"/><circle cx="19" cy="17" r="2"/></svg></span><span class="data-management-tab-label" data-tab-label="数据集成"><span>数据集成</span></span></button>
+      <button type="button" class="data-management-tab" data-data-management-tab="import" aria-controls="data-import-panel"><span class="data-management-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 16v4h14v-4"/></svg></span><span class="data-management-tab-label" data-tab-label="数据导入"><span>数据导入</span></span></button>
+      <button type="button" class="data-management-tab" data-data-management-tab="query" role="tab" aria-selected="false" aria-controls="data-query-panel"><span class="data-management-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v7c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12v7c0 1.7 3.1 3 7 3s7-1.3 7-3v-7"/></svg></span><span class="data-management-tab-label" data-tab-label="数据查询"><span>数据查询</span></span></button>
+      <button type="button" class="data-management-tab" data-data-management-tab="sql2api" role="tab" aria-selected="false" aria-controls="data-sql2api-panel"><span class="data-management-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18"/></svg></span><span class="data-management-tab-label" data-tab-label="sql2api"><span>sql2api</span></span></button>
+    </div>
+    <div id="s2a-actions" class="s2a-actions hidden"><span id="s2a-status" role="status">正在读取接口目录…</span><button type="button" id="s2a-refresh" class="small-btn secondary">刷新</button><button type="button" id="s2a-save" class="small-btn secondary" disabled>保存接口</button><button type="button" id="s2a-unpublish" class="small-btn secondary hidden">下线</button><button type="button" id="s2a-publish" class="small-btn" disabled>发布接口</button></div>
+  </div>
+    <section id="data-query-panel" class="common-tools-panel data-management-panel" data-data-query-panel role="tabpanel">
+      <article class="panel common-tools-card">
+        <div class="common-tools-card-head common-tools-database-head data-card-heading"><div class="data-management-title"><span class="data-management-kicker">DATA QUERY</span><h3><span aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v7c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12v7c0 1.7 3.1 3 7 3s7-1.3 7-3v-7"/></svg></span>数据查询</h3><p class="hint">从已授权的数据源执行查询。写入需要数据源授权和确认，执行记录写入审计。</p></div><label class="common-tools-database-select"><span>数据库</span><select id="commonToolsDatabase"><option value="">请选择业务数据源</option></select></label></div>
+        <div class="common-tools-database-workspace">
+          <div class="common-tools-editor-field"><div class="common-tools-code-editor" data-language="sql" data-editor="sql"><div class="common-tools-editor-bar"><div class="common-tools-editor-bar-left"><span>SQL</span><div class="common-tools-sql-actions"><button id="commonToolsFormatSql" class="small-btn secondary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h9M5 15h14M5 20h9M17 8l2 2-2 2M7 13l-2 2 2 2"/></svg><span>SQL格式化</span></button><button id="commonToolsRunSql" class="small-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg><span>执行SQL</span></button><button type="button" class="small-btn common-tools-workbench-button" data-open="database-workbench" aria-label="打开数据工坊"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg><span>数据工坊</span></button></div></div><span class="common-tools-editor-status">支持高亮、缩进、格式化与 ⌘/Ctrl + Enter</span></div><div class="common-tools-editor-body"><div class="common-tools-editor-gutter" aria-hidden="true"></div><pre class="common-tools-editor-highlight" aria-hidden="true"><code></code></pre><textarea id="commonToolsSql" rows="18" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="SQL编辑器" placeholder="SELECT ..."></textarea></div></div></div>
+          <div id="commonToolsSqlResult" class="common-tools-sql-result">等待执行…</div>
+        </div>
+      </article>
+    </section>
+  {% include "manager/data-integration.html" %}
+  {% include "manager/data-import.html" %}
+  {% include "manager/scheduler.html" %}
+  {% include "manager/sql2api.html" %}
+</section>

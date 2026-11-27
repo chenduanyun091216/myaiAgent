@@ -1,0 +1,192 @@
+{% block manager_document %}
+<!DOCTYPE html>
+<html lang="zh-CN" class="manager-scrollbars">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyAIAgent 管理台</title>
+    <script src="/myai/manager/assets/manager/auth/auth-theme.js?v=20261027-log-loading-01-refresh-paint-01"></script>
+    <link rel="stylesheet" href="/myai/manager/assets/manager/auth/auth-theme.css?v=20261027-log-loading-01-refresh-paint-01-20261105-theme-tokens-01-auth-color-scope-01">
+    <link rel="stylesheet" href="/myai/manager/assets/manager/shared/manager-cache.css?v=20261029-01">
+    <link rel="icon" type="image/png" href="/myai/manager/assets/manager/shared/manager-logo.png?v=20261019-01">
+{% block chat_base_styles %}
+    {% include "manager/styles.html" %}
+    <link rel="stylesheet" href="/myai/manager/assets/manager/shared/manager-scrollbars.css?v=20261105-menu-scan-slice-01-dbw-focus-01-chat-table-focus-01-20261126-modal-layer-02">
+{% endblock chat_base_styles %}
+    <script src="/myai/manager/assets/manager/shared/manager-assets.js?v=20261029-01"></script>
+    {% include "manager/dependencies-head.html" %}
+</head>
+<body>
+{% include "manager/auth.html" %}
+<div id="shell" class="shell" data-theme="ocean" data-layout="rail">
+    {% include "manager/sidebar.html" %}
+    <main class="content">
+        <header class="content-header">
+            <div class="breadcrumb">
+                <strong id="pageTitle">工作台</strong>
+                <span>　/　MyAIAgent Intelligence Platform</span>
+            </div>
+            <div class="header-status">
+                <span class="status-dot"></span>
+                <span class="status-label">管理服务在线</span>
+            </div>
+        </header>
+        {% include "manager/dashboard-v2.html" %}
+        {% include "manager/chat.html" %}
+        {% include "manager/agent-studio.html" %}
+        {% include "manager/knowledge-base.html" %}
+        {% include "manager/vector.html" %}
+        {% include "manager/files.html" %}
+        {% include "manager/data-management.html" %}
+        {% include "manager/tools.html" %}
+        {% include "manager/common-tools.html" %}
+        {% include "manager/database-workbench.html" %}
+        {% include "manager/template-management.html" %}
+    {% include "manager/users.html" %}
+{% include "manager/runtime-logs.html" %}
+{% include "manager/announcements.html" %}
+{% include "manager/workflow.html" %}
+</main>
+<button id="openPersonalFavorites" class="favorites-entry" type="button" aria-label="个人收藏箱" aria-haspopup="dialog" aria-controls="personalFavoritesPanel" aria-expanded="false"><span class="favorites-entry-icon" aria-hidden="true"><img src="/myai/manager/assets/manager/personal-favorites/favorites-box.png?v=20261008-images-01" width="28" height="28" alt="" draggable="false"></span><span class="favorites-entry-label">个人收藏箱</span></button>
+{% include "manager/personal-favorites.html" %}
+{% include "manager/quick-access.html" %}
+<dialog id="abaoInbox" data-manager-native-scrollbar aria-labelledby="abaoInboxTitle">
+  <img class="abao-inbox-rocket" src="/myai/manager/assets/manager/wichat/inbox-icons/rocket.png?v=20261109-hd-01" alt="" aria-hidden="true">
+  <div class="abao-inbox-shell">
+    <header class="abao-inbox-header">
+      <span class="abao-inbox-header-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 4 2 6 2 6H4s2-2 2-6Zm4 9a2 2 0 0 0 4 0"/></svg>
+      </span>
+      <div>
+        <h2 id="abaoInboxTitle">我的提醒</h2>
+        <p id="abaoInboxOverview">消息提醒与公告</p>
+      </div>
+      <button id="abaoInboxClose" type="button" aria-label="关闭我的提醒" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 8 8m0-8-8 8"/></svg>
+      </button>
+    </header>
+    <div class="abao-inbox-content">
+      <p id="abaoInboxStatus" role="status"></p>
+      <div id="abaoInboxRows"></div>
+    </div>
+    <footer class="abao-inbox-footer">
+      <div id="abaoInboxAnnouncementPager" class="abao-inbox-announcement-pager" role="group" aria-label="公告翻页" hidden>
+        <button id="abaoInboxAnnouncementPrev" type="button">上一条</button>
+        <span id="abaoInboxAnnouncementPage" aria-live="polite"></span>
+        <button id="abaoInboxAnnouncementNext" type="button">下一条</button>
+      </div>
+      <button id="abaoInboxMore" type="button" hidden>加载更多提醒</button>
+      <button id="abaoInboxReadAll" type="button" disabled>本页标为已读</button>
+    </footer>
+  </div>
+</dialog>
+</div>
+<link rel="stylesheet" href="/myai/manager/assets/manager/wichat/abao-inbox.css?v=20261109-03-hide-empty-01-compact-01-dialog-01-center-01-surface-02-single-01-wide-01-icons-01-row-fit-01-theme-01-pop-01-soft-motion-04-announcement-page-01-compact-ticker-02-close-corner-01">
+{% include "manager/wichat.html" %}
+{% include "manager/overlays.html" %}
+{% include "manager/dependencies-body.html" %}
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/upload-progress.css?v=20261109-01">
+<script src="/myai/manager/assets/manager/shared/upload-progress.js?v=20261109-01"></script>
+{% include "response-crypto.html" %}
+<script src="/myai/manager/assets/manager/shared/manager-permissions.js?v=20261022-07"></script>
+<script src="/myai/manager/assets/manager/shared/card-delete-motion.js?v=20261030-05-dialog-overlay-01-dialog-particle-origin-01-popover-particles-01-particle-target-01-20261104-chat-reflow-sync-01-20261104-grid-gap-settle-01-20261112-soft-delete-02"></script>
+<script src="/myai/manager/assets/manager/shared/manager-session.js?v=20261015-01-20261105-activity-01"></script>
+    <link rel="stylesheet" href="/myai/manager/assets/manager/shared/file-preview.css?v=20261030-preview-motion-04-html-tab-02-20261126-open-html-01-20261126-preview-dark-01">
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/file-preview-content.css?v=20261005-03">
+<script src="/myai/manager/assets/manager/shared/file-preview-content.js?v=20261028-bounded-preview-01"></script>
+<script src="/myai/manager/assets/manager/shared/file-preview.js?v=20261028-bounded-preview-01-20261030-preview-motion-03-pdf-modal-01-image-fit-01-cached-content-01-html-tab-02-20261126-open-html-01-20261126-preview-dark-01"></script>
+<link rel="stylesheet" href="/myai/manager/assets/manager/wichat/wichat.css?v=group-abao-single-01-abao-ops-01-abao-group-20261110-20261105-abao-memory-03-close-cross-01-20261105-abao-memory-drawer-01-ordinary-button-hidden-01-compose-gap-01-wichat-polish-05-search-inline-add-hairline-lighter-01-abao-memory-tabs-settings-02-select-time-titles-01-drawer-fix-02-soft-transitions-01-drawer-width-465-01-memory-entry-height-22-01-side-footer-unified-01-20261103-refresh-spacing-02-selected-card-chat-tone-01-abao-drawer-soft-01-20261105-switch-no-flash-01-20261106-wichat-input-font-01-abao-context-01-small-01-divider-01-height-20-01-general-notice-01-reference-pill-01-inline-footer-01-compact-pill-01-notice-small-01-bold-01-memory-gap-01-20261110-notify-removal-01-20261110-group-recall-02-menu-01-image-placeholder-01-menu-hover-02-20261111-reload-reopen-01-send-button-flight-01-shared-switch-01-20261111-floating-base-bounds-01-memory-polish-01-equal-tabs-01-default-window-01-abao-title-badge-01-action-menu-01-20261111-midnight-surfaces-02-wichat-selection-flat-01-refresh-theme-02-refresh-motion-01-abao-hover-lift-01-day-divider-04-multi-paste-01-direct-transfer-web-03-progress-style-02-chat-picker-01-chat-picker-stable-01-group-title-padding-01-abao-followup-knowledge-01-favorites-actions-01-20261123-at-menu-01-retired-theme-01-20261126-avatar-actions-01">
+<script src="/myai/manager/assets/manager/wichat/wichat-drag.js?v=20260924-01"></script>
+<script type="application/x-manager-script" data-manager-asset="screenshot" data-src="/myai/manager/assets/manager/wichat/js-web-screen-shot-2.0.2.umd.js?v=20260929-03"></script>
+<script src="/myai/manager/assets/manager/wichat/wichat-attachments.js?v=20261005-03"></script>
+<script src="/myai/manager/assets/manager/wichat/sync.js?v=20261104-message-id-order-01-20261104-render-order-01"></script>
+<script src="/myai/manager/assets/manager/wichat/window-motion.js?v=20261112-launcher-bounce-02-recovery-01"></script>
+<script src="/myai/manager/assets/manager/wichat/transfer-data.js?v=3"></script>
+<script src="/myai/manager/assets/manager/wichat/transfer-storage.js?v=3"></script>
+<script src="/myai/manager/assets/manager/wichat/transfer-session.js?v=7"></script>
+<script src="/myai/manager/assets/manager/wichat/transfers.js?v=3"></script>
+<script src="/myai/manager/assets/manager/wichat/wichat.js?v=abao-no-games-01-attachment-retention-02-group-abao-single-01-abao-ops-02-abao-group-20261110-20261024-knowledge-01-topbar-launcher-01-chinese-spacing-01-manager-cache-01-empty-history-retry-01-20261030-send-flight-01-pet-layout-position-01-20261030-send-right-rise-05-delete-particles-01-droplet-02-list-retry-01-top-layer-wichat-01-top-layer-menus-01-top-layer-overlays-01-top-layer-modal-01-screenshot-layer-01-toast-layer-01-pet-layer-01-pet-raise-01-publish-multi-01-dialog-submit-reset-01-dialog-submit-reset-02-delete-reflow-01-delete-reflow-02-delete-reflow-03-delete-state-render-01-delete-error-render-01-delete-generations-01-delete-current-cleanup-01-delete-draft-cleanup-01-message-delete-particles-01-message-reflow-01-message-links-01-minimize-01-initial-empty-list-render-01-empty-confirm-retry-01-agent-studio-favorites-layer-01-workbench-stationary-01-workspace-bottom-align-02-wichat-favorites-layer-01-send-bottom-settle-01-20261103-manual-refresh-01-20261103-close-offset-01-20261103-close-quarter-01-close-after-scale-01-20261104-image-copy-menu-02-close-position-03-20261104-close-corner-center-01-abao-mvp-01-20261104-abao-jump-01-20261104-abao-list-fixed-first-01-20261104-abao-no-context-menu-01-20261104-mode-arrow-01-ime-selection-01-20261104-abao-markdown-01-20261104-markdown-whitespace-01-20261104-abao-disable-slash-01-20261104-order-at-render-01-20261105-abao-memory-02-20261105-abao-memory-location-01-20261105-activity-01-20261105-abao-memory-drawer-01-20261105-switch-no-flash-01-abao-jump-minimize-01-20261106-abao-loading-layout-01-20261107-abao-knowledge-02-abao-context-01-divider-01-general-notice-01-abao-references-01-reference-pill-01-inline-footer-01-memory-hint-01-inbox-01-upload-progress-01-unread-live-01-inbox-view-read-0001-message-recall-01-20261110-notify-removal-01-abao-jump-cleanup-01-20261110-group-recall-02-image-placeholder-01-abao-member-protection-01-20261111-wichat-timeout-01-20261111-reload-reopen-01-send-button-flight-01-20261111-floating-base-bounds-01-20261111-auth-layer-close-01-sync-error-fallback-01-poll-15s-01-sync-response-01-partial-recovery-01-default-window-01-abao-title-badge-01-20261112-launcher-bounce-01-attachment-upload-feedback-01-size-limit-message-01-day-divider-02-multi-paste-01-direct-transfer-web-03-cancel-01-local-recovery-02-fast-read-01-chat-picker-01-abao-followup-knowledge-01-unified-copy-01-shared-confirm-01-20261123-at-menu-01-html-tab-02-send-confirm-01"></script>
+<script src="/myai/manager/assets/manager/wichat/abao-inbox.js?v=20261109-04-hide-empty-01-center-01-single-01-wide-01-icons-01-pop-01-manage-01-soft-motion-04-ticker-fade-01-announcement-page-01-return-fade-01-unread-live-01-inbox-view-read-0001-auto-close-01-20261121-manual-open-01"></script>
+<script src="/myai/manager/assets/manager/wichat/abao-memory.js?v=20261105-10-tabs-time-pickers-01-drawer-fix-02-soft-transitions-01-exclusive-time-01-memory-confirm-01-shared-switch-01-20261111-notification-retry-01-memory-polish-01-equal-tabs-01-abao-followup-knowledge-01-shared-confirm-01"></script>
+<script src="/myai/manager/assets/manager/api-docs/api-docs.js?v=20261028-remove-common-operations-tab-01-upload-progress-01-glass-tabs-01-compact-tabs-02-panel-fade-01-20261112-doc-manual-01-help-picker-01-flush-layout-01-docs-frame-02-20261122-doc-manual-tabs-01-tool-grid-removal-01"></script>
+{% include "manager/scripts.html" %}
+<link rel="stylesheet" href="/myai/manager/assets/manager/runtime-logs/runtime-logs.css?v=20261027-log-only-02-all-menu-base-01-panel-outline-01">
+{% block chat_enterprise_style %}
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/manager-enterprise.css?v=20261027-data-status-nowrap-01-20261029-failed-status-red-01-template-prompt-left-01-20261029-file-user-icon-clean-02-settings-overflow-01-chat-session-menu-01-chat-frame-theme-outline-01-no-shadow-02-session-width-01-chat-context-menu-fit-01-pinned-icon-red-01-chat-pin-marker-01-chat-pin-overlay-02-chat-session-left-gap-01-system-tabs-logs-05-themed-selected-01-20261104-overlay-scrollbars-01-20261105-action-hierarchy-02-chat-sidebar-wichat-tone-04-form-composer-04-hairline-lighter-01-chat-outer-12-01-template-card-theme-outline-01-owner-badge-no-border-01-logs-tab-plain-01-work-rail-chat-style-01-20261105-midnight-composer-01-20261105-topbar-nav-ellipsis-01-20261105-template-field-fill-01-20261105-p2-motion-scope-01-20261105-batch-sidebar-01-20261106-data-form-fit-01-form-grid-fill-01-20261106-route-rows-3-01-confirm-buttons-01-20261111-floating-sidebar-content-width-02-equal-card-height-01-sidebar-depth-01-shared-base-01-shared-base-depth-01-chat-floating-base-02-chat-composer-icons-01-chat-history-actions-01-all-menu-base-01-textured-switch-02-shared-switch-01-all-themes-3d-03-white-frost-01-midnight-depth-01-g2-cards-03-shell-restore-01-drawer-radius-02-switch-theme-01-switch-depth-01-static-outer-card-01-template-config-popover-04-20261111-idle-motion-01-20261111-drawer-radius-03-20261111-white-shell-contrast-02-soft-depth-01-action-menu-01-appearance-density-02-sidebar-settle-01-sidebar-rebound-space-01-nav-intro-04-shared-composer-send-01-shared-upload-icon-01-nav-text-press-02-nav-intro-loop-01-nav-intro-clear-01-nav-intro-bounce-02-variable-count-01-sidebar-handle-overflow-01-user-edit-save-tone-03-white-rail-neutral-01-logout-hover-03-sidebar-account-plain-01-footer-size-03-account-divider-02-chat-send-hover-01-batch-style-01-chat-bottom-gap-02-soft-chat-border-01-sidebar-actions-hover-01-chat-history-bubble-01-workspace-outline-gray-rollback-01-shared-kpi-01-data-column-gap-01-chat-frame-06-template-outline-align-02-manager-panel-outline-02-user-toolbar-32-03-users-outer-shadow-01-edge-shadow-01-clean-outline-02-scheduler-overview-outline-01-scheduler-metrics-01-scheduler-align-list-01-user-dialog-button-parity-01-user-activity-toolbar-01-strategy-actions-center-01-user-base-shadow-01-chat-footer-align-01-chat-model-02-compact-send-01-model-borderless-02-no-focus-frame-01-midnight-chat-surface-01-template-add-hairline-01-chat-history-title-01-template-hover-soft-01-midnight-unified-composer-01-midnight-soft-outline-01-myai-retired-cleanup-01">
+{% endblock chat_enterprise_style %}
+<link rel="stylesheet" href="/myai/manager/assets/manager/app-config/cards.css?v=group-abao-compact-02-20261028-app-config-cards-05-title-nowrap-01-manager-chat-gap-01-rag-remove-center-01-app-config-hover-clip-01-rag-remove-svg-center-01-app-config-hover-static-01-hover-lift-clearance-03-categories-05-equal-card-heights-01-system-config-grid-03-group-layout-01-config-compact-01-responsive-config-grid-01-compact-first-row-02-equal-grid-rows-02-bottom-gap-01-query-engine-select-01-uniform-224px-01-embed-remove-01-20261126-prompt-inset-01-20261126-security-card-compact-01-myai-connections-01-myai-20261126-02">
+<link rel="stylesheet" href="/myai/manager/assets/manager/users/roles.css?v=20261114-user-list-scroll-01">
+<link rel="stylesheet" href="/myai/manager/assets/manager/app-config/query-prompts.css?v=20261028-agent-studio-config-04-20261029-bilingual-prompts-01-restore-buttons-compact-01-ai-sql-prompt-config-01-button-width-01-prompt-drawer-motion-01-uniform-06s-01-sqlai-en-default-01-native-dialect-select-01-abao-prompt-editor-03-20261119-nl2sql-01-dialog-select-01-20261126-engine-card-compact-01-myai-20261126-02">
+<link rel="stylesheet" href="/myai/manager/assets/manager/dashboard/dashboard-v2.css?v=20261111-flat-hero-01-content-height-01-all-themes-3d-02-white-frost-01-midnight-depth-01-g2-card-edges-02-shortcut-left-accent-02-shortcuts-panel-shadow-01-usage-bar-hover-01-appearance-density-02-shared-kpi-01-kb-vector-outline-01-midnight-no-edge-01-retired-theme-01">
+<link rel="stylesheet" href="/myai/manager/assets/manager/agent-studio/agent-studio.css?v=mentions-02-20261028-progress-details-04-workbench-theme-02-progress-archive-01-three-pane-ui-04-reference-glass-02-demo-01-tabs-compact-02-personal-icons-03-workbench-button-02-workbench-button-left-01-tool-grid-03-compact-head-01-avatars-02-workbench-polish-01-details-compact-01-gap-tool-cards-03-soft-border-01-pale-compact-02-agent-tabs-01-tool-scrollbar-01-list-compact-01-scroll-edge-02-card-gap-01-work-history-align-01-glass-surface-02-tools-width-10-studio-transparent-surfaces-01-disabled-cursor-01-tool-icon-small-01-work-close-style-01-project-picker-compact-05-panel-unblur-01-reconnect-border-01-list-width-10-tools-width-10-card-width-5-details-width-10-workbench-modal-mask-01-button-icon-clear-01-mask-fullscreen-02-modal-card-borderless-01-frame-borderless-02-frame-outline-03-confirm-overlay-01-agent-studio-output-space-02-trial-stream-02-work-file-row-compact-01-work-file-hover-red-01-work-file-icon-tint-01-work-file-icon-saturation-02-project-note-removed-01-workbench-directory-01-batch-select-gap-01-icon-tilt-01-agent-menu-width-01-list-scrollbar-space-01-contextmenu-transform-fix-02-list-gutters-01-20261029-agent-avatars-03-scenario-intro-10-manual-file-download-01-bulk-archive-01-workbench-actions-01-download-label-01-list-side-gap-01-workbench-actions-compact-02-list-center-width-10-local-file-bridge-01-bridge-install-guide-01-bridge-warning-link-01-agent-pin-02-chat-agent-04-work-pin-delete-01-work-single-run-nav-01-bridge-dialog-polish-01-bridge-dialog-polish-02-bridge-dialog-polish-03-bridge-dialog-polish-04-bridge-dialog-polish-05-bridge-dialog-polish-06-work-conversation-width-01-workbench-rebind-01-rebind-icon-size-01-upload-control-alignment-01-upload-control-radius-01-search-hover-01-work-history-font-01-personal-dialog-chat-01-agent-card-border-01-agent-card-border-02-agent-active-mode-red-01-tool-column-transition-01-tool-column-transition-02-tool-column-width-01-tool-column-width-02-tool-column-width-03-left-width-cleanup-01-tool-card-stagger-01-left-track-pin-01-tool-columns-soft-01-layout-sync-01-tool-columns-soft-02-workbench-frame-hover-fix-01-workbench-content-anchor-01-workbench-layer-order-01-chat-agent-upload-01-chat-agent-stream-markdown-01-workspace-validation-progress-01-workbench-navigation-visibility-01-personal-tools-readonly-01-workspace-progress-center-01-agent-tool-icons-48x38-01-workbench-close-outside-01-20261104-scrollbar-edge-01-20261104-tool-panel-gap-01-20261104-close-x-center-01-folder-binding-immutable-01-20261104-work-scroll-viewport-01-focus-ring-01-work-history-compact-01-work-rail-chat-style-01-action-menu-01-workspace-attachments-01-list-soft-depth-01-workspace-tree-edit-02-shared-menu-01-context-download-01-context-create-01-work-attachment-layout-03-upload-tabs-05-more-button-compact-01-create-gap-01-history-title-inset-02-remove-upload-target-01-history-vertical-center-01-chat-mode-compact-01-chat-mode-bottom-01-chat-mode-align-01-system-selection-motion-01-panel-bottom-edge-02-unified-outline-01-workspace-outline-01-divider-outline-01-edge-shadow-01-clean-outline-02-midnight-soft-outline-01-custom-tool-drawer-20261120-01-scenario-grid-20261123-01-tool-panel-action-01-agent-list-width-01-custom-tool-controls-01-personal-selection-motion-01-chat-avatars-01-tool-json-editor-01-tool-name-tooltip-01-tool-card-badge-02-tool-drawer-syntax-contrast-01-tool-card-size-01-dialogue-stream-progress-01-knowledge-picker-entry-03-scenario-tabs-02-bridge-message-wrap-01">
+<link rel="stylesheet" href="/myai/manager/assets/manager/knowledge-base/knowledge-base.css?v=20261106-search-collapse-corners-01-20261027-kb-podium-account-position-01-search-composer-02-chart-tune-01-theme-outline-02-badge-overlap-01-badge-alignment-06-nav-yellow-02-chip-border-01-hot-rule-header-01-tag-system-ink-01-dark-border-soft-01-attachment-hover-01-search-chrome-borderless-01-search-frame-match-01-search-suggestion-hover-soft-01-icon-tilt-01-hover-lift-01-20261029-upload-file-hint-01-file-hover-01-contributor-drawer-01-scope-two-cards-02-preview-outside-close-02-search-history-motion-05-search-tag-theme-01-search-card-rise-03-stat-compact-01-ocr-switch-02-all-hot-button-01-compact-gutters-progress-01-upload-form-fullwidth-01-stat-icon-visual-scale-01-stat-icon-bigger-gap-01-20261106-kb-safari-dropdown-motion-01-like-burst-01-search-waterdrop-01-shared-switch-01-header-hover-lift-02-header-button-colors-01-knowledge-card-menu-01-drawer-base-alignment-01-search-exit-podium-01-joined-drawer-corners-02-champion-centered-shadow-02-panel-radius-01-search-no-focus-ring-01-drawer-seam-shape-01-kb-vector-outline-01-edge-shadow-01">
+<script src="/myai/manager/assets/manager/knowledge-base/knowledge-base.js?v=20261027-kb-leaderboard-metrics-03-chart-aspect-01-duplicate-warning-01-trend-width-01-confirm-modal-01-chinese-spacing-01-ingestion-limits-20261028-01-20261029-archive-upload-02-manager-cache-01-contributor-drawer-01-home-cache-compat-01-scope-two-cards-02-preview-outside-close-02-search-card-rise-03-author-full-name-02-delete-particles-01-reflow-01-ocr-switch-02-wichat-publish-batch-01-common-download-retention-01-all-hot-button-01-compact-gutters-progress-01-upload-progress-01-like-burst-01-shared-switch-01-20261111-search-pagination-01-knowledge-card-menu-01-search-exit-01-action-feedback-01-drawer-seam-02-knowledge-reflow-04"></script>
+<link rel="stylesheet" href="/myai/manager/assets/manager/workflow/workflow.css?v=20261029-2-editor-overlay-duplicate-01-kb-multi-compact-01-canvas-meta-01-canvas-inline-01-meta-up-2px-01-meta-content-width-01-palette-transparent-03-chat-hover-20261111-floating-base-02-shared-switch-01-all-themes-3d-01-g2-card-edges-02-node-radius-12-edges-02-hint-up-2px-action-menu-01-plain-node-heading-02-node-menu-02-node-edge-01-clean-outline-02-midnight-soft-outline-01-node-selection-outline-02-retired-theme-01">
+<link rel="stylesheet" href="/myai/manager/assets/manager/scheduler/scheduler.css?v=20261111-overview-spacing-03-shared-switch-01-static-outer-card-01-results-gap-01-scheduler-metrics-01-run-scroll-02-scheduler-align-list-01-metric-hover-no-outline-01-strategy-badges-01-metric-filters-01-selected-02-refresh-align-01-metric-motion-01-compact-metrics-02-task-actions-center-01-overview-divider-01-task-count-breakdown-01-metric-shadow-gutter-01-metric-density-03-overview-align-01-metric-slide-01-run-cell-align-01-integration-theme-01-task-actions-center-02-midnight-soft-outline-01-myai-retired-cleanup-01">
+<link rel="stylesheet" href="/myai/manager/assets/manager/files/file-manager.css?v=20261028-icon-tilt-01-shared-switch-01-download-warning-01-panel-radius-01-compact-toolbar-02-metric-outline-01-workspace-outline-01-shared-kpi-01-20261126-search-surface-01">
+<link rel="stylesheet" href="/myai/manager/assets/manager/vector/vector-files.css?v=20261107-vector-card-outline-01-20261029-uploaded-documents-icon-02-20261104-overlay-scrollbars-01-20261106-import-hover-lift-01-shared-switch-01-vector-align-02-vector-corners-01-workspace-outline-01-kb-vector-outline-01-clean-outline-02-20261126-panel-gap-01-20261126-card-hover-border-01">
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/manager-workspace-heading.css?v=20261111-template-api">
+{% block chat_content_styles %}
+<link rel="stylesheet" href="/myai/manager/assets/manager/chat/chat-files.css?v=20261003-01-db-search-02-shared-switch-01-local-reveal-01-db-scope-hint-01-csv-01-icon-01-corner-01-pinned-01-mode-hint-03-mode-transition-01-label-center-02">
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/manager-syntax.css?v=20260927-01-20261126-preview-dark-01">
+{% endblock chat_content_styles %}
+<script type="application/x-manager-script" data-manager-asset="workflow" data-src="/myai/manager/assets/manager/workflow/workflow.js?v=20261105-05-option-badge-colors-01-dropdown-close-01-upload-progress-01-node-flight-01-drag-frame-01-soft-flight-02-button-titles-01-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/scheduler/scheduler.js?v=20261106-time-menu-flip-up-01-run-scroll-02-scheduler-align-list-01-unified-strategies-03-metric-filters-01-success-01-task-count-breakdown-01-metric-slide-01-running-state-01-20261118-run-duration-01-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/files/file-manager.js?v=20261102-common-download-delete-warning-01-upload-progress-01-favorites-catalog-01-detail-exit-01-action-feedback-01-20261126-open-html-01"></script>
+<script src="/myai/manager/assets/manager/vector/vector-files.js?v=20261107-source-index-cleanup-01"></script>
+<script src="/myai/manager/assets/manager/chat/chat-files.js?v=20261013-02-chinese-spacing-01-upload-progress-01-shared-attachments-01"></script>
+<script src="/myai/manager/assets/manager/agent-studio/workspace-sync.js?v=20261028-file-operations-03"></script>
+<script src="/myai/manager/assets/manager/agent-studio/workspace-files.js?v=20261124-02"></script>
+<script src="/myai/manager/assets/manager/agent-studio/work-composer.js?v=20261028-mentions-04"></script>
+<script src="/myai/manager/assets/manager/agent-studio/local-file-bridge.js?v=20261031-local-file-bridge-timeout-01-fingerprint-cache-01-close-check-time-01-extension-context-recovery-01-20261107-bridge-recovery-01-20261110-notify-removal-01"></script>
+<script src="/myai/manager/assets/manager/agent-studio/scenario.js?v=20261123-tabs-02"></script>
+<script src="/myai/manager/assets/manager/agent-studio/agent-studio.js?v=20261031-bridge-install-guide-01-delete-motion-immediate-01-bridge-warning-link-01-agent-pin-01-chat-agent-04-work-pin-delete-01-work-single-run-nav-01-bridge-dialog-focus-01-workbench-view-motion-01-workbench-rehost-01-workbench-modal-top-layer-01-workbench-popover-layer-01-workbench-page-enter-01-workbench-rebind-01-work-folder-default-collapsed-01-work-stop-01-work-icons-sequential-01-personal-dialog-chat-01-personal-icons-cycle-01-work-reflow-apply-01-agent-delete-reflow-01-agent-delete-reflow-02-tool-column-transition-02-tool-column-width-01-tool-column-width-02-tool-column-width-03-left-width-cleanup-01-tool-card-stagger-01-chat-layout-timer-decl-01-left-track-pin-01-tool-columns-soft-01-chat-stream-01-tool-columns-soft-02-work-sync-recovery-01-work-rebind-name-01-work-rebind-reset-01-workbench-overlays-04-workbench-content-anchor-01-workspace-retention-01-chat-agent-upload-01-shared-frame-bounds-01-chat-agent-stream-markdown-01-incremental-sync-01-close-incremental-01-workspace-progress-01-system-workagent-bridge-exempt-01-new-agent-default-dialogue-chat-01-personal-tools-readonly-01-workbench-close-outside-01-20261103-close-offset-01-20261103-close-quarter-01-close-after-scale-01-20261104-close-inset-01-20261104-close-corner-center-01-20261104-close-inset-02-folder-binding-immutable-01-workspace-restart-reload-01-20261105-agent-menu-close-01-20261107-bridge-recovery-01-upload-progress-01-20261111-floating-base-bounds-01-shared-composer-send-01-system-work-upload-01-workspace-tree-edit-02-shared-menu-01-context-download-01-context-create-02-blank-clear-01-preview-double-click-01-system-workspace-owner-01-remove-upload-target-01-button-titles-01-current-card-01-chat-mode-bottom-01-tool-copy-01-system-selection-motion-01-workagent-return-01-custom-tool-drawer-20261120-01-scenario-publish-20261123-02-tool-panel-action-01-custom-tool-controls-01-personal-selection-motion-01-chat-avatars-01-tool-json-editor-01-tool-name-tooltip-01-tool-card-badge-01-tool-card-size-02-dialogue-stream-progress-02-knowledge-picker-entry-03-shared-confirm-01-workspace-files-01-workspace-html-preview-03-workspace-limits-01-myai-20261126-02-myai-labels-01"></script>
+<script src="/myai/manager/assets/manager/dashboard/dashboard-v2.js?v=20261105-usage-draw-scheduler-01-20261111-usage-bar-hover-01"></script>
+<link rel="stylesheet" href="/myai/manager/assets/manager/common-tools/common-tools.css?v=20261029-editor-overlay-04-tab-spacing-01-aes-controls-32-01-20261123-wider-01-selection-font-01">
+<script src="/myai/manager/assets/manager/common-tools/common-tools.js?v=20261026-compare-row-scroll-sync-02-ui-spacing-01-chinese-spacing-01-20261105-activity-01-20261106-sql-run-selection-01-action-feedback-01-20261123-aes-timestamp-01-bda-key-01-copy-icon-01-myai-20261126-02-retired-cleanup-01"></script>
+<link rel="stylesheet" href="/myai/manager/assets/manager/database-workbench/database-workbench.css?v=20261029-editor-overlay-02-workbench-close-outside-01-20261104-close-x-center-01-20261104-run-stop-icon-01-20261105-dbw-filter-width-01-20261105-dbw-picker-fill-01-20261106-close-hidden-by-default-01-bottom-gap-01-tab-spacing-02-action-menu-01-20261124-column-resize-01-run-loading-icon-01-result-window-editor-01-pagination-buttons-01-myai-20261126-02">
+<link rel="stylesheet" href="/myai/manager/assets/manager/database-workbench/workbench-appearance.css?v=20261029-editor-overlay-02-g2-card-edges-01-fill-floating-base-01-myai-20261126-02">
+<script src="/myai/manager/assets/manager/database-workbench/table-actions.js?v=20261023-admin-export-01-ui-spacing-01-chinese-spacing-01-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/database-workbench/workspace.js?v=20261018-01-ui-spacing-01-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/database-workbench/database-workbench.js?v=20261029-editor-overlay-02-workbench-close-outside-02-20261103-close-quarter-01-close-after-scale-01-20261103-view-animation-sync-01-close-after-scale-01-20261104-close-inset-01-20261104-close-corner-center-01-20261104-close-inset-02-20261104-layout-resync-01-20261104-run-stop-icon-02-20261105-close-after-load-01-glass-tabs-01-20261124-column-resize-01-button-titles-01-action-feedback-01-run-loading-icon-01-ddl-result-01-result-window-editor-01-page-size-20-load-all-cap-2000-pagination-buttons-01-schema-save-feedback-01-myai-20261126-02-retired-cleanup-01"></script>
+{% block chat_themed_select_assets %}
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/themed-select.css?v=20261105-06-option-badge-colors-02-drawer-fix-02-soft-transitions-01-vertical-scroll-only-01-tool-name-tooltip-01-retired-theme-01">
+<script src="/myai/manager/assets/manager/shared/themed-select.js?v=20261105-07-abao-popover-layer-01-drawer-fix-02-dropdown-close-01-model-borderless-02-custom-tool-controls-01-tool-name-tooltip-01-dialog-select-01"></script>
+{% endblock chat_themed_select_assets %}
+<script src="/myai/manager/assets/manager/app-config/connections.js?v=2-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/app-config/categories.js?v=group-abao-single-01-20261102-categories-03-icons-01-20261104-abao-prompt-01-system-config-stack-01-group-layout-01-config-compact-01-responsive-config-grid-01-panel-fade-01-equal-grid-rows-01-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/app-config/embed-apps.js?v=20261123-themed-select-01-shared-confirm-01-http-example-01-myai-20261126-02"></script>
+<link rel="stylesheet" href="/myai/manager/assets/manager/vendor/quill-2.0.3/quill.snow.css">
+<link rel="stylesheet" href="/myai/manager/assets/manager/app-config/announcements.css?v=20261112-history-auto-columns-01-myai-20261126-02">
+<script src="/myai/manager/assets/manager/vendor/quill-2.0.3/quill.js"></script>
+<script src="/myai/manager/assets/manager/app-config/announcements.js?v=20261112-resume-01-myai-20261126-02"></script>
+<link rel="stylesheet" href="/myai/manager/assets/manager/api-docs/api-docs.css?v=20261028-custom-docs-empty-left-01-shared-switch-01-compact-tabs-01-20261112-doc-manual-01-help-picker-01-toc-border-01-toc-stretch-01-panel-radius-01-toc-gap-01-clean-outline-02-flush-layout-02-20261117-flat-api-tabs-01-20261122-doc-manual-tabs-01">
+<link rel="stylesheet" href="/myai/manager/assets/manager/personal-favorites/personal-favorites.css?v=20261027-title-icon-01-ui-spacing-01-card-gap-01-workbench-overlays-01-position-01-20261104-overlay-scrollbars-01-soft-surface-02-cards-edge-02-editor-size-01-pin-20261123-01-detail-width-01">
+<link rel="stylesheet" href="/myai/manager/assets/manager/quick-access/quick-access.css?v=20261106-close-01-20261027-workbench-right-drawer-01-card-flight-01-hover-scale-01-height-01-motion-01-workbench-layer-01-20261104-overlay-scrollbars-01-drag-sort-01-soft-surface-02-20261111-idle-motion-01-20261111-left-radius-01-myai-20261126-02">
+{% block chat_close_icon_styles %}
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/manager-x-icons.css?v=20261002-03">
+{% endblock chat_close_icon_styles %}
+<script src="/myai/manager/assets/manager/personal-favorites/personal-favorites.js?v=20261023-footer-01-ui-spacing-01-delete-particles-01-reflow-01-insert-01-workbench-overlays-01-close-backdrop-guard-01-drawer-no-jump-01-wichat-layer-01-upload-progress-01-favorites-catalog-01-detail-exit-03-pin-20261123-02-dialog-edit-01"></script>
+<script src="/myai/manager/assets/manager/quick-access/quick-access.js?v=20261106-close-01-20261027-workbench-right-drawer-01-card-flight-01-chinese-spacing-01-workbench-layer-01-drag-sort-01-query-workbench-access-01-20261112-doc-manual-tabs-02-myai-20261126-02-myai-labels-01"></script>
+<script src="/myai/manager/assets/manager/shared/manager-scrollbars.js?v=20261107-clipped-scroll-lane-01-wide-01-abao-jump-cleanup-01-horizontal-clip-01-chat-table-focus-01-20261126-modal-layer-01"></script>
+{% block chat_motion_assets %}
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/manager-motion.css?v=20261029-04-sidebar-motion-restore-20261030-preview-motion-01-confirm-modal-motion-01-curtain-sync-02-favorites-wichat-layer-original-motion-01-settings-layer-01-20261105-dropdown-close-01-favorites-exit-01-chat-liquid-01-sidebar-background-01-glass-tabs-01-appearance-density-02-action-feedback-01">
+<script src="/myai/manager/assets/manager/shared/manager-motion.js?v=20261105-work-history-slide-01-dropdown-close-01-chat-liquid-01-20261111-button-press-02-glass-tabs-01-menu-hover-02-20261112-switch-motion-02-dropdown-hover-slide-01-wichat-selection-slide-03-chat-history-01-action-feedback-01-wichat-selection-rebound-01-chat-selection-rebound-01"></script>
+{% endblock chat_motion_assets %}
+{% block chat_theme_styles %}
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/manager-midnight-controls.css?v=20261019-01-20261111-midnight-surfaces-01-responsive-config-grid-01-midnight-soft-outline-01-myai-retired-cleanup-01">
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/manager-focus.css?v=20261105-focus-ring-04-thin-1px-composer-input-no-ring-01-agent-work-composer-no-ring-01-20261105-large-editor-pointer-focus-01-shared-switch-01">
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/manager-aurora-theme.css?v=20261021-02-knowledge-shortcut-01-shared-switch-01">
+{% endblock chat_theme_styles %}
+<link rel="stylesheet" href="/myai/manager/assets/manager/sql2api/sql2api.css?v=20261029-fixed-code-font-01-all-menu-base-01">
+<script src="/myai/manager/assets/manager/sql2api/sql2api.js?v=myai-source-01"></script>
+<script src="/myai/manager/assets/manager/sql2api/completions.js?v=myai-source-01"></script>
+<script defer src="/myai/manager/assets/manager/shared/g2-cards.js?v=20261111-budget-01-vector-corners-01-inset-stroke-01" data-g2-page="manager"></script>
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/glass-tabs.css?v=20261118-db-workbench-object-tabs-01-20261122-doc-manual-tabs-01">
+<script defer src="/myai/manager/assets/manager/shared/glass-tabs.js?v=20261111-04-hold-final-frame-01-plain-node-heading-01-panel-fade-01-20261112-switch-motion-04-chat-agent-01-20261117-flat-api-tabs-01-20261122-doc-manual-tabs-01"></script>
+{% block chat_action_menu_styles %}
+<link rel="stylesheet" href="/myai/manager/assets/manager/shared/manager-action-menu.css?v=20261112-spacing-05">
+{% endblock chat_action_menu_styles %}
+</body>
+</html>
+{% endblock manager_document %}

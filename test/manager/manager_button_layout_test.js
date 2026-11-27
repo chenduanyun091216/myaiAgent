@@ -1,0 +1,10 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const css = fs.readFileSync(path.join(__dirname, '../../static/manager/shared/manager-enterprise.css'), 'utf8');
+const shared = css.match(/\/\* Shared action buttons[\s\S]*?\{([^}]+)\}/)[1];
+assert.match(shared, /white-space:\s*nowrap/, 'Action labels must stay on one line beside their icons');
+assert.match(shared, /flex-shrink:\s*0/, 'Action buttons must not shrink below their content');
+const icon = css.match(/#shell #templateRows \.template-card-footer \.small-btn svg\s*\{([^}]+)\}/)[1];
+assert.match(icon, /flex:\s*0 0 12px/, 'Template icon allocation must match its rendered size');
+console.log('Manager button layout checks passed');

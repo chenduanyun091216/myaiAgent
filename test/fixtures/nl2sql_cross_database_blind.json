@@ -1,0 +1,30 @@
+[
+  {
+    "domain": "archive",
+    "table": "catalog",
+    "ddl": "CREATE TABLE catalog (id INT PRIMARY KEY COMMENT '藏品编号', series VARCHAR(64) COMMENT '系列名称') COMMENT='馆藏目录'",
+    "rows": [[101,"星图"],[102,"星图修订版"],[103,"星图增补版"],[104,"旧星图"],[105,"非星图"]],
+    "fill": [201,72,"普通图录"],
+    "question": "馆藏目录里，系列名称以“星图”开头的藏品有多少件？列出全部藏品编号。",
+    "document": "馆藏目录按系列名称编目，藏品编号唯一。按前缀查系列时只比较名称起始位置。",
+    "oracle": "SELECT id FROM catalog WHERE series LIKE '星图%'"
+  },
+  {
+    "domain": "water",
+    "table": "readings",
+    "ddl": "CREATE TABLE readings (id INT PRIMARY KEY COMMENT '读数编号', amount INT COMMENT '读数值') COMMENT='水位读数'",
+    "rows": [[31,1],[32,2],[33,5],[34,8],[35,9]],
+    "question": "水位读数中，读数值高于全部读数平均值的有多少条？列出全部读数编号。",
+    "document": "水位读数按编号保存，每条读数等权计算总体平均值。",
+    "oracle": "SELECT id FROM readings WHERE amount * (SELECT COUNT(*) FROM readings) > (SELECT SUM(amount) FROM readings)"
+  },
+  {
+    "domain": "freight",
+    "table": "parcels",
+    "ddl": "CREATE TABLE parcels (id INT PRIMARY KEY COMMENT '运单编号', transit VARCHAR(64) COMMENT '运输方式', receipt VARCHAR(64) COMMENT '签收状态') COMMENT='货运运单'",
+    "rows": [[51,"空运","签收"],[52,"国内空运","本人签收"],[53,"国际空运","代为签收"],[54,"公路运输","签收"],[55,"空运","未签收"],[56,"空运","签收已撤销"]],
+    "question": "货运运单中，运输方式属于空运并且当前已经签收的有多少单？列出全部运单编号。",
+    "document": "货运运单分别登记运输方式和签收状态，当前签收按有效签收记录统计。",
+    "oracle": "SELECT id FROM parcels WHERE transit IN ('国内空运','国际空运','空运') AND receipt IN ('签收','本人签收','代为签收')"
+  }
+]

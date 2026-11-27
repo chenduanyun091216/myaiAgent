@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="manager-scrollbars">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyAIAgent · Swagger</title>
+  <script src="{{ root_path }}/myai/manager/assets/manager/vendor/crypto-js-4.2.0/core.js?v=4.2.0"></script>
+  <script src="{{ root_path }}/myai/manager/assets/manager/vendor/crypto-js-4.2.0/enc-base64.js?v=4.2.0"></script>
+  <script src="{{ root_path }}/myai/manager/assets/manager/vendor/crypto-js-4.2.0/cipher-core.js?v=4.2.0"></script>
+  <script src="{{ root_path }}/myai/manager/assets/manager/vendor/crypto-js-4.2.0/aes.js?v=4.2.0"></script>
+  {% include "response-crypto.html" %}
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ root_path }}/myai/manager/assets/vendor/swagger-ui/swagger-ui.css?v=5.32.0">
+  <link rel="stylesheet" href="{{ root_path }}/myai/manager/assets/manager/api-docs/swagger.css?v=20261117-flat-tabs-01">
+  <script defer src="{{ root_path }}/myai/manager/assets/manager/api-docs/swagger-form-value.js?v=20261012-01"></script>
+  <script defer src="{{ root_path }}/myai/manager/assets/manager/shared/validation-hint.js?v=20261104-02"></script>
+  <script defer src="{{ root_path }}/myai/manager/assets/vendor/swagger-ui/swagger-ui-bundle.js?v=5.32.0-jxai-form-string"></script>
+  <script defer src="{{ root_path }}/myai/manager/assets/manager/api-docs/swagger.js?v=20261019-category-tabs-01-ui-spacing-01-chinese-spacing-01"></script>
+  <link rel="stylesheet" href="{{ root_path }}/myai/manager/assets/manager/shared/manager-scrollbars.css?v=20261105-menu-scan-slice-01-20261126-modal-layer-02">
+  <script defer src="{{ root_path }}/myai/manager/assets/manager/shared/manager-scrollbars.js?v=20261107-clipped-scroll-lane-01-horizontal-clip-01-20261126-modal-layer-01"></script>
+  <link rel="stylesheet" href="{{ root_path }}/myai/manager/assets/manager/shared/manager-focus.css?v=20261105-focus-ring-04-thin-1px-composer-input-no-ring-01">
+</head>
+<body>
+  <div class="swagger-category-bar"><div id="swagger-category" class="swagger-category-tabs" role="tablist" aria-label="接口分类" aria-busy="true"></div><span id="swagger-category-count" aria-live="polite"></span></div>
+  <div id="swagger-status" role="status">正在加载接口文档…</div>
+  <div id="swagger-ui" data-openapi-url="{{ openapi_url }}" data-sections-url="{{ openapi_sections_url }}"></div>
+</body>
+</html>

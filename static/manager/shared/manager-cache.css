@@ -1,0 +1,3 @@
+.manager-cache-notice { margin: 8px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: var(--panel); font-size: 12px; }
+#view-workflow[aria-busy="true"] { cursor: progress; }
+#view-workflow[aria-busy="true"] button { pointer-events: none; opacity: .6; }

@@ -1,0 +1,30 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const script = fs.readFileSync('static/manager/app-config/ai-sql.js', 'utf8');
+const chatScript = fs.readFileSync('static/manager/app-config/agent-studio.js', 'utf8');
+const styles = fs.readFileSync('static/manager/app-config/query-prompts.css', 'utf8');
+const scripts = fs.readFileSync('templates/manager/scripts.html', 'utf8');
+const index = fs.readFileSync('templates/manager/index.html', 'utf8');
+
+assert.match(script, /SQLAI提示词/);
+assert.match(script, /database_workbench_ai_sql_prompts/);
+assert.match(script, /database_workbench_ai_sql_prompt_defaults_en/);
+assert.match(script, /ai-sql-prompt-restore-en/);
+assert.match(script, /ai-sql-prompt-restore">恢复默认中文提示词/);
+assert.match(script, /ai-sql-prompt-restore-en">恢复默认英文提示词/);
+assert.match(script, /aiSqlPromptDraft\[aiSqlPromptActiveDatabase\] = aiSqlPromptDefaultsEn\[aiSqlPromptActiveDatabase\]/);
+assert.match(script, /ai-sql-prompt-log-toggle/);
+assert.match(script, /MySQL/);
+assert.match(script, /Oracle/);
+assert.match(script, /query-prompts-save/);
+assert.match(styles, /\.ai-sql-config-card \.ai-sql-prompt-open/);
+assert.match(script, /aiSqlPromptDialog\.setAttribute\('data-manager-select-dialog', ''\)/);
+assert.doesNotMatch(styles, /\.ai-sql-prompt-dialect\s*\{[^}]*appearance:\s*auto/);
+assert.match(chatScript, /agent_studio_chat_log_prompts/);
+assert.match(chatScript, /打印提示词/);
+assert.doesNotMatch(chatScript, /打印详细提示词/);
+assert.match(styles, /\.ai-sql-prompt-dialog \.query-prompts-body \{ display: flex; \}/);
+assert.match(scripts, /app-config\/ai-sql\.js\?v=/);
+assert.match(index, /query-prompts\.css\?v=[^"]*-ai-sql-prompt-config-/);
+console.log('PASS SQLAI and Chat prompt configuration UI wiring');

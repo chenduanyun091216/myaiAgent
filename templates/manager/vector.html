@@ -1,0 +1,154 @@
+<section id="view-vector" class="view vector-view">
+  <div class="view-title page-workspace-header">
+    <div class="page-workspace-heading">
+      <div class="page-workspace-titleline">
+        <span class="page-workspace-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span><h2>向量数据库</h2>
+        <span class="current-collection">当前集合：<strong id="currentCollectionName">未选择</strong></span>
+      </div>
+      <p>导入与整理知识文档，并在同一工作区完成检索、维护和同步。</p>
+    </div>
+    <div class="collection-control" aria-label="集合管理">
+      <select id="collectionSelect" aria-label="选择collection"></select>
+      <button id="newCollection" class="small-btn vector-control-action">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7.5h6l1.8 2H20v8.7a1.8 1.8 0 0 1-1.8 1.8H5.8A1.8 1.8 0 0 1 4 18.2Z"/>
+          <path d="M12 12v5M9.5 14.5h5"/>
+        </svg>
+        <span>新建</span>
+      </button>
+      <button id="clearDocuments" class="small-btn danger vector-control-action">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 7h14M10 11v5M14 11v5M8 7l1 12h6l1-12M9 7V4h6v3"/>
+        </svg>
+        <span>清空</span>
+      </button>
+      <button id="syncVectorDocuments" class="small-btn vector-control-action">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 8a7.5 7.5 0 0 0-13-2.6L4 7.5M4 4.5v3h3M5 16a7.5 7.5 0 0 0 13 2.6l2-2.1M20 19.5v-3h-3"/>
+        </svg>
+        <span>同步</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="vector-workspace">
+    <aside class="vector-actions" aria-label="文档操作">
+      <article class="vector-action-card import-card">
+        <div class="vector-card-heading">
+          <span class="vector-step">01</span>
+          <div>
+            <h3><img class="vector-action-icon" src="/myai/manager/assets/manager/vector/icons/import-document.png?v=20261008-images-01" alt="" aria-hidden="true">导入文档</h3>
+            <p>上传文件后自动解析、切分并写入当前集合。</p>
+          </div>
+        </div>
+        <div class="vector-import-head">
+          <div class="vector-import-options"></div>
+          <label class="small-btn vector-import-button" title="选择文档" aria-label="选择文档">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3.5h8l4 4V20.5H6z"/>
+              <path d="M14 3.5v4h4M12 11v6M9 14h6"/>
+            </svg>
+            <span>选择文档</span>
+            <input type="file" accept=".md,.markdown,.docx,.pptx,.xlsx,.xlsm,.txt,.csv,.json,.log,.xml,.html,.css,.js,.py,.java,.go,.rs,.pdf" hidden>
+          </label>
+        </div>
+        <p class="vector-format-hint">支持Markdown、Word、PPT、Excel、TXT、PDF；Excel需包含document列。</p>
+        <div class="vector-import-status" hidden></div>
+      </article>
+
+      <article class="vector-action-card add-document-card">
+        <div class="vector-card-heading">
+          <span class="vector-step">02</span>
+          <div>
+            <h3><img class="vector-action-icon" src="/myai/manager/assets/manager/vector/icons/add-document.png?v=20261008-images-01" alt="" aria-hidden="true">新增document</h3>
+            <p>手工补充一条内容与可选的JSON metadata。</p>
+          </div>
+        </div>
+        <div class="doc-form">
+          <label class="vector-field">
+            <span>文档内容</span>
+            <textarea id="docText" placeholder="输入document内容"></textarea>
+          </label>
+          <label class="vector-field">
+            <span>Metadata</span>
+            <textarea id="docMetadata" placeholder='例如 {"source": "manual"}'></textarea>
+          </label>
+          <div class="vector-form-actions">
+            <button id="saveDocument" class="small-btn" aria-label="新增文档">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3.5h8l4 4V20.5H6z"/>
+                <path d="M14 3.5v4h4M12 11v6M9 14h6"/>
+              </svg>
+              <span>新增文档</span>
+            </button>
+            <button id="cancelDocument" class="small-btn secondary hidden">取消</button>
+          </div>
+        </div>
+      </article>
+
+      <article id="vectorImportedFiles" class="vector-imported-files" aria-live="polite">
+        <div class="vector-card-heading vector-files-heading">
+          <span class="vector-step">03</span>
+          <div>
+            <h3><img class="vector-action-icon" src="/myai/manager/assets/manager/vector/icons/uploaded-documents.png?v=20261029-uploaded-documents-02" alt="" aria-hidden="true">已上传文档</h3>
+            <p>查看原始文件，或删除文件及其关联document。</p>
+          </div>
+        </div>
+        <div class="vector-imported-files-list">
+          <span class="vector-files-empty">选择集合后显示上传记录</span>
+        </div>
+      </article>
+    </aside>
+
+    <section class="vector-library" aria-label="文档库">
+      <div class="vector-library-header">
+        <div>
+          <div class="vector-library-title">
+            <h3>文档列表</h3>
+            <span class="vector-section-kicker">DOCUMENT LIBRARY</span>
+          </div>
+          <p>使用关键字精确定位，或通过语义检索查找含义相近的内容。</p>
+        </div>
+        <div class="vector-document-search" role="search">
+          <div class="vector-search-controls">
+            <select id="documentSearchMode" aria-label="文档检索方式">
+              <option value="keyword">关键字检索</option>
+              <option value="semantic">语义检索</option>
+            </select>
+            <div class="vector-search-input">
+              <input id="documentSearchText" type="search" placeholder="输入关键词" aria-label="文档检索内容">
+              <button id="clearDocumentSearch" class="vector-search-clear" type="button" title="清空检索内容" aria-label="清空检索内容">×</button>
+            </div>
+            <button id="searchDocuments" class="small-btn vector-search-action" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="5.8"/>
+                <path d="m15.2 15.2 4.3 4.3"/>
+              </svg>
+              <span>检索</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="panel vector-documents-panel">
+        <div class="vector-table-scroll">
+          <table role="table">
+            <thead role="rowgroup">
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">内容</th>
+                <th scope="col">metadata</th>
+                <th scope="col">操作</th>
+              </tr>
+            </thead>
+            <tbody id="documentRows" role="rowgroup"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <button id="prevDocuments">上一页</button>
+          <span id="documentPageInfo">第1页</span>
+          <button id="nextDocuments">下一页</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>

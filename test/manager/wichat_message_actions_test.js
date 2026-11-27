@@ -1,0 +1,53 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const source=fs.readFileSync('static/manager/wichat/wichat.js','utf8');
+const extract=name=>source.match(new RegExp(`  (?:async )?function ${name}\\([^]*?\\n  \\}`))[0];
+(async()=>{
+  let menu,requests=[],notifications=[],allowed=false,confirmations=0,clipboard='';
+  const state={messages:[{id:7,is_favorite:false}],selected:new Set([7]),selectionMode:true,user:{username:"alice"},current:"c1",conversations:[]};
+  const document={querySelector:()=>null,createElement:()=>menu={setAttribute(){},style:{},remove(){},querySelector:()=>({focus(){}})},body:{append(){}}};
+  const api=async(path,options)=>{requests.push([path,options]);};
+  const hideMessages=async (ids,{exitSelection=false}={})=>{requests.push(['/hide',{message_ids:ids}]);if(exitSelection)state.selectionMode=false;return true;};
+  const actions=new Function('document','state','api','body','notify','navigator','copyManagerText','uiConfirm','renderMessages','loadMessagesForCurrent','hideMessages','innerWidth','innerHeight','syncGeneration','clearRecalledMessageViews','reconcileLoadedMessages','refreshUnreadOnly',`${extract('setMessageFavorite')};${extract('confirmMessageDeletion')};function closeMessageMenu(){document.querySelector('.wichat-message-menu')?.remove();}
+${extract('canRecallMessage')};${extract('recallMessage')};${extract('showMessageMenu')};return showMessageMenu;`)(document,state,api,x=>x,x=>notifications.push(x),{},async text=>{clipboard=text;},async()=>{confirmations++;return allowed;},()=>{},async()=>{},hideMessages,1200,800,1,()=>{},async()=>{},async()=>{});
+  const click=async(action,message)=>{actions(message,20,20);await menu.onclick({target:{closest:()=>({dataset:{messageAction:action}})}});};
+  await click('favorite',state.messages[0]);assert.equal(requests.at(-1)[1].method,'POST');assert.equal(state.messages[0].is_favorite,true);
+  actions(state.messages[0],20,20);assert.match(menu.innerHTML,/取消收藏/);
+  await click('favorite',state.messages[0]);assert.equal(requests.at(-1)[1].method,'DELETE');assert.equal(state.messages[0].is_favorite,false);
+  requests=[];await click('hide',state.messages[0]);assert.equal(confirmations,1);assert.equal(requests.length,0);
+  allowed=true;await click('hide',state.messages[0]);assert.equal(requests[0][0],'/hide');
+  await click('copy',{id:7,body:'测试消息'});assert.equal(clipboard,'测试消息');assert.equal(notifications.at(-1),'已复制');
+  const own={id:7,sender:'alice',recallable:true};
+  actions(own,20,20);assert.match(menu.innerHTML,/data-message-action="recall"/);
+  await click('recall',own);assert.equal(requests.at(-1)[0],'/c1/messages/7/recall');
+  assert.equal(notifications.at(-1),'消息已撤回');
+  for(const message of [{...own,sender:'bob'},{...own,recallable:false},{...own,id:'local-ai-7'}]){
+    actions(message,20,20);assert.doesNotMatch(menu.innerHTML,/data-message-action="recall"/);
+  }
+  state.llmStreaming=true;
+  actions(own,20,20);assert.doesNotMatch(menu.innerHTML,/data-message-action="recall"/);
+  state.llmStreaming=false;
+  actions({...own,recallable:false,recalled_at:'2026-11-09T12:00:00'},20,20);
+  assert.doesNotMatch(menu.innerHTML,/data-message-action="(?:copy|quote|forward|favorite|recall)"/);
+  const bulk=new Function('state','api','body','notify','selectedIds','confirmMessageDeletion','loadMessagesForCurrent','hideMessages',`${extract('actionMessages')};return actionMessages;`)(state,api,x=>x,x=>notifications.push(x),()=>[7,8],async count=>{assert.equal(count,2);return allowed;},async()=>{},hideMessages);
+  requests=[];allowed=false;await bulk('hide');assert.equal(requests.length,0);assert.equal(state.selectionMode,true);
+  allowed=true;await bulk('hide');assert.deepEqual(requests[0],['/hide',{message_ids:[7,8]}]);assert.equal(state.selectionMode,false);
+  assert.match(source,/data-favorite-remove/);
+  const forwardSource=extract('forwardMessages');
+  assert.match(forwardSource,/api\('\/forward-targets'\)/);
+  assert.match(forwardSource,/name=\"target_users\"/);
+  assert.match(forwardSource,/name=\"target_groups\"/);
+  assert.match(forwardSource,/submitForward\(ids,conversationIds,usernames\)/);
+  const toastCss=fs.readFileSync('static/manager/wichat/wichat.css','utf8').match(/#wichat-toast\{[^}]+\}/)?.[0]||'';
+  assert.match(toastCss,/font-size:14px/);assert.match(toastCss,/padding:12px 18px/);
+  assert.match(fs.readFileSync('static/manager/wichat/wichat.css','utf8'),/#wichat-dialog\.wichat-favorites-dialog>footer \.wichat-dialog-submit:disabled\{opacity:1;cursor:not-allowed\}/);
+  assert.match(source,/wichat-file-menu,\[data-file-menu\],\[data-message-menu\]/);
+  assert.match(extract('showFileMenu'),/confirmMessageDeletion\(1\)/);
+  assert.match(extract('actionMessages'),/confirmMessageDeletion\(ids.length\)/);
+  const notifySource=source.match(/  const notify = message => \{[^]*?\n  \};/)[0];
+  assert.doesNotMatch(notifySource,/uiAlert|alert\(/);
+  const css=fs.readFileSync('static/manager/wichat/wichat.css','utf8');
+  assert.match(css,/#wichat-pet\[aria-label="关闭WiChat"\] \.wichat-launcher-orbit\{[^}]*infinite/);
+  assert.doesNotMatch(source,/animationend.*is-celebrating/);
+  console.log('PASS WiChat favorite toggle, deletion confirmation, feedback and launcher contracts');
+})().catch(error=>{console.error(error);process.exitCode=1;});

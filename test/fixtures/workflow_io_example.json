@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "nodes": [
+    {"id":"start","type":"start","name":"开始","position":{"x":70,"y":170},"config":{"input_params":[{"name":"question","type":"text","required":true,"description":"你想让模型处理什么？"}]}},
+    {"id":"llm","type":"llm","name":"大模型","position":{"x":390,"y":170},"config":{"inputs":[{"name":"input","type":"String","mode":"reference","source":"{{ nodes.start.question }}"}],"prompt":"{{ params.input }}","system_prompt":"请用中文简洁回答用户。","output_format":"text","output_params":[{"name":"output","type":"String","source":"{{ result.value }}","description":"模型回复"}]}},
+    {"id":"format","type":"python","name":"整理结果","position":{"x":710,"y":170},"config":{"inputs":[{"name":"answer","type":"String","mode":"reference","source":"{{ nodes.llm.output }}"}],"code":"output = {'answer': inputs['answer'].strip(), 'length': len(inputs['answer'].strip())}","output_params":[{"name":"answer","type":"String","source":"{{ result.value.answer }}"},{"name":"length","type":"Integer","source":"{{ result.value.length }}"}]}},
+    {"id":"end","type":"end","name":"结束","position":{"x":1030,"y":170},"config":{"response_mode":"template","output_params":[{"name":"answer","type":"String","source":"{{ nodes.format.answer }}"},{"name":"length","type":"Integer","source":"{{ nodes.format.length }}"}],"template":"{{ outputs.answer }}\n\n共 {{ outputs.length }} 个字符"}}
+  ],
+  "edges":[{"source":"start","target":"llm"},{"source":"llm","target":"format"},{"source":"format","target":"end"}]
+}

@@ -1,0 +1,64 @@
+<section id="view-files" class="view file-manager-view">
+  <div class="view-title file-manager-hero page-workspace-header">
+    <div class="file-manager-title page-workspace-heading">
+      <div class="file-manager-titleline page-workspace-titleline"><span class="page-workspace-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2V7Z"/><path d="M3.5 10h16"/></svg></span><h2>文件管理</h2><span class="current-collection file-current-group">当前分组：<strong id="fileCurrentGroupName">全部分组</strong></span></div>
+      <p>集中管理上传文件、对话附件、向量文档和工作流产物。</p>
+    </div>
+  </div>
+  <div class="file-manager-stats" aria-live="polite">
+    <article class="stat-card file-metric-card"><div><div class="stat-label">逻辑文件</div><div id="fileTotalCount" class="stat-value">0</div></div><div class="stat-icon" aria-hidden="true"><img src="/myai/manager/assets/manager/shared/icons/logical-files.png?v=20261029-icons-01" alt=""></div></article>
+    <article class="stat-card file-metric-card"><div><div class="stat-label">逻辑大小</div><div id="fileTotalBytes" class="stat-value">0 B</div></div><div class="stat-icon" aria-hidden="true"><img src="/myai/manager/assets/manager/shared/icons/logical-size.png?v=20261029-icons-01" alt=""></div></article>
+    <article class="stat-card file-metric-card"><div><div class="stat-label">物理文件</div><div id="filePhysicalCount" class="stat-value">0</div></div><div class="stat-icon" aria-hidden="true"><img src="/myai/manager/assets/manager/shared/icons/physical-files.png?v=20261029-icons-01" alt=""></div></article>
+    <article class="stat-card file-metric-card"><div><div class="stat-label">物理大小</div><div id="filePhysicalBytes" class="stat-value">0 B</div></div><div class="stat-icon" aria-hidden="true"><img src="/myai/manager/assets/manager/shared/icons/physical-size.png?v=20261029-icons-01" alt=""></div></article>
+    <article class="stat-card file-metric-card"><div><div class="stat-label">创建用户</div><div class="stat-value"><span id="fileCreatorCount">0</span><small>人</small></div></div><div class="stat-icon" aria-hidden="true"></div></article>
+    <article class="stat-card file-metric-card"><div><div class="stat-label">分组数</div><div id="fileGroupCount" class="stat-value">0</div></div><div class="stat-icon" aria-hidden="true"><img src="/myai/manager/assets/manager/shared/icons/groups.png?v=20261029-icons-01" alt=""></div></article>
+  </div>
+  <div class="file-manager-toolbar">
+    <div class="file-filter-search"><span aria-hidden="true">⌕</span><input id="fileSearchInput" type="search" placeholder="搜索文件名、ID或备注" aria-label="搜索文件名、ID或备注"></div>
+    <div class="file-filter-selects">
+      <select id="fileSourceFilter" aria-label="按来源筛选">
+        <option value="">全部来源</option>
+        <option value="upload">用户上传</option>
+        <option value="personal_favorite">个人收藏箱</option>
+        <option value="chat_upload">智能对话上传</option>
+        <option value="microchat">微聊文件</option>
+        <option value="vector_import">向量数据库导入</option>
+        <option value="workflow_input">工作流输入</option>
+        <option value="workflow_output">工作流产物</option>
+        <option value="agent_output">智能体产物</option>
+      </select>
+      <select id="fileTypeFilter" aria-label="按文件类型筛选">
+        <option value="">全部类型</option>
+        <option value="image">图片</option>
+        <option value="pdf">PDF</option>
+        <option value="word">Word文档</option>
+        <option value="excel">Excel表格</option>
+        <option value="presentation">演示文稿</option>
+        <option value="text">文本</option>
+        <option value="code">代码</option>
+        <option value="archive">压缩包</option>
+        <option value="audio">音频</option>
+        <option value="video">视频</option>
+        <option value="font">字体</option>
+        <option value="other">其他</option>
+      </select>
+      <select id="fileCreatorFilter" aria-label="按创建者筛选"><option value="">全部创建者</option></select>
+      <select id="fileGroupFilter" aria-label="按分组筛选"><option value="">全部分组</option></select>
+    </div>
+    <div class="file-group-actions">
+      <button id="fileCreateGroupBtn" class="small-btn secondary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2H18a3 3 0 0 1 3 3v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.5Z"/><path d="M12 11v6m-3-3h6"/></svg>新建分组</button>
+      <button id="fileDeleteGroupBtn" class="small-btn danger" type="button" disabled><span aria-hidden="true">−</span> 删除分组</button>
+      <input id="fileUploadInput" type="file" multiple hidden>
+      <button id="fileUploadBtn" class="small-btn file-primary-action" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 15v4h14v-4"/></svg> 上传文件</button>
+      <button id="fileRefreshBtn" class="small-btn secondary file-secondary-action" type="button">刷新</button>
+    </div>
+  </div>
+  <div class="panel file-manager-panel">
+    <div class="file-list-heading"><div><strong>文件列表</strong><span id="fileListCount">正在读取…</span></div><span class="file-list-tip">点击文件名在当前页预览；不支持的格式可下载后打开　<span class="file-list-warning">打开常用下载将不对文件进行鉴权！</span></span></div>
+    <div class="file-table-wrap"><table>
+      <thead><tr><th>文件名</th><th>文件类型</th><th>大小</th><th>来源</th><th>分组</th><th>备注</th><th>创建者</th><th>创建时间</th><th>常用下载</th><th>操作</th></tr></thead>
+      <tbody id="fileRows"><tr><td colspan="10" class="muted">正在加载…</td></tr></tbody>
+    </table></div>
+    <div class="file-pagination" aria-label="文件列表分页"><button id="filePrevPage" class="small-btn secondary" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>上一页</button><span id="filePageInfo">第1 / 1页</span><button id="fileNextPage" class="small-btn secondary" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>下一页</button></div>
+  </div>
+</section>

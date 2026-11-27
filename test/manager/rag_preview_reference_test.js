@@ -1,0 +1,12 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync('static/manager/chat/references.js', 'utf8');
+const helper = source.match(/function managerRagPreviewMarkup\(reference\)\{[^\n]+\}/)?.[0];
+assert.ok(helper, 'reference preview markup helper exists');
+const render = vm.runInNewContext(`(${helper})`, {escapeHtml: value => String(value)});
+const id = 'a'.repeat(32);
+assert.match(render({preview_url: `/jxai/manager/files/${id}/preview`}), /预览原文/);
+assert.match(render({preview_url: `/jxai/apijson/manager/knowledge/${id}/file?file_id=${id}&inline=true`}), /预览原文/);
+assert.equal(render({preview_url: 'javascript:alert(1)'}), '');
+assert.equal(render({}), '');

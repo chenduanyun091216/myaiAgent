@@ -1,0 +1,71 @@
+{% include "manager/modal.html" %}
+<dialog id="dataQueryEntryDialog" class="modal-card" aria-labelledby="dataQueryEntryTitle">
+  <form id="dataQueryEntryForm">
+    <h3 id="dataQueryEntryTitle">验证当前账号密码</h3>
+    <label class="modal-message" for="dataQueryEntryPassword">请手动输入当前账号密码以打开数据查询。此处无法使用浏览器保存密码。</label>
+    <div class="password-field data-query-password-field">
+      <input id="dataQueryEntryPassword" class="modal-input" type="password" autocomplete="new-password" required autofocus>
+      <button id="toggleDataQueryPassword" class="password-toggle" type="button" aria-label="显示密码" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="password-eye-open">
+            <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
+            <circle cx="12" cy="12" r="2.6"/>
+          </g>
+          <g class="password-eye-closed" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 6.2a10 10 0 0 1 2-.2c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.4M15.5 17.3a9.6 9.6 0 0 1-3.5.7c-6 0-9.5-6-9.5-6a16 16 0 0 1 4-4.1M3 3l18 18"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+    <div class="data-query-entry-feedback">
+      <p id="dataQueryEntryError" class="modal-message error" role="alert" hidden></p>
+    </div>
+    <div class="modal-actions">
+      <button type="button" id="dataQueryEntryCancel" class="small-btn secondary">取消</button>
+      <button type="submit" id="dataQueryEntryVerify" class="small-btn secondary">验证</button>
+    </div>
+  </form>
+</dialog>
+<div id="settingsPanel" class="settings-backdrop hidden" role="presentation">
+  <section class="settings-drawer" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <header class="settings-drawer-head">
+      <div><span class="settings-kicker">PERSONALIZE</span>
+        <h2 id="settingsTitle">管理台设置</h2>
+      </div>
+      <button id="closeSettings" class="settings-close" type="button" aria-label="关闭设置">×</button>
+    </header>
+    <div class="settings-body">
+      <p class="settings-label">选择主题</p>
+      <div class="theme-grid">
+        <button class="theme-card" data-theme-choice="aurora"><span class="theme-preview aurora-preview"></span><strong>极光蓝</strong><small>清透明亮</small></button>
+        <button class="theme-card active" data-theme-choice="ocean"><span class="theme-preview ocean-preview"></span><strong>海洋绿</strong><small>默认 · 海洋绿主色</small></button>
+        <button class="theme-card" data-theme-choice="midnight"><span class="theme-preview midnight-preview"></span><strong>午夜黑</strong><small>专注 · 深色模式</small></button>
+      </div>
+      <div class="background-transparency-setting">
+        <div class="background-transparency-heading">
+          <div class="background-transparency-title">
+            <label for="backgroundTransparency">背景透明度</label>
+            <button id="resetBackgroundTransparency" class="background-transparency-reset" type="button">恢复默认</button>
+          </div>
+          <output id="backgroundTransparencyValue" for="backgroundTransparency">50%</output>
+        </div>
+        <input id="backgroundTransparency" type="range" min="0" max="100" step="1" value="50" aria-label="主题背景透明度" aria-describedby="backgroundTransparencyHelp">
+        <small id="backgroundTransparencyHelp">0% 为纯白，50% 保持当前10% 背景图效果，100% 完全显示；深色主题不受影响。</small>
+      </div>
+      <p class="settings-label settings-label-spaced">选择布局</p>
+      <div class="layout-grid">
+        <button class="layout-card active" data-layout-choice="rail"><span class="layout-preview rail"><i></i><b></b><b></b></span><strong>标准侧栏</strong><small>经典工作台导航</small></button>
+        <button class="layout-card" data-layout-choice="topbar"><span class="layout-preview topbar"><i></i><b></b><b></b></span><strong>顶部导航</strong><small>横向导航，内容更宽</small></button>
+      </div>
+      <p class="settings-label settings-label-spaced">界面体验</p>
+      <label class="setting-toggle"><span><strong>紧凑布局</strong><small>减少页面间距，查看更多内容</small></span>
+        <input id="compactToggle" type="checkbox">
+        <i></i></label>
+      <label class="setting-toggle"><span><strong id="floatingSidebarLabel">3d立体UI</strong><small id="floatingSidebarHelp">为当前主题的左侧菜单和页面内容添加悬浮立体效果</small></span>
+        <input id="floatingSidebarToggle" type="checkbox" role="switch" aria-labelledby="floatingSidebarLabel" aria-describedby="floatingSidebarHelp">
+        <span class="textured-switch" aria-hidden="true"></span>
+      </label>
+      <div class="settings-note">外观偏好会自动保存在当前浏览器，下次登录继续使用。</div>
+    </div>
+  </section>
+</div>

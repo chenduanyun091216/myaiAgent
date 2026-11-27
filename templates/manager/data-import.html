@@ -1,0 +1,79 @@
+<section id="data-import-panel" class="data-management-panel hidden">
+  <div class="data-distribution-layout data-import-layout">
+    <article class="tool-card data-distribution-form-card">
+      <div class="data-card-heading">
+        <div class="data-management-title">
+          <span class="data-management-kicker">DATA IMPORT</span>
+          <h3><span class="manager-arrow-icon manager-arrow-up" aria-hidden="true"></span>数据导入</h3>
+          <p class="hint">支持xls、xlsx、csv；第一行作为表头，预览前10条数据并自动匹配目标表同名字段。</p>
+        </div>
+        <label>目标数据源<select id="dataImportDbSwitch"><option value="">请选择</option></select></label>
+      </div>
+      <div class="form-grid">
+        <div class="full data-inline-field">
+          <label for="dataImportFile">选择文件</label>
+          <div class="data-file-picker">
+            <input id="dataImportFile" class="data-file-input" type="file" tabindex="-1" aria-hidden="true" accept=".xls,.xlsx,.csv,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+            <button id="dataImportFileButton" type="button" class="data-file-picker-button">
+              <span class="manager-arrow-icon manager-arrow-up" aria-hidden="true"></span>选择文件
+            </button>
+            <span id="dataImportFileName" class="data-file-name" aria-live="polite">尚未选择文件</span>
+          </div>
+        </div>
+        <div class="full data-inline-field">
+          <label for="dataImportTargetTable">目标表名</label>
+          <input id="dataImportTargetTable" placeholder="例如：staff_detail或schema.staff_detail">
+        </div>
+        <div class="full data-delete-toggle-row">
+          <label class="data-switch-label">
+            <span>导入前删除目标表数据</span>
+            <input id="dataImportDeleteBeforeWrite" type="checkbox">
+            <i class="data-switch-control" aria-hidden="true"></i>
+          </label>
+        </div>
+        <div id="dataImportCreateFields" class="full">
+          <label class="data-switch-label">
+            <span>是否新建表</span>
+            <input id="dataImportCreateTable" type="checkbox">
+            <i class="data-switch-control" aria-hidden="true"></i>
+          </label>
+        </div>
+        <div id="dataImportDeleteFields" class="full hidden">
+          <label for="dataImportDeleteWhere">目标表删除SQL条件（可选）</label>
+          <textarea id="dataImportDeleteWhere" rows="2" placeholder="留空表示删除目标表全部数据，请谨慎使用"></textarea>
+          <p class="config-note">删除条件只允许安全的条件语句。</p>
+        </div>
+      </div>
+      <div class="view-actions data-distribution-actions">
+        <button id="previewDataImport" class="small-btn secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg><span>预览数据</span></button>
+        <button id="runDataImport" class="small-btn secondary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg><span>开始导入</span></button>
+      </div>
+      <div id="dataImportProgress" class="data-import-progress hidden" role="status" aria-live="polite" aria-busy="false">
+        <div class="data-import-progress-head">
+          <strong id="dataImportProgressStage">等待导入…</strong>
+          <span id="dataImportProgressPercent">0%</span>
+        </div>
+        <div class="data-import-progress-track"><span id="dataImportProgressBar"></span></div>
+        <div class="data-import-progress-counts" id="dataImportProgressCounts">读取0 · 成功0 · 失败0</div>
+      </div>
+      <pre id="dataImportResult" class="result-box">请先选择文件并预览…</pre>
+    </article>
+
+    <article class="panel data-distribution-strategies-card data-import-preview-card">
+      <div class="data-card-heading">
+        <div>
+          <h3>数据预览</h3>
+          <p id="dataImportPreviewHint" class="hint">选择文件并点击“预览数据”后显示前10条记录。</p>
+        </div>
+        <span id="dataImportPreviewCount" class="data-strategy-count">0条</span>
+      </div>
+      <div id="dataImportMappingSummary" class="data-import-mapping hidden"></div>
+      <div class="data-distribution-table-wrap data-import-preview-wrap">
+        <table id="dataImportPreviewTable">
+          <thead><tr><th>预览</th></tr></thead>
+          <tbody><tr><td class="data-table-empty">暂无预览数据</td></tr></tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+</section>

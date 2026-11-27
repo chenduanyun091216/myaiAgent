@@ -1,0 +1,41 @@
+const assert=require('assert');
+const fs=require('fs');
+const path=require('path');
+const vm=require('vm');
+const source=fs.readFileSync(path.join(__dirname,'../../static/manager/agent-studio/agent-studio.js'),'utf8');
+const preview=source.slice(source.indexOf('  function escapeWorkspacePreview('),source.indexOf('  function workspaceFileBytes('));
+const context=vm.createContext({
+  document:{createElement:()=>({querySelectorAll:()=>[],innerHTML:'',textContent:''}),querySelector:()=>({})},
+  getComputedStyle:()=>({getPropertyValue:name=>({'--brand':'#087b72','--panel':'#fff','--text':'#172033','--muted':'#718096','--line':'#e5eaf1'}[name]||'')}),
+});
+vm.runInContext(preview,context);
+const text=context.workspacePreviewDocument({path:'src/<script>.js',content:'<script>alert(1)</script>',status:'modified',is_binary:false});
+assert(text.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
+assert(!text.includes('<script>alert(1)</script>'));
+assert(text.includes('src/&lt;script&gt;.js'));
+const pdf=context.workspacePreviewDocument({path:'report.pdf',media_type:'application/pdf',content_base64:'JVBERi0=',is_binary:true,status:'new'});
+assert(pdf.includes('iframe class="pdf-preview"'));
+assert(pdf.includes('data:application/pdf;base64,JVBERi0='));
+const office=context.workspacePreviewDocument({path:'report.docx',media_type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',preview_text:'报告正文',is_binary:true,status:'kept'});
+assert(office.includes('报告正文'));
+assert(office.includes('已同步'));
+const html=context.workspacePreviewDocument({path:'index.html',content:'<h1>预览内容</h1><script>alert(1)</script>',status:'kept',is_binary:false});
+assert(html.includes('class="html-preview"'));
+assert(html.includes('sandbox="allow-scripts" srcdoc="&lt;h1&gt;预览内容&lt;/h1&gt;&lt;script&gt;alert(1)&lt;/script&gt;"'));
+assert(html.includes("default-src 'none'; script-src 'unsafe-inline'; media-src data:;"));
+assert(!html.includes('allow-same-origin'));
+assert(!html.includes('<header'));
+assert(!html.includes('class="viewer"'));
+assert(html.includes('allowfullscreen sandbox="allow-scripts"'));
+assert(html.includes('height:100%;margin:0}iframe{display:block;width:100%;height:100%;border:0}'));
+const largeHtml=context.workspacePreviewDocument({path:'large.html',content:'x'.repeat(4500000),is_binary:false,truncated:false});
+assert(largeHtml.includes('sandbox="allow-scripts" srcdoc='));
+assert(largeHtml.length>4500000, 'complete HTML reaches the isolated frame');
+const largeText=context.workspacePreviewDocument({path:'large.txt',content:'x'.repeat(300000),is_binary:false});
+assert(largeText.includes('预览已截取'));
+assert(largeText.length<210000);
+const clippedHtml=context.workspacePreviewDocument({path:'clipped.html',content:'<h1>partial</h1>',is_binary:false,truncated:true});
+assert(!clippedHtml.includes('srcdoc='));
+assert(clippedHtml.includes('超过在线预览上限'));
+assert(clippedHtml.includes('右键下载完整文件'));
+console.log('PASS workspace file preview: escaped text, sandboxed HTML, inline PDF, Office text page');

@@ -1,0 +1,2 @@
+# SQLite validates adapter contracts only; MySQL acceptance requires an isolated server.
+aiosqlite==0.22.1

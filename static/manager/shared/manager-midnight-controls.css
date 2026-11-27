@@ -1,0 +1,120 @@
+/* Loaded after feature styles: midnight controls must not inherit light action gradients. */
+body:has(#shell[data-theme="midnight"]) {
+    --midnight-control: #263754;
+    --midnight-control-hover: #32496c;
+    --midnight-control-text: #d7e2f1;
+    --midnight-control-line: #405579;
+    --midnight-panel-line: #33445e;
+    color-scheme: dark;
+}
+#shell[data-theme="midnight"] {
+    --line: var(--midnight-panel-line);
+    color-scheme: dark;
+}
+#shell[data-theme="midnight"] :is(th, td) {
+    border-color: var(--line);
+}
+body:has(#shell[data-theme="midnight"]) :is(
+    #shell .small-btn, #shell .chat-new, #shell .chat-send:not(.stop),
+    #shell .toolbar > button, #shell .workflow-text-btn, #shell .workflow-inspector-apply,
+    #shell .nav-collapse-btn, #shell .account-avatar,
+    #shell .app-config-restore, #shell .scheduler-mini-btn,
+    .modal-card button, .template-editor-actions button
+) {
+    color: var(--midnight-control-text) !important;
+    border-color: var(--midnight-control-line) !important;
+    background: var(--midnight-control) !important;
+    box-shadow: none !important;
+}
+body:has(#shell[data-theme="midnight"]) :is(
+    #shell .small-btn, #shell .chat-new, #shell .chat-send:not(.stop),
+    #shell .toolbar > button, #shell .workflow-text-btn, #shell .workflow-inspector-apply,
+    #shell .nav-collapse-btn, #shell .account-avatar,
+    #shell .app-config-restore, #shell .scheduler-mini-btn,
+    .modal-card button, .template-editor-actions button
+):hover:not(:disabled) {
+    background: var(--midnight-control-hover) !important;
+    border-color: #7595bf !important;
+}
+body:has(#shell[data-theme="midnight"]) :is(
+    #shell .small-btn.danger, #shell .toolbar > button.danger,
+    #shell #fileDeleteGroupBtn, .modal-card button.danger
+) {
+    color: #ffabb8 !important;
+    border-color: #744451 !important;
+    background: #422938 !important;
+}
+body:has(#shell[data-theme="midnight"]) :is(
+    #shell .small-btn.danger, #shell .toolbar > button.danger,
+    #shell #fileDeleteGroupBtn, .modal-card button.danger
+):hover:not(:disabled) {
+    background: #593347 !important;
+    border-color: #b86c80 !important;
+}
+body:has(#shell[data-theme="midnight"]) :is(
+    #shell .small-btn, #shell .toolbar > button, #shell .chat-send:not(.stop),
+    #shell .scheduler-mini-btn, .modal-card button
+):disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    box-shadow: none !important;
+}
+/* Keep the existing select arrow while giving native menus and modal fields dark surfaces. */
+body:has(#shell[data-theme="midnight"]) :is(#shell select, .modal-card select) {
+    color-scheme: dark;
+    color: var(--midnight-control-text);
+    background-color: #111a2b;
+    border-color: var(--midnight-control-line);
+}
+body:has(#shell[data-theme="midnight"]) :is(select option, select optgroup) {
+    color: var(--midnight-control-text);
+    background: #162238;
+}
+body:has(#shell[data-theme="midnight"]) .modal-card :is(input:not([type="checkbox"]):not([type="radio"]), textarea) {
+    color: var(--midnight-control-text);
+    background: #111a2b;
+    border-color: var(--midnight-control-line);
+}
+
+#shell[data-theme="midnight"] .chat-message:not(.user) .chat-avatar {
+    background: var(--manager-dropdown-surface);
+}
+#shell[data-theme="midnight"] .common-tools-shortcut {
+    color: var(--midnight-control-text);
+    background: var(--manager-dropdown-surface);
+    border-color: var(--manager-dropdown-border);
+}
+
+/* Keep the labels' semantic colors while tinting a dark surface. */
+#shell[data-theme="midnight"] :is(
+    .current-collection, .app-config-title-icon, .rag-collection-chip,
+    #view-files :is(.file-type-badge, .file-source-badge),
+    #view-users :is(.user-role-badge, .user-status-badge),
+    .data-status
+) {
+    color: var(--midnight-badge-ink, #a7e6dc);
+    background: color-mix(in srgb, currentColor 12%, var(--manager-dropdown-surface));
+    border-color: color-mix(in srgb, currentColor 26%, var(--manager-dropdown-surface));
+}
+#shell[data-theme="midnight"] .current-collection strong { color: inherit; }
+#shell[data-theme="midnight"] :is(
+    #view-files :is(.type-word, .type-presentation, .type-font, .source-chat_upload),
+    #view-users .user-role-regular
+) { --midnight-badge-ink: #b8ceff; }
+#shell[data-theme="midnight"] :is(
+    .rag-collection-chip:nth-of-type(3n + 2),
+    #view-files :is(.type-code, .source-vector_import)
+) { --midnight-badge-ink: #dac5ff; }
+#shell[data-theme="midnight"] :is(
+    .rag-collection-chip:nth-of-type(3n),
+    #view-files :is(.type-text, .type-archive, .source-workflow_input, .source-workflow_output),
+    #view-users :is(.user-role-system, .user-status-pending)
+) { --midnight-badge-ink: #ffd49a; }
+#shell[data-theme="midnight"] :is(
+    #view-files :is(.type-pdf, .type-audio, .type-video),
+    #view-users :is(.user-status-rejected, .user-status-disabled),
+    .data-status.is-failed
+) { --midnight-badge-ink: #ffb5c3; }
+#shell[data-theme="midnight"] :is(#view-files .type-other, .data-status.is-disabled) {
+    --midnight-badge-ink: var(--midnight-control-text);
+}

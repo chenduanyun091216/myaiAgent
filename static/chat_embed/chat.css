@@ -1,0 +1,96 @@
+/* The host sets the iframe dimensions. Scroll only the shared chat's inner panels. */
+body[data-chat-app-id] {
+  width: 100%;
+  height: 100dvh;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+}
+#shell.embed-shell {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+#shell.embed-shell > .content {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  padding: clamp(0px, 2vw, 12px);
+  overflow: hidden;
+}
+#shell.embed-shell #view-chat.chat-view.active {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+#shell.embed-shell #view-chat .chat-workspace { min-width: 0; min-height: 0; height: 100%; }
+#shell.embed-shell #view-chat .chat-main {
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+#shell.embed-shell #view-chat .chat-composer { min-width: 0; }
+#shell.embed-shell #view-chat .chat-mode-bar { flex-wrap: nowrap; }
+#shell.embed-shell #view-chat #managerChatEngineMode:empty { display: none; }
+#shell.embed-shell #view-chat .chat-mode { min-width: 0; padding: 0 !important; }
+#shell.embed-shell #view-chat :is(
+  .chat-title-wrap p, .chat-mode-hint > span, .chat-model-select,
+  .chat-mode > button > span, #managerChatDatabaseSearchLabel > span
+) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#shell.embed-shell #view-chat .chat-title-wrap p { flex: 0 1 auto; }
+#shell.embed-shell #view-chat .chat-mode > button { min-width: 0; }
+#shell.embed-shell #view-chat .chat-mode > button > span { display: block; max-width: 100%; }
+#shell.embed-shell #view-chat #managerChatDatabaseSearchLabel { min-width: 0; }
+#shell.embed-shell #view-chat .data-switch-control { flex-shrink: 0; }
+#shell.embed-shell #view-chat .chat-mode-hint {
+  flex: 1 1 0;
+  min-width: 2em;
+  grid-template-columns: minmax(0, 1fr);
+}
+#shell.embed-shell #view-chat .chat-send-controls {
+  flex: 0 0 clamp(4.75rem, 31%, 12rem);
+  min-width: 0;
+  justify-content: flex-end;
+}
+#shell.embed-shell #view-chat .chat-send-controls .chat-model-select { flex: 0 1 auto; }
+
+@media (min-width: 761px) {
+  #shell.embed-shell #view-chat .chat-workspace {
+    grid-template-columns: clamp(176px, 23%, 270px) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  #shell.embed-shell #view-chat .chat-mode > button { padding-inline: 4px !important; }
+  #shell.embed-shell #view-chat #managerChatDatabaseSearchLabel { padding-inline: 4px; }
+}
+
+@media (max-width: 760px) {
+  #shell.embed-shell #view-chat .chat-sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    max-height: min(36dvh, 180px);
+    min-height: 0;
+    padding-block: 6px;
+  }
+  #shell.embed-shell #view-chat .chat-sidebar-head { display: flex; height: auto; min-height: 28px; }
+  #shell.embed-shell #view-chat .chat-sidebar > .chat-new { width: auto; margin: 0; align-self: center; }
+  #shell.embed-shell #view-chat .chat-sidebar > :is(.chat-session-list, .chat-session-actions) { grid-column: 1 / -1; }
+  #shell.embed-shell #view-chat .chat-composer {
+    width: auto;
+    margin-inline: clamp(10px, 2vw, 18px);
+  }
+}

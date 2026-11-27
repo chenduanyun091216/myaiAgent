@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Studio 站点设置</title>
+  <style>
+    :root { color-scheme: light; font: 15px/1.6 system-ui, sans-serif; color: #18333b; background: #f2f8f7; }
+    * { box-sizing: border-box; }
+    body { max-width: 720px; margin: 7vh auto; padding: 24px; }
+    main { padding: 30px; background: #fff; border: 1px solid #d7e8e5; border-radius: 18px; box-shadow: 0 18px 55px #173c3c12; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    p { color: #5d7378; }
+    code { overflow-wrap: anywhere; color: #137b75; }
+    .default { margin: 22px 0; padding: 16px; border-radius: 12px; background: #eff8f6; }
+    .default strong, .default code { display: block; }
+    .default span { display: block; margin-top: 4px; color: #5d7378; }
+    label { display: block; margin: 22px 0 7px; font-weight: 650; }
+    input { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #bdcfce; border-radius: 10px; color: inherit; font: inherit; }
+    input:focus-visible, button:focus-visible { outline: 3px solid #16857c55; outline-offset: 2px; }
+    .hint { margin: 7px 0 18px; font-size: 13px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    button { min-height: 42px; padding: 9px 15px; border: 1px solid #b8ddd5; border-radius: 10px; color: #116f69; background: #eaf7f4; font: inherit; font-weight: 650; cursor: pointer; }
+    button.primary { border-color:#b8ddd5; color:#116f69; background:#e0f2ee; box-shadow:0 3px 10px #147a7812; }
+    button:disabled { opacity: .55; cursor: wait; }
+    #status { min-height: 1.6em; margin: 18px 0 0; color: #137b75; }
+    #status[data-error="true"] { color: #b42332; }
+    @media (max-width: 560px) { body { margin: 0; padding: 12px; } main { padding: 22px 18px; } .actions button { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Agent Studio 站点设置</h1>
+    <p>测试版允许配置测试地址；生产版只允许访问固定的生产地址。</p>
+    <section class="default" aria-label="生产默认地址">
+      <strong>生产默认地址</strong>
+      <code>http://127.0.0.1:28091/myai/manager</code>
+      <span>生产版固定使用此地址；测试版可在下方添加测试地址。</span>
+    </section>
+    <p id="fixed-address" class="default" hidden><strong>生产版地址锁定</strong><span>此扩展包只连接上方列出的生产地址，不能添加或修改站点。</span></p>
+    <form id="site-form" hidden>
+      <label for="site-url">测试环境 Agent Studio 页面地址</label>
+      <input id="site-url" type="url" inputmode="url" autocomplete="url" placeholder="http://测试IP:端口/myai/manager">
+      <p class="hint">请输入浏览器地址栏中的完整页面地址，路径应为 <code>/myai/manager</code>。每个新的测试地址都需要在浏览器提示时授权一次。</p>
+      <div class="actions">
+        <button id="save-site" class="primary" type="submit">保存并授权测试地址</button>
+        <button id="reset-site" type="button">恢复生产默认地址</button>
+      </div>
+    </form>
+    <p id="status" role="status" aria-live="polite">正在读取设置…</p>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

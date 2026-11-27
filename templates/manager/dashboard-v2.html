@@ -1,0 +1,106 @@
+<section id="view-dashboard-v2" class="view dashboard-v2-view">
+  <div class="dashboard-v2-hero">
+    <div class="dashboard-v2-welcome">
+      <span class="dashboard-v2-eyebrow">MyAIAgent · OPERATIONS OVERVIEW</span>
+      <h2>欢迎回来，<span id="dashboardV2WelcomeName">管理员</span><button id="quickAccessTrigger" class="quick-access-trigger" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="quickAccessPanel"><span class="quick-access-bubble" aria-hidden="true"></span><span class="quick-access-label">快捷入口</span></button></h2>
+      <p>查看任务状态、知识库集合和文档规模、模板与项目文件；追踪近14日模型调用与Token趋势，并快捷进入智能对话、工作流、智能体工坊及项目文件与数据管理。管理台为AI后端服务可视化入口！</p>
+    </div>
+    <div class="dashboard-v2-hero-art" aria-hidden="true">
+      <img src="/myai/manager/assets/manager/dashboard/operations-hero.png?v=20261014-02" alt="" draggable="false">
+    </div>
+      <button id="abaoInboxTrigger" type="button" hidden aria-haspopup="dialog" aria-controls="abaoInbox">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8a5 5 0 0 1 10 0c0 4 1.5 5 1.5 5h-13S5 12 5 8Zm3 8a2 2 0 0 0 4 0"/></svg>
+        <span>我的提醒</span><span class="abao-inbox-ticker-window"><span id="abaoInboxTicker">暂无未读消息</span></span><span id="abaoInboxBadge" aria-hidden="true" hidden></span>
+      </button>
+    <div class="dashboard-v2-hero-actions">
+      <span class="dashboard-v2-version">版本 {{ version }}</span>
+    </div>
+  </div>
+
+  <section class="dashboard-v2-kpis" aria-label="项目核心指标">
+    <button type="button" class="dashboard-v2-kpi dashboard-v2-kpi-task" data-open="data-distribution" aria-label="查看数据管理">
+      <span class="dashboard-v2-kpi-icon"><img src="/myai/manager/assets/manager/shared/icons/task-overview.png?v=20261029-icons-01" alt=""></span>
+      <span class="dashboard-v2-kpi-body"><span class="dashboard-v2-kpi-label">数据任务</span><span class="dashboard-v2-kpi-value"><span id="dashboardV2TaskFailed">—</span><i>/</i><span id="dashboardV2TaskTotal">—</span></span><span class="dashboard-v2-kpi-note">失败数 / 统计总数</span></span>
+    </button>
+    <button type="button" class="dashboard-v2-kpi dashboard-v2-kpi-vector" data-open="vector" aria-label="查看向量数据库">
+      <span class="dashboard-v2-kpi-icon"><img src="/myai/manager/assets/manager/shared/icons/collections.png?v=20261029-icons-01" alt=""></span>
+      <span class="dashboard-v2-kpi-body"><span class="dashboard-v2-kpi-label">向量库</span><span class="dashboard-v2-kpi-value dashboard-v2-kpi-value-pair"><span id="dashboardV2Collections">—</span><i>/</i><span id="dashboardV2Documents">—</span></span><span class="dashboard-v2-kpi-note">集合数 / 文档数</span></span>
+    </button>
+    <button type="button" class="dashboard-v2-kpi dashboard-v2-kpi-templates" data-open="template" aria-label="查看提示词模板">
+      <span class="dashboard-v2-kpi-icon"><img src="/myai/manager/assets/manager/shared/icons/templates.png?v=20261029-icons-01" alt=""></span>
+      <span class="dashboard-v2-kpi-body"><span class="dashboard-v2-kpi-label">提示词模板</span><span id="dashboardV2Templates" class="dashboard-v2-kpi-value">—</span><span class="dashboard-v2-kpi-note">当前可用模板</span></span>
+    </button>
+    <button type="button" class="dashboard-v2-kpi dashboard-v2-kpi-files" data-open="files" aria-label="查看项目文件">
+      <span class="dashboard-v2-kpi-icon"><img src="/myai/manager/assets/manager/shared/icons/logical-files.png?v=20261029-icons-01" alt=""></span>
+      <span class="dashboard-v2-kpi-body"><span class="dashboard-v2-kpi-label">逻辑文件</span><span id="dashboardV2Files" class="dashboard-v2-kpi-value">—</span><span class="dashboard-v2-kpi-note"><span id="dashboardV2FileGroups">—</span> 个分组 · <span id="dashboardV2FileBytes">—</span></span></span>
+    </button>
+    <div class="dashboard-v2-kpi dashboard-v2-kpi-calls">
+      <span class="dashboard-v2-kpi-icon"><img src="/myai/manager/assets/manager/shared/icons/models.png?v=20261029-icons-01" alt=""></span>
+      <span class="dashboard-v2-kpi-body"><span class="dashboard-v2-kpi-label">累计大模型调用</span><span id="dashboardV2Calls" class="dashboard-v2-kpi-value">—</span><span class="dashboard-v2-kpi-note">请求次数</span></span>
+    </div>
+    <div class="dashboard-v2-kpi dashboard-v2-kpi-tokens">
+      <span class="dashboard-v2-kpi-icon"><img src="/myai/manager/assets/manager/shared/icons/tokens.png?v=20261029-icons-01" alt=""></span>
+      <span class="dashboard-v2-kpi-body"><span class="dashboard-v2-kpi-label">累计Token</span><span id="dashboardV2Tokens" class="dashboard-v2-kpi-value">—</span><span class="dashboard-v2-kpi-note">输入与输出总量</span></span>
+    </div>
+  </section>
+
+  <div class="dashboard-v2-main">
+    <section class="panel dashboard-v2-usage">
+      <div class="dashboard-v2-panel-head">
+        <div><span class="dashboard-v2-section-kicker">MODEL ACTIVITY</span><h3>大模型使用趋势</h3><p>近14日请求次数与Token消耗</p></div>
+        <div class="dashboard-v2-period-total"><span><small>近14日</small><strong id="dashboardV2PeriodCalls">—</strong><small>次调用</small></span><span><strong id="dashboardV2PeriodTokens">—</strong><small>tokens</small></span><span class="dashboard-v2-today"><small>今日</small><strong id="dashboardV2TodayCalls">—</strong><small>次调用</small><b>·</b><strong id="dashboardV2TodayTokens">—</strong><small>tokens</small></span></div>
+      </div>
+      <div id="dashboardV2UsageChart" class="dashboard-v2-chart" aria-live="polite"></div>
+    </section>
+
+    <div class="dashboard-v2-aside">
+      <section class="panel dashboard-v2-tasks" data-dashboard-open="data-distribution">
+        <div class="dashboard-v2-panel-head">
+          <div><span class="dashboard-v2-section-kicker">DATA OPERATIONS</span><h3>任务类型分布</h3></div>
+          <span class="dashboard-v2-task-total"><strong id="dashboardV2TaskSummaryFailed">—</strong> 失败 <i>/</i> <span id="dashboardV2TaskSummaryTotal">—</span> 总数</span>
+        </div>
+        <div class="dashboard-v2-task-list">
+          <div class="dashboard-v2-task-row" data-task-kind="integration"><div class="dashboard-v2-task-heading"><span>数据集成</span><strong><b>—</b><i>/</i><span>—</span></strong></div><div class="dashboard-v2-task-track"><i class="dashboard-v2-task-count"></i><i class="dashboard-v2-task-failed"></i></div></div>
+          <div class="dashboard-v2-task-row" data-task-kind="scheduler"><div class="dashboard-v2-task-heading"><span>定时调度</span><strong><b>—</b><i>/</i><span>—</span></strong></div><div class="dashboard-v2-task-track"><i class="dashboard-v2-task-count"></i><i class="dashboard-v2-task-failed"></i></div></div>
+        </div>
+      </section>
+      <section class="panel dashboard-v2-collections-panel" data-dashboard-open="vector">
+        <div class="dashboard-v2-panel-head">
+          <div><span class="dashboard-v2-section-kicker">KNOWLEDGE BASE</span><h3>知识库分布</h3></div>
+          <span class="dashboard-v2-collection-total"><strong id="dashboardV2CollectionCount">—</strong> 个集合</span>
+        </div>
+        <div id="dashboardV2CollectionList" class="dashboard-v2-collection-list"><p class="dashboard-v2-empty">正在读取知识库…</p></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="dashboard-v2-shortcuts">
+    <div class="dashboard-v2-shortcuts-head"><div><h3>常用功能</h3><span class="dashboard-v2-section-kicker">QUICK ACCESS</span><p>快速进入智能对话、工作流、知识库与项目数据管理。</p></div></div>
+    <div class="dashboard-v2-shortcut-grid">
+      <button type="button" class="dashboard-v2-shortcut shortcut-chat" data-open="chat">
+        <span class="dashboard-v2-shortcut-head"><strong><img src="/myai/manager/assets/manager/shared/icons/chat-assistant.png?v=20261029-icons-01" alt="">智能对话</strong><span class="dashboard-v2-shortcut-link">点击进入 <i aria-hidden="true">↗</i></span></span>
+        <span class="dashboard-v2-shortcut-description">通过多轮对话查询业务数据、检索知识库并追问上下文，快速获取所需信息。</span>
+        <span class="dashboard-v2-shortcut-details">多轮问答 · 数据查询 · 知识检索</span>
+        <span class="dashboard-v2-shortcut-meta"><span>智能问答</span><span>对话 · 检索</span></span>
+      </button>
+      <button type="button" class="dashboard-v2-shortcut shortcut-workflow" data-open="workflow">
+        <span class="dashboard-v2-shortcut-head"><strong><img src="/myai/manager/assets/manager/shared/icons/workflow.png?v=20261029-icons-01" alt="">工作流</strong><span class="dashboard-v2-shortcut-link">点击进入 <i aria-hidden="true">↗</i></span></span>
+        <span class="dashboard-v2-shortcut-description">可视化编排业务节点与执行顺序，连接数据输入输出并管理流程定义，让项目任务按规则自动流转。</span>
+        <span class="dashboard-v2-shortcut-details">节点编排 · 输入输出 · 执行顺序</span>
+        <span class="dashboard-v2-shortcut-meta"><span>流程设计</span><span>节点 · 编排</span></span>
+      </button>
+      <button type="button" class="dashboard-v2-shortcut shortcut-knowledge" data-open="knowledge-base">
+        <span class="dashboard-v2-shortcut-head"><strong><img src="/myai/manager/assets/manager/shared/icons/knowledge-search.png?v=20261029-icons-01" alt="">知识库</strong><span class="dashboard-v2-shortcut-link">点击进入 <i aria-hidden="true">↗</i></span></span>
+        <span class="dashboard-v2-shortcut-description">集中检索和分享团队知识，浏览热门内容与精选资料，让经验可查找、可复用。</span>
+        <span class="dashboard-v2-shortcut-details">知识检索 · 内容分享 · 经验沉淀</span>
+        <span class="dashboard-v2-shortcut-meta"><span>团队知识</span><span>检索 · 分享</span></span>
+      </button>
+      <button type="button" class="dashboard-v2-shortcut shortcut-data" data-open="data-distribution">
+        <span class="dashboard-v2-shortcut-head"><strong><img src="/myai/manager/assets/manager/shared/icons/documents.png?v=20261029-icons-01" alt="">管理项目数据</strong><span class="dashboard-v2-shortcut-link">点击进入 <i aria-hidden="true">↗</i></span></span>
+        <span class="dashboard-v2-shortcut-description">配置数据集成、文件导入与定时调度，查看任务运行状态和处理进度，及时定位失败任务。</span>
+        <span class="dashboard-v2-shortcut-details">数据集成 · 数据导入 · 定时调度</span>
+        <span class="dashboard-v2-shortcut-meta"><span>数据运维</span><span>导入 · 集成</span></span>
+      </button>
+    </div>
+  </section>
+</section>

@@ -1,0 +1,4 @@
+<script src="{{ root_path|default('') }}/myai/manager/assets/manager/shared/response-crypto.js?v=20261015-02-ui-spacing-01-upload-progress-01-20261111-wichat-timeout-01-myai-api-only-01"></script>
+{% if not embedded_chat %}
+<script>JxaiResponseCrypto.install({{ response_aes_key|default('', true)|tojson }}, {{ manager_session_crypto|default(false)|tojson }});</script>
+{% endif %}

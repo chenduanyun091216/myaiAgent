@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "MyAIAgent Agent Studio 本地文件桥接",
+  "version": "1.0.15",
+  "description": "为 Agent Studio 提供用户明确授权的本地项目目录读写能力。",
+  "permissions": ["scripting", "storage"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://127.0.0.1/myai/manager*"],
+      "js": ["content-script.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

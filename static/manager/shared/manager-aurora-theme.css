@@ -1,0 +1,152 @@
+/* 极光蓝主题的品牌强调色覆盖：保留成功、在线等语义状态色。 */
+#shell[data-theme="aurora"] {
+  --brand: #3b78c6;
+  --brand-dark: #285fa8;
+  --line: #dce2f1;
+  --surface-control: #ffffff;
+}
+
+#shell[data-theme="aurora"] :is(.field, .app-config-card, .agent-studio-field, .workflow-field, .doc-form, .collection-control, .tool-card) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea) { background-color: #ffffff; }
+
+#shell[data-theme="aurora"] :is(.page-workspace-header, .page-workspace-eyebrow, .page-workspace-title-icon) { border-color: #dce2f1; color: #3b78c6; }
+#shell[data-theme="aurora"] .page-workspace-header { border-bottom-color: #dce2f1; }
+#shell[data-theme="aurora"] :is(.app-config-title-icon, .file-preview-control:hover) { color: #3b78c6; }
+
+#shell[data-theme="aurora"] #view-vector {
+  --vector-accent: #3b78c6;
+  --vector-accent-strong: #285fa8;
+  --vector-accent-soft: #eaf6ff;
+  --vector-border: rgba(59, 120, 198, .18);
+  --vector-shadow: 0 14px 34px rgba(12, 101, 165, .08);
+}
+
+#shell[data-theme="aurora"] #view-files :is(.file-group-actions #fileUploadBtn, .file-primary-action) {
+  color: #285fa8;
+  border-color: #c9e6f5;
+  background: linear-gradient(135deg, #eaf6ff, #d9efff);
+  box-shadow: 0 6px 14px rgba(59, 120, 198, .12);
+}
+#shell[data-theme="aurora"] .file-preview-control:hover { border-color: #a8d8f0; background: #eaf6ff; }
+
+#shell[data-theme="aurora"] .workflow-view { --workflow-brand: #3b78c6; }
+#shell[data-theme="aurora"] :is(.workflow-breadcrumb strong, .workflow-icon-btn:hover, .workflow-canvas-tools button:hover,
+  .workflow-text-btn:hover, .workflow-left-tabs button.active, .workflow-palette button:hover > b,
+  .workflow-empty-icon, .workflow-edge-fields .workflow-edge-title) { color: #3b78c6; }
+#shell[data-theme="aurora"] :is(.workflow-breadcrumb strong, .workflow-square-btn) { border-color: #c9e6f5; background: #eaf6ff; }
+#shell[data-theme="aurora"] :is(.workflow-icon-btn:hover, .workflow-canvas-tools button:hover, .workflow-palette button:hover) { border-color: #c9dcef; background: #f1f7fd; }
+#shell[data-theme="aurora"] .workflow-square-btn:hover { color: #fff; border-color: #3b78c6; background: #3b78c6; }
+#shell[data-theme="aurora"] .workflow-left-tabs button.active::after { background: #3b78c6; }
+#shell[data-theme="aurora"] .workflow-palette button:hover { box-shadow: 0 3px 10px rgba(59, 120, 198, .10); }
+#shell[data-theme="aurora"] :is(.workflow-edge-path:hover, .workflow-edge-path.active) { stroke: #3b78c6; }
+#shell[data-theme="aurora"] .workflow-node-card:hover { border-color: #c9dcef; box-shadow: 0 8px 22px rgba(59, 120, 198, .12); }
+#shell[data-theme="aurora"] .workflow-node-card.active { border-color: #a8d8f0; box-shadow: 0 0 0 2px rgba(59, 120, 198, .14), 0 8px 22px #405b7a18; }
+#shell[data-theme="aurora"] .workflow-node-port.output { background: #3b78c6; box-shadow: 0 0 0 1px #3b78c6, 0 2px 5px rgba(59, 120, 198, .2); }
+#shell[data-theme="aurora"] .workflow-empty-icon { background: #eaf6ff; }
+#shell[data-theme="aurora"] :is(.workflow-field input, .workflow-field select, .workflow-field textarea):focus { border-color: #a8d8f0; box-shadow: 0 0 0 2px rgba(59, 120, 198, .10); }
+#shell[data-theme="aurora"] :is(.workflow-checkbox-field input, .workflow-multi-option input) { accent-color: #3b78c6; }
+#shell[data-theme="aurora"] :is(.workflow-multi-trigger:focus, .workflow-multi-search:focus) { border-color: #a8d8f0; box-shadow: 0 0 0 2px rgba(59, 120, 198, .10); }
+
+#shell[data-theme="aurora"] #view-dashboard-v2 {
+  --dashboard-v2-accent: #3b78c6;
+  --dashboard-v2-accent-soft: #eaf6ff;
+  --dashboard-v2-border: #d8eaf5;
+  --dashboard-v2-text: #183c5b;
+  --dashboard-v2-muted: #66849b;
+  --dashboard-v2-shadow: 0 4px 14px rgba(12, 101, 165, .05);
+  --dashboard-v2-chart-1: #3b78c6;
+  --dashboard-v2-chart-2: #6b9fd2;
+  --dashboard-v2-chart-3: #7eb8cf;
+  --dashboard-v2-chart-4: #72bce7;
+  --dashboard-v2-chart-5: #45a4d5;
+  --dashboard-v2-chart-6: #57b9b6;
+}
+#shell[data-theme="aurora"] #view-dashboard-v2 .dashboard-v2-kpi-value { color: #3b78c6; }
+#shell[data-theme="aurora"] #view-dashboard-v2 .dashboard-v2-section-kicker { color: #3b78c6; }
+#shell[data-theme="aurora"] #view-dashboard-v2 .dashboard-v2-task-count { background: linear-gradient(90deg, #3b78c6, #58a6d0); }
+#shell[data-theme="aurora"] #view-dashboard-v2 :is(.shortcut-knowledge, .shortcut-data) { --dashboard-v2-card-accent: #3b78c6; }
+#shell[data-theme="aurora"] #view-dashboard-v2 .shortcut-workflow { --dashboard-v2-card-accent: #357fc4; }
+
+#shell[data-theme="aurora"] .common-tools-editor-bar .common-tools-sql-actions .common-tools-workbench-button {
+  color: #fff;
+  border-color: #3b78c6;
+  background: linear-gradient(135deg, #3b78c6, #478ec6);
+  box-shadow: 0 3px 9px rgba(59, 120, 198, .20);
+}
+#shell[data-theme="aurora"] .common-tools-editor-bar .common-tools-sql-actions .common-tools-workbench-button:hover:not(:disabled) {
+  color: #fff;
+  border-color: #285fa8;
+  background: linear-gradient(135deg, #285fa8, #3b78c6);
+}
+#shell[data-theme="aurora"] .common-tools-editor-bar .common-tools-sql-actions .common-tools-workbench-button:focus-visible { outline-color: #a8d8f0; }
+
+#shell[data-theme="aurora"] :is(.chat-send, .chat-send:hover) { color: #fff; border-color: #3b78c6; background: #3b78c6; }
+#shell[data-theme="aurora"] .chat-send { box-shadow: 0 4px 10px rgba(59, 120, 198, .16); }
+#shell[data-theme="aurora"] .chat-message:not(.user) .chat-bubble { border-left-color: var(--brand) !important; }
+#shell[data-theme="aurora"] .chat-rag-reference-toggle:hover { color: #285fa8; }
+
+body:has(#shell[data-theme="aurora"]) .wichat-pet { background: linear-gradient(145deg, #3b78c6, #58a6d0); }
+body:has(#shell[data-theme="aurora"]) .wichat-window .wichat-head { background: linear-gradient(110deg, #075b9f, #3b78c6); }
+
+#shell[data-theme="aurora"] #view-database-workbench { --dbw-accent: #3b78c6; --dbw-soft: #eaf6ff; --dbw-glow: rgba(59, 120, 198, .14); }
+#shell[data-theme="aurora"] :is(.common-tools-token-string, .syntax-token-string, .workflow-code-view .tok-string, #workflowRunResult .syntax-token-string) { color: #2676be; }
+
+#shell[data-theme="aurora"] .markdown-preview blockquote { border-left-color: #9bcfec; }
+#shell[data-theme="aurora"] .manager-workspace-heading { --brand: #3b78c6; }
+
+/* Keep Aurora's sidebar and primary actions within the revised blue palette. */
+#shell[data-theme="aurora"] .sidebar { background-color: #075b9f; border-right-color: rgba(175, 225, 255, .24); }
+#shell[data-theme="aurora"] .nav-label { color: #c9eaff; }
+#shell[data-theme="aurora"] .nav button { color: #e0f3ff; }
+#shell[data-theme="aurora"] .nav button:hover { background: rgba(176, 226, 255, .14); }
+#shell[data-theme="aurora"] .nav button.active { background: rgba(189, 204, 255, .11); box-shadow: none; }
+#shell[data-theme="aurora"] .nav button.active::before { background: #e8f8ff; }
+#shell[data-theme="aurora"] .nav-icon { color: #bce8ff; }
+#shell[data-theme="aurora"] .account { border-color: rgba(205, 237, 255, .2); color: #e4f5ff; background: rgba(3, 49, 91, .22); }
+#shell[data-theme="aurora"] :is(.settings-btn, .logout-btn) { color: #e0f3ff; }
+#shell[data-theme="aurora"] .chat-message.user :is(.chat-avatar, .chat-bubble) { background: linear-gradient(135deg, #3b78c6, #4f9bc8); box-shadow: 0 8px 18px rgba(59, 120, 198, .18); }
+#shell[data-theme="aurora"] .manager-upload-btn:hover { color: #285fa8; background: #eaf6ff; box-shadow: 0 3px 10px rgba(59, 120, 198, .16); }
+#shell[data-theme="aurora"] :is(.modal-card #modalOk, .chat-send) { border-color: #3b78c6; background: #3b78c6; }
+#shell[data-theme="aurora"] .modal-card #modalOk:hover:not(:disabled) { background: #285fa8; }
+#shell[data-theme="aurora"] .modal-card #modalCancel { color: #285fa8; border-color: #c9e6f5; }
+#shell[data-theme="aurora"] :is(.small-btn:not(.danger), .chat-new, .toolbar > button:not(.danger), .workflow-text-btn, .workflow-inspector-apply) {
+  color: #35628a;
+  border-color: #c9dcef;
+  background: linear-gradient(135deg, #f7fbff, #edf5fd);
+  box-shadow: 0 4px 10px rgba(59, 120, 198, .10);
+}
+#shell[data-theme="aurora"] :is(.small-btn:not(.danger), .chat-new, .toolbar > button:not(.danger), .workflow-text-btn, .workflow-inspector-apply):hover:not(:disabled) {
+  color: #28577f;
+  border-color: #a8c8e5;
+  background: linear-gradient(135deg, #eef6ff, #e2effb);
+  box-shadow: 0 7px 14px rgba(59, 120, 198, .15);
+}
+#shell[data-theme="aurora"] #view-dashboard-v2 .dashboard-v2-chart .usage-bubble > span {
+  background: #3b78c6;
+  filter: drop-shadow(0 2px 6px rgba(59, 120, 198, .36));
+}
+#shell[data-theme="aurora"] #view-dashboard-v2 .dashboard-v2-chart .usage-bubble-maximum > span {
+  background: #b85072;
+  filter: drop-shadow(0 2px 6px rgba(184, 80, 114, .40));
+}
+#shell[data-theme="aurora"], [data-manager-select-root][data-theme="aurora"], .manager-select-popover[data-theme="aurora"] {
+  --manager-dropdown-accent: #3b78c6;
+  --manager-dropdown-surface: #ffffff;
+  --manager-dropdown-selected: #e6f2fc;
+  --manager-dropdown-hover: #f1f7fd;
+  --manager-dropdown-border: #c9dcef;
+}
+body:has(#shell[data-theme="aurora"]) #shell .scheduler-type-badge.is-http { color: #285fa8; background: #eaf6ff; }
+body:has(#shell[data-theme="aurora"]) #wichat-window { --wichat-accent: #3b78c6; --wichat-accent-dark: #285fa8; --wichat-accent-light: #58a6d0; }
+body:has(#shell[data-theme="aurora"]) #wichat-window .wichat-message.mine .wichat-bubble { background: linear-gradient(135deg, #3b78c6, #4f9bc8); }
+body:has(#shell[data-theme="aurora"]) #wichat-window :is(.wichat-search-row > button, .wichat-compose > button, .wichat-compose-actions #wichat-send, .wichat-capture-toolbar button[data-cap="done"]) {
+  color: #fff !important;
+  border-color: #3b78c6 !important;
+  background: linear-gradient(135deg, #3b78c6, #4f9bc8) !important;
+  box-shadow: 0 3px 8px rgba(59, 120, 198, .16) !important;
+}
+body:has(#shell[data-theme="aurora"]) #wichat-window :is(.wichat-search-row > button:hover, .wichat-compose > button:hover:not(:disabled), .wichat-compose-actions #wichat-send:hover, .wichat-capture-toolbar button[data-cap="done"]:hover) {
+  color: #fff !important;
+  border-color: #285fa8 !important;
+  background: linear-gradient(135deg, #285fa8, #3b78c6) !important;
+}
+.aurora-preview { background: linear-gradient(135deg, #075b9f, #3b78c6 52%, #58a6d0); }

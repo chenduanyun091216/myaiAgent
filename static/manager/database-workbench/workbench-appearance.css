@@ -1,0 +1,268 @@
+/* Visual layer only. Editor overlay metrics and database actions stay in the base stylesheet. */
+#shell #view-database-workbench {
+  --dbw-ink-secondary: color-mix(in srgb, var(--text) 73%, var(--dbw-accent));
+  --dbw-surface: color-mix(in srgb, var(--dbw-accent) 4%, var(--panel));
+  --dbw-violet: #6655b4;
+  --dbw-amber: #9c651d;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#shell #view-database-workbench .database-workbench { border-radius: 16px; }
+#shell.floating-sidebar[data-theme]:not([data-layout="topbar"], .runtime-logs-window) > .content:has(> #view-database-workbench.active) {
+  --floating-base-padding: 0px;
+}
+#shell.floating-sidebar[data-theme]:not([data-layout="topbar"], .runtime-logs-window) > .content > #view-database-workbench.active,
+#shell.floating-sidebar[data-theme]:not([data-layout="topbar"], .runtime-logs-window) > .content > #view-database-workbench.active > .database-workbench {
+  border-radius: inherit;
+  corner-shape: inherit;
+}
+#shell #view-database-workbench .dbw-header {
+  min-height: 62px;
+  padding: 8px 18px;
+  gap: 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+#shell #view-database-workbench .dbw-heading { gap: 14px; }
+#shell #view-database-workbench .dbw-brand-icon {
+  display: grid; width: 36px; height: 38px; flex: 0 0 36px; place-items: center;
+  border: 1px solid color-mix(in srgb, var(--dbw-accent) 26%, var(--line));
+  border-radius: 12px; color: var(--dbw-accent); background: var(--dbw-soft);
+}
+#view-database-workbench .dbw-brand-icon svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; }
+#shell #view-database-workbench .dbw-eyebrow { margin-bottom: 5px; font-size: 10px; font-weight: 650; letter-spacing: 1.7px; }
+#shell #view-database-workbench .dbw-heading h2 { font-size: 18px; font-weight: 650; letter-spacing: -.6px; }
+#shell #view-database-workbench .dbw-connection-state { margin-left: 0; padding: 6px 9px; border-radius: 6px; background: var(--dbw-surface); font-size: 11px; }
+#shell #view-database-workbench .dbw-connection-state.is-connected { color: var(--dbw-accent); }
+#shell #view-database-workbench .dbw-connection-state.is-connected i { animation: none; }
+#shell #view-database-workbench .dbw-header-actions { flex-wrap: wrap; justify-content: flex-end; gap: 10px 14px; }
+#shell #view-database-workbench .dbw-header-hint { height: auto; gap: 5px; padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 400; }
+#shell #view-database-workbench #dbwDraftStatus { color: var(--muted); font-size: 10px; }
+#shell #view-database-workbench .dbw-database-picker { min-width: 218px; gap: 9px; }
+#shell #view-database-workbench .dbw-database-picker .dbw-connection-label { border: 0; padding: 0; border-radius: 0; color: var(--muted); background: transparent; font-size: 11px; }
+#shell #view-database-workbench .dbw-database-picker select { height: 38px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+#shell #view-database-workbench .dbw-layout { grid-template-columns: 260px minmax(0, 1fr); gap: 1px; }
+#shell #view-database-workbench .dbw-navigator { background: var(--dbw-surface); }
+#shell #view-database-workbench .dbw-navigator-heading { height: 49px; padding: 0 17px; color: var(--dbw-ink-secondary); font-size: 12px; }
+#shell #view-database-workbench .dbw-filter-wrap { margin: 0 13px 12px; }
+#shell #view-database-workbench .dbw-filter-wrap input { background: var(--panel); border-radius: 8px; box-shadow: none; }
+#shell #view-database-workbench .dbw-connection-card { box-sizing: border-box; height: 36px; min-height: 36px; margin: 0 13px 4px; padding: 0 10px; border-color: color-mix(in srgb, var(--dbw-accent) 20%, var(--line)); border-radius: 8px; background: var(--panel); box-shadow: none; }
+#shell #view-database-workbench .dbw-database-icon { width: 25px; height: 25px; flex-basis: 25px; border-radius: 6px; background: var(--dbw-soft); }
+#shell #view-database-workbench .dbw-metadata-updated { color: var(--muted); font-size: 11px; }
+#shell #view-database-workbench .dbw-object-tree { overflow-x: hidden; overflow-y: auto; padding: 8px 10px 16px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--dbw-accent) 25%, var(--line)) transparent; }
+#shell #view-database-workbench .dbw-object-group { margin-bottom: 9px; }
+#shell #view-database-workbench .dbw-object-group summary { color: var(--dbw-ink-secondary); font-size: 11px; letter-spacing: .15px; }
+#shell #view-database-workbench .dbw-object-group-count { min-width: 19px; padding: 2px 4px; border-radius: 4px; color: var(--muted); background: var(--panel); text-align: center; }
+#shell #view-database-workbench .dbw-object-list { gap: 3px; }
+#shell #view-database-workbench .dbw-object-item { min-height: 35px; font-size: 12px; }
+#shell #view-database-workbench .dbw-object-icon-views { color: var(--dbw-violet); background: color-mix(in srgb, var(--dbw-violet) 12%, var(--panel)); }
+#shell #view-database-workbench .dbw-object-icon-routines { color: var(--dbw-amber); background: color-mix(in srgb, var(--dbw-amber) 12%, var(--panel)); }
+#shell #view-database-workbench .dbw-object-copy { display: grid; place-items: center; padding: 0; }
+#shell #view-database-workbench .dbw-query-bar { padding: 0 16px; background: var(--dbw-surface); }
+#shell #view-database-workbench .dbw-query-tabs { gap: 8px; }
+#shell #view-database-workbench .dbw-query-tab-wrap { height: 30px; border-radius: 7px; box-shadow: none; }
+#shell #view-database-workbench .dbw-query-tab-wrap:has(.is-active) { border-color: color-mix(in srgb, var(--dbw-accent) 30%, var(--line)); background: var(--panel); box-shadow: 0 2px 5px color-mix(in srgb, var(--dbw-accent) 8%, transparent); }
+#shell #view-database-workbench .dbw-panel-toolbar,
+#shell #view-database-workbench .dbw-result-toolbar { min-height: 48px; padding: 5px 16px; gap: 10px; background: var(--panel); }
+#shell #view-database-workbench .dbw-panel-label { color: var(--dbw-ink-secondary); font-size: 12px; font-weight: 600; }
+#shell #view-database-workbench .dbw-sql-mark { width: 31px; height: 23px; border-radius: 5px; background: var(--dbw-soft); }
+#shell #view-database-workbench .dbw-font-controls { height: 28px; border-radius: 6px; background: var(--dbw-surface); }
+#shell #view-database-workbench .dbw-font-button { box-sizing: border-box; padding: 0; }
+#shell #view-database-workbench :is(.dbw-secondary-button,.dbw-run-button,.dbw-new-query) { height: 30px; border-radius: 6px; font-size: 11px; box-shadow: none; }
+#shell #view-database-workbench :is(.dbw-secondary-button,.dbw-run-button,.dbw-icon-button,.dbw-back,.dbw-more-button):not(:disabled):hover { transform: none; box-shadow: none; }
+#shell #view-database-workbench :is(button,input,select,textarea):focus-visible { outline: 2px solid var(--dbw-accent); outline-offset: 2px; }
+/* Dropdowns indicate focus/open state with their existing thin border only. */
+#shell #view-database-workbench select:is(:focus,:focus-visible,.manager-select-open),
+#shell #view-database-workbench .dbw-structure-multi-trigger:is(:hover,:focus-visible,[aria-expanded="true"]) {
+  border-color: var(--dbw-accent);
+  outline: 0;
+  box-shadow: none !important;
+}
+#shell #view-database-workbench :is(#dbwSaveRows,#dbwApplySchema):not(:disabled):not([aria-disabled="true"]) { color: var(--dbw-accent); background: var(--dbw-soft); border-color: color-mix(in srgb, var(--dbw-accent) 32%, var(--line)); }
+#shell #view-database-workbench #dbwDeleteResultRow:not([aria-disabled="true"]) { color: #b64455; border-color: color-mix(in srgb, #b64455 24%, var(--line)); background: color-mix(in srgb, #b64455 5%, var(--panel)); }
+#shell #view-database-workbench .dbw-editor-body { background: var(--panel); }
+#shell #view-database-workbench .dbw-editor-footer { height: 28px; border-top: 1px solid var(--line); background: var(--panel); font-size: 10px; }
+#shell #view-database-workbench .dbw-query-splitter { background: var(--dbw-surface); }
+#shell #view-database-workbench .dbw-result-panel { border-top: 2px solid color-mix(in srgb, var(--dbw-accent) 34%, var(--line)); }
+#shell #view-database-workbench .dbw-result-count:not(:empty) { padding: 3px 6px; border-radius: 4px; color: var(--dbw-accent); background: var(--dbw-soft); font-size: 10px; }
+#shell #view-database-workbench .dbw-result-empty { gap: 12px; }
+#shell #view-database-workbench .dbw-result-empty-icon { width: 46px; height: 46px; border-radius: 12px; font-size: 26px; }
+#shell #view-database-workbench .dbw-result-empty strong { font-size: 15px; font-weight: 600; }
+#shell #view-database-workbench .dbw-result-content:has(.dbw-result-empty) { background: var(--panel); }
+#shell #view-database-workbench .dbw-result-table th { color: var(--dbw-ink-secondary); background: var(--dbw-surface); }
+#shell #view-database-workbench .dbw-result-table th button { color: var(--dbw-ink-secondary); font-weight: 600; }
+#shell #view-database-workbench .dbw-object-editor-header { min-height: 65px; padding: 10px 20px; background: var(--panel); }
+#shell #view-database-workbench .dbw-object-title { width: 180px; min-width: 0; flex: 0 0 180px; }
+#shell #view-database-workbench .dbw-object-tabs { flex-shrink: 0; margin-left: 4px; }
+#shell #view-database-workbench .dbw-object-title strong { font-size: 15px; font-weight: 650; }
+#shell #view-database-workbench .dbw-object-title span { font-size: 11px; color: var(--muted); }
+#shell #view-database-workbench .dbw-object-sections { gap: 5px; align-items: center; min-height: 52px; padding: 5px 18px; background: var(--dbw-surface); }
+#shell #view-database-workbench .dbw-object-section { display: inline-flex; height: 32px; align-items: center; justify-content: center; gap: 7px; padding: 0 11px; border: 1px solid transparent; border-radius: 6px; font-size: 11px; }
+#shell #view-database-workbench .dbw-object-section::after { display: none; }
+#shell #view-database-workbench .dbw-object-section.is-active { color: var(--dbw-accent); border-color: color-mix(in srgb, var(--dbw-accent) 24%, var(--line)); background: var(--panel); box-shadow: 0 1px 3px color-mix(in srgb, var(--dbw-accent) 8%, transparent); }
+#view-database-workbench .dbw-section-icon { width: 14px; height: 14px; flex: 0 0 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#shell #view-database-workbench .dbw-object-panel-scroll { padding: 22px; }
+#shell #view-database-workbench pre.dbw-ddl-content { background: transparent; }
+#shell #view-database-workbench .dbw-section-heading { align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 18px; }
+#shell #view-database-workbench .dbw-section-heading strong { padding-left: 10px; border-left: 3px solid var(--dbw-accent); font-size: 14px; }
+#shell #view-database-workbench .dbw-section-heading span { font-size: 11px; line-height: 1.6; }
+#shell #view-database-workbench .dbw-metadata-card { padding: 16px; border-left: 3px solid color-mix(in srgb, var(--dbw-violet) 55%, var(--line)); background: var(--panel); }
+#shell #view-database-workbench .dbw-metadata-badge { color: var(--dbw-violet); background: color-mix(in srgb, var(--dbw-violet) 10%, var(--panel)); }
+#shell #view-database-workbench .dbw-table-facts span { color: var(--dbw-ink-secondary); background: var(--dbw-surface); }
+#shell #view-database-workbench .dbw-structure-builder { padding: 16px; background: var(--dbw-surface); border-radius: 8px; }
+#shell #view-database-workbench .dbw-statusbar { height: 29px; padding: 0 16px; color: var(--muted); background: var(--dbw-surface); font-size: 10px; }
+#shell #view-database-workbench #dbwStatusDatabase { color: var(--dbw-accent); font-weight: 650; letter-spacing: .6px; }
+#shell[data-theme="midnight"] #view-database-workbench { --dbw-violet: #b1a4f0; --dbw-amber: #e1b76c; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-editor-body { background: var(--dbw-dark-canvas); }
+@media (max-width: 1250px) {
+  #shell #view-database-workbench .dbw-header-hint { display: none; }
+  #shell #view-database-workbench .dbw-layout { grid-template-columns: 230px minmax(0, 1fr); }
+  #shell #view-database-workbench .dbw-result-toolbar { flex-wrap: wrap; }
+  #shell #view-database-workbench .dbw-result-toolbar-actions { margin-left: auto; }
+}
+@media (max-width: 900px) {
+  #shell #view-database-workbench .dbw-header { flex-wrap: wrap; gap: 12px; }
+  #shell #view-database-workbench .dbw-header-actions { flex: 1; }
+  #shell #view-database-workbench .dbw-brand-icon { width: 36px; height: 40px; flex-basis: 36px; }
+  #shell #view-database-workbench .dbw-heading h2 { font-size: 18px; }
+  #shell #view-database-workbench .dbw-object-sections { flex-wrap: wrap; overflow: visible; }
+  #shell #view-database-workbench .dbw-object-editor { overflow: auto; }
+  #shell #view-database-workbench .dbw-object-panel { overflow: visible; }
+  #shell #view-database-workbench .dbw-object-panel-scroll { overflow: visible; }
+}
+@media (max-width: 760px) {
+  #shell #view-database-workbench .dbw-layout { grid-template-columns: minmax(0, 1fr); }
+  #shell #view-database-workbench .dbw-header { padding: 14px; }
+  #shell #view-database-workbench .dbw-header-actions { justify-content: flex-start; }
+  #shell #view-database-workbench #dbwDraftStatus { display: none; }
+  #shell #view-database-workbench .dbw-database-picker { min-width: 0; flex: 1; }
+  #shell #view-database-workbench .dbw-panel-toolbar { flex-wrap: wrap; }
+  #shell #view-database-workbench .dbw-actions { margin-left: auto; }
+  #shell #view-database-workbench .dbw-result-toolbar-actions { max-width: 100%; flex-wrap: wrap; gap: 6px; }
+  #shell #view-database-workbench .dbw-editability { max-width: 160px; }
+  #shell #view-database-workbench .dbw-object-panel-scroll { padding: 16px; }
+  #shell #view-database-workbench .dbw-statusbar > span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #shell #view-database-workbench *,#shell #view-database-workbench *::before { animation: none !important; transition: none !important; }
+}
+/* Keep semantic state text readable against the midnight surfaces. */
+#shell[data-theme="midnight"] #view-database-workbench .dbw-editability.is-editable { color: #75d6a0; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-editability.is-no-primary-key { color: #ff9da6; }
+#shell #view-database-workbench .dbw-object-tab.is-active { color: var(--dbw-accent); }
+#shell #view-database-workbench .dbw-object-tab.is-active::after { background: var(--dbw-accent); }
+@media (max-width: 1250px) {
+  #shell #view-database-workbench .dbw-object-sections { flex-wrap: wrap; overflow: visible; }
+}
+@media (min-width: 761px) and (max-width: 1250px) {
+  #shell #view-database-workbench .dbw-structure-builder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Compact editing and consistent cell metrics prevent the global form styles from moving text. */
+#shell #view-database-workbench #dbwSql:focus,
+#shell #view-database-workbench #dbwSql:focus-visible { outline: 0; border: 0; box-shadow: none; }
+#shell #view-database-workbench .dbw-result-table td { height: 32px; box-sizing: border-box; padding: 7px 10px; }
+#shell #view-database-workbench .dbw-result-table td .dbw-cell-expand {
+  top: 50%; right: 4px; transform: translateY(-50%);
+  width: 15px; height: 15px; min-height: 15px; padding: 0; font-size: 12px; line-height: 1;
+}
+#shell #view-database-workbench .dbw-result-table td .dbw-cell-editor {
+  position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; min-height: 0;
+  margin: 0; padding: 0 9px; border: 1px solid color-mix(in srgb, var(--dbw-accent) 25%, var(--line));
+  border-radius: 0; font: inherit; line-height: inherit; outline: 0; box-shadow: none;
+}
+.modal-backdrop.modal-textarea-open #modalTextarea,
+.modal-backdrop.modal-textarea-open #modalTextarea:focus {
+  border: 1px solid rgba(130, 157, 170, .32);
+  outline: 0; box-shadow: none;
+}
+/* Both property navigation levels use color-only selection and a shared moving underline. */
+#shell #view-database-workbench { --dbw-tab-active: #c13d50; }
+#shell[data-theme="midnight"] #view-database-workbench { --dbw-tab-active: #ff98a8; }
+#shell #view-database-workbench :is(.dbw-object-tabs,.dbw-object-sections) { position: relative; }
+#shell #view-database-workbench :is(.dbw-object-tab,.dbw-object-section) {
+  border-color: transparent; background: transparent; box-shadow: none;
+  font-weight: 500; transition: color .2s ease;
+}
+#shell[data-theme] #view-database-workbench :is(.dbw-object-tab,.dbw-object-section).is-active {
+  color: var(--dbw-tab-active); border-color: transparent; background: transparent; box-shadow: none; font-weight: 500;
+}
+#shell #view-database-workbench :is(.dbw-object-tab,.dbw-object-section)::after { display: none; }
+#shell #view-database-workbench :is(.dbw-object-tabs,.dbw-object-sections)[data-indicator-ready]::before {
+  position: absolute; top: 0; left: 0; width: var(--dbw-tab-width); height: 2px;
+  border-radius: 2px; background: var(--dbw-tab-active); content: ""; pointer-events: none;
+  transform: translate(var(--dbw-tab-x), var(--dbw-tab-y));
+  transition: transform .26s cubic-bezier(.22,.68,.25,1), width .26s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  #shell #view-database-workbench :is(.dbw-object-tabs,.dbw-object-sections)::before { transition: none; }
+}
+
+#shell #view-database-workbench .dbw-result-table td.is-editing > :not(.dbw-cell-editor) { visibility: hidden; }
+
+#shell #view-database-workbench .dbw-layout { grid-template-columns: var(--dbw-nav-width, 260px) 8px minmax(0, 1fr); gap: 0; }
+#shell #view-database-workbench .dbw-navigator-splitter { display: grid; min-width: 8px; place-items: center; background: var(--line); cursor: col-resize; touch-action: none; }
+#shell #view-database-workbench .dbw-navigator-splitter span { width: 2px; height: 28px; border-radius: 2px; background: var(--muted); opacity: .55; }
+#shell #view-database-workbench .dbw-navigator-splitter:hover span,#shell #view-database-workbench .dbw-navigator-splitter:focus-visible span { background: var(--dbw-accent); opacity: 1; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-content { color: var(--text); }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-viewer { --dbw-ddl-code-bg: var(--dbw-dark-canvas); color: var(--dbw-dark-text); background: var(--dbw-dark-canvas); }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-viewer .syntax-token-comment { color: #8fa3bd; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-viewer .syntax-token-string { color: #7fd6a5; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-viewer .syntax-token-keyword { color: #a9b6ff; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-viewer .syntax-token-number { color: #ffbe7a; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-viewer .syntax-token-literal { color: #f0a3e0; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-viewer .syntax-token-function { color: #cbb0ff; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-viewer .syntax-token-property { color: #8fc2ff; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-editor-highlight { color: var(--dbw-dark-text); background: var(--dbw-dark-canvas); }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-editor-highlight .syntax-token-comment { color: #8fa3bd; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-editor-highlight .syntax-token-string { color: #7fd6a5; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-editor-highlight .syntax-token-keyword { color: #a9b6ff; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-editor-highlight .syntax-token-number { color: #ffbe7a; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-editor-highlight .syntax-token-literal { color: #f0a3e0; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-editor-highlight .syntax-token-function { color: #cbb0ff; }
+#shell[data-theme="midnight"] #view-database-workbench .dbw-ddl-editor-highlight .syntax-token-property { color: #8fc2ff; }
+#shell #view-database-workbench .dbw-ddl-content[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  #shell #view-database-workbench .dbw-navigator-splitter { display: none; }
+}
+
+.dbw-ddl-viewer { display: flex; gap: 12px; }
+.dbw-ddl-viewer pre { box-sizing: border-box; min-width: 0; width: max-content; flex: 1 0 max-content; margin: 0; overflow: visible; color: var(--text); background: var(--dbw-ddl-code-bg, var(--panel)); font: inherit; }
+.dbw-ddl-viewer code { display: block; min-height: 100%; color: inherit; background: transparent; }
+.dbw-ddl-gutter { display: flex; min-width: 30px; flex: 0 0 30px; flex-direction: column; overflow: hidden; border-right: 1px solid var(--line); color: var(--muted); text-align: right; user-select: none; }
+.dbw-ddl-gutter span { min-height: 1.7em; padding-right: 8px; font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+#shell #view-database-workbench .dbw-ddl-editor-wrap > .dbw-ddl-gutter { position: absolute; z-index: 2; inset: 0 auto 0 0; box-sizing: border-box; width: 48px; padding-top: 16px; }
+#shell #view-database-workbench .dbw-ddl-editor-highlight,#shell #view-database-workbench .dbw-ddl-editor { padding-left: 60px; }
+#shell #view-database-workbench .dbw-ddl-editor { color: transparent !important; background: transparent !important; -webkit-text-fill-color: transparent !important; }
+#shell #view-database-workbench .dbw-ddl-editor::selection { background: rgba(250, 204, 21, .42); }
+#shell #view-database-workbench .dbw-editor-body.dbw-editor-live-text .dbw-editor-highlight { visibility: hidden; }
+#shell #view-database-workbench .dbw-editor-body.dbw-editor-live-text textarea { color: var(--text) !important; background: var(--panel) !important; -webkit-text-fill-color: var(--text) !important; }
+#shell #view-database-workbench .dbw-editor-body.dbw-editor-live-text textarea::selection { color: var(--text) !important; -webkit-text-fill-color: var(--text) !important; }
+
+/* Match the manager's default translucent card surface so its background image remains visible. */
+#shell #view-database-workbench {
+  --dbw-glass-surface: color-mix(in srgb, var(--panel) 85%, transparent);
+  --dbw-glass-raised: color-mix(in srgb, var(--panel) 92%, transparent);
+}
+#shell #view-database-workbench .database-workbench,
+#shell #view-database-workbench :is(.dbw-header,.dbw-navigator,.dbw-query-bar,.dbw-panel-toolbar,
+  .dbw-result-toolbar,.dbw-editor-body,.dbw-editor-footer,.dbw-result-content,.dbw-object-editor-header,
+  .dbw-object-sections,.dbw-object-panel,.dbw-object-panel-scroll,.dbw-statusbar) {
+  background: var(--dbw-glass-surface);
+}
+#shell #view-database-workbench .dbw-gutter,
+#shell #view-database-workbench .dbw-result-table th,
+#shell #view-database-workbench .dbw-result-table tbody tr:nth-child(even) td {
+  background: var(--dbw-glass-raised);
+}
+#shell #view-database-workbench .dbw-connection-card,
+#shell #view-database-workbench .dbw-metadata-card,
+#shell #view-database-workbench .dbw-structure-builder,
+#shell #view-database-workbench .dbw-ddl-viewer pre {
+  background: var(--dbw-glass-surface);
+}
+#shell #view-database-workbench .dbw-editor-body.dbw-editor-live-text textarea {
+  background: var(--dbw-glass-surface) !important;
+}
+#shell #view-database-workbench .dbw-metadata-card[data-g2-card] {
+    background-image: linear-gradient(90deg, color-mix(in srgb, var(--dbw-violet) 55%, var(--line)) 3px, transparent 3px);
+}

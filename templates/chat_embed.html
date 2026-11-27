@@ -1,0 +1,37 @@
+{% extends "manager/index.html" %}
+{% block manager_document %}
+<!doctype html>
+<html lang="zh-CN" class="manager-scrollbars">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智能对话</title>
+  {{ self.chat_base_styles() }}
+  {{ self.chat_enterprise_style() }}
+  {{ self.chat_content_styles() }}
+  <link rel="stylesheet" href="/myai/manager/assets/chat_embed/chat.css?v=20261123-single-row-01-fluid-history-01">
+  {% include "manager/dependencies-head.html" %}
+</head>
+<body data-chat-app-id="{{ app_id }}" data-namecode="{{ namecode }}"
+      data-default-chat-mode="{{ default_chat_mode }}"
+      data-chat-user-avatar="/myai/manager/assets/manager/chat/avatar-user.png?v=20261008-images-01">
+  <div id="shell" class="shell embed-shell" data-theme="{{ chat_theme }}" data-layout="topbar">
+    <main class="content">
+      {% include "manager/chat.html" %}
+    </main>
+  </div>
+  {% include "manager/modal.html" %}
+  {% include "manager/dependencies-body.html" %}
+  <script src="/myai/manager/assets/manager/shared/manager-permissions.js?v=20261022-07"></script>
+  <script src="/myai/manager/assets/manager/shared/card-delete-motion.js?v=20261112-soft-delete-02"></script>
+  {% include "response-crypto.html" %}
+  {% include "manager/scripts.html" %}
+  {{ self.chat_themed_select_assets() }}
+  {{ self.chat_close_icon_styles() }}
+  {{ self.chat_motion_assets() }}
+  {{ self.chat_theme_styles() }}
+  {{ self.chat_action_menu_styles() }}
+  <script src="/myai/manager/assets/chat_embed/bootstrap.js?v=myai-ticket-01"></script>
+</body>
+</html>
+{% endblock manager_document %}

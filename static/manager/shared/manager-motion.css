@@ -1,0 +1,259 @@
+/* Move selection surfaces without moving labels or delaying the action. */
+:is(#shell, #wichat-window) .manager-motion-segment { position: relative; isolation: isolate; }
+:is(#shell, #wichat-window) .manager-motion-segment > button { position: relative; z-index: 1; }
+:is(#shell, #wichat-window) .manager-motion-segment > button { transition: color .18s ease !important; }
+:is(#shell, #wichat-window) .manager-motion-segment > button.manager-selection-in-motion { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+:is(#shell, #wichat-window) .manager-selection-motion { position: absolute; z-index: 0; box-sizing: border-box; pointer-events: none; transform-origin: top left; }
+
+#shell[data-theme] .chat-composer #managerChatMode {
+    --chat-drop-tint: var(--manager-dropdown-accent, var(--brand));
+    --chat-drop-highlight: color-mix(in srgb, white 70%, transparent);
+    background: radial-gradient(ellipse at 36% 18%, color-mix(in srgb, var(--chat-drop-tint) 10%, transparent), transparent 72%) left center / 9rem 100% no-repeat !important;
+}
+#shell[data-theme="midnight"] .chat-composer #managerChatMode {
+    --chat-drop-highlight: color-mix(in srgb, var(--chat-drop-tint) 24%, transparent);
+}
+#shell[data-theme] .chat-composer #managerChatMode > button[data-mode] {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    height: var(--chat-search-control-height);
+    padding-block: 0 !important;
+    border-radius: 12px !important;
+    white-space: nowrap;
+}
+#shell[data-theme] .chat-composer #managerChatMode > button.manager-selection-in-motion {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+#shell[data-theme] .chat-composer #managerChatMode > :is(button.active:not(.manager-selection-in-motion), .manager-selection-motion) {
+    border-radius: 12px !important;
+    background:
+        radial-gradient(ellipse at 25% 0%, var(--chat-drop-highlight), transparent 64%),
+        linear-gradient(170deg, transparent 30%, color-mix(in srgb, var(--chat-drop-tint) 13%, transparent)) !important;
+    box-shadow: inset 0 1px 1px var(--chat-drop-highlight),
+        inset 0 0 0 1px color-mix(in srgb, var(--chat-drop-tint) 18%, transparent),
+        0 2px 4px color-mix(in srgb, var(--chat-drop-tint) 15%, transparent) !important;
+    -webkit-backdrop-filter: blur(2px) saturate(1.18);
+    backdrop-filter: blur(2px) saturate(1.18);
+}
+
+#wichat-window.is-window-flying { pointer-events: none; }
+/* Keep display-based visibility and existing dialog promises intact. */
+@supports (transition-behavior: allow-discrete) {
+    #settingsPanel,
+    #settingsPanel { opacity: 1; transition: opacity .5s ease, display .5s allow-discrete, overlay .5s allow-discrete; }
+    #settingsPanel.hidden { opacity: 0; pointer-events: none; }
+    #settingsPanel { transition-duration: .6s; }
+    #settingsPanel .settings-drawer {
+        animation: none;
+        transform: translateX(0);
+        transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+    }
+    #settingsPanel.hidden { transition-duration: .5s; }
+    #settingsPanel.hidden .settings-drawer { transform: translateX(100%); transition-duration: .5s; transition-timing-function: cubic-bezier(.4, 0, .6, 1); }
+    @starting-style {
+        #settingsPanel { opacity: 0; }
+        #settingsPanel .settings-drawer { transform: translateX(100%); }
+    }
+}
+
+#modal:not(.rag-reference-backdrop),
+#modal:not(.rag-reference-backdrop) .modal-card { transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    #settingsPanel .settings-drawer { animation: none !important; }
+    #shell #managerNav button[data-view],
+    :is(#shell, #wichat-window) .manager-motion-segment > button,
+    #settingsPanel, #settingsPanel .settings-drawer,
+    #modal:not(.rag-reference-backdrop), #modal:not(.rag-reference-backdrop) .modal-card { transition: none !important; }
+}
+
+#modal.modal-confirm-dialog:not(.hidden) { animation: manager-confirm-overlay-in .28s ease-out both; }
+#modal.modal-confirm-dialog:not(.hidden) > .modal-card { animation: manager-confirm-card-in .32s cubic-bezier(.22, 1, .36, 1) both; }
+#modal.modal-confirm-dialog.modal-confirm-closing { animation: manager-confirm-overlay-out .22s ease-in both; pointer-events: none; }
+#modal.modal-confirm-dialog.modal-confirm-closing > .modal-card { animation: manager-confirm-card-out .22s cubic-bezier(.4, 0, .6, 1) both; }
+@keyframes manager-confirm-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes manager-confirm-card-in { from { transform: translateY(8px) scale(.985); } to { transform: translateY(0) scale(1); } }
+@keyframes manager-confirm-overlay-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes manager-confirm-card-out { from { transform: translateY(0) scale(1); } to { transform: translateY(4px) scale(.985); } }
+@media (prefers-reduced-motion: reduce) {
+    #modal.modal-confirm-dialog:not(.hidden), #modal.modal-confirm-dialog:not(.hidden) > .modal-card,
+    #modal.modal-confirm-dialog.modal-confirm-closing, #modal.modal-confirm-dialog.modal-confirm-closing > .modal-card { animation: none !important; }
+}
+
+/* Overlay timing is deliberately independent of page and list switching. */
+#shell .template-editor-card,
+.modal-backdrop:not(#modal) > .modal-card,
+.favorites-detail[open],
+#wichat-dialog-backdrop:not([hidden]) > .wichat-dialog,
+#wichat-search-backdrop:not([hidden]) > .wichat-search-panel,
+#wichat-capture-settings:not([hidden]) > div,
+#wichat-file-preview:not([hidden]) > .wichat-file-preview-panel,
+#workflowPublishDialog:not(.hidden) > .workflow-publish-dialog {
+    animation: manager-overlay-in .5s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes manager-overlay-in { from { transform: translateY(10px) scale(.985); } to { transform: translateY(0) scale(1); } }
+.manager-overlay-closing { pointer-events: none; }
+#shell .favorites-drawer { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+#wichat-window .wichat-group-drawer { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+#shell .scheduler-drawer-backdrop:not(.hidden) { animation-duration: .5s; }
+#shell .scheduler-drawer-backdrop:not(.hidden) .scheduler-drawer { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+.modal-card.rag-reference-modal { animation-duration: .6s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+.modal-card.rag-reference-modal.rag-reference-closing { animation-duration: .5s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+#view-workflow .workflow-right-panel, #workflowRunPanel { transition-duration: .6s, 0s; transition-timing-function: cubic-bezier(.22, 1, .36, 1), ease; }
+#view-workflow[data-inspector="closed"] .workflow-right-panel, #workflowRunPanel.hidden { transition-duration: .5s, 0s; transition-delay: 0s, .5s; }
+#settingsPanel[popover] { inset: 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; box-sizing: border-box; }
+@supports (transition-behavior: allow-discrete) {
+    #personalFavoritesPanel { opacity: 1; transition: opacity .5s ease, display .5s allow-discrete, overlay .5s allow-discrete; }
+    #personalFavoritesPanel .favorites-drawer { animation: none; transform: translateX(0); transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+    #personalFavoritesPanel[hidden] { opacity: 0; pointer-events: auto; transition-duration: .5s; }
+    #personalFavoritesPanel[hidden] .favorites-drawer { transform: translateX(100%); pointer-events: none; transition-duration: .5s; transition-timing-function: cubic-bezier(.4, 0, .6, 1); }
+    @starting-style { #personalFavoritesPanel { opacity: 0; } #personalFavoritesPanel .favorites-drawer { transform: translateX(100%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+    #shell .template-editor-card, .modal-backdrop:not(#modal) > .modal-card,
+    .favorites-detail[open],
+    #wichat-dialog, #wichat-search-backdrop > .wichat-search-panel,
+    #wichat-capture-settings > div, #wichat-file-preview > .wichat-file-preview-panel,
+    #workflowPublishDialog > .workflow-publish-dialog,
+    #shell .favorites-drawer, #wichat-window .wichat-group-drawer,
+    #shell .scheduler-drawer-backdrop, #shell .scheduler-drawer,
+    .modal-card.rag-reference-modal { animation: none !important; }
+    #personalFavoritesPanel, #personalFavoritesPanel .favorites-drawer,
+    #view-workflow .workflow-right-panel, #workflowRunPanel { transition: none !important; }
+}
+
+/* Keep dropdown opening calm and consistent across Manager controls. */
+:is(.manager-select-popover:not([hidden]), #shell .workflow-multi-panel:not(.hidden), #shell .rag-collection-menu:not([hidden]), #shell .agent-studio-agent-menu[open] .agent-studio-agent-menu-items) {
+    animation: manager-dropdown-open .5s cubic-bezier(.22, 1, .36, 1);
+    transform-origin: top center;
+}
+@keyframes manager-dropdown-open {
+    from { opacity: .82; transform: translateY(-4px) scaleY(.96); }
+    to { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+:is(.manager-select-popover.manager-dropdown-closing, #shell .workflow-multi-panel.manager-dropdown-closing, #shell .rag-collection-menu.manager-dropdown-closing, #shell .agent-studio-agent-menu[open] .agent-studio-agent-menu-items.manager-dropdown-closing) {
+    animation: manager-dropdown-close .16s cubic-bezier(.4, 0, .2, 1) both !important;
+    pointer-events: none;
+}
+@keyframes manager-dropdown-close {
+    to { opacity: .82; transform: translateY(-4px) scaleY(.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.manager-select-popover:not([hidden]), #shell .workflow-multi-panel:not(.hidden), #shell .rag-collection-menu:not([hidden]), #shell .agent-studio-agent-menu[open] .agent-studio-agent-menu-items) { animation: none !important; }
+    :is(.manager-select-popover.manager-dropdown-closing, #shell .workflow-multi-panel.manager-dropdown-closing, #shell .rag-collection-menu.manager-dropdown-closing, #shell .agent-studio-agent-menu[open] .agent-studio-agent-menu-items.manager-dropdown-closing) { animation: none !important; }
+}
+
+/* Ease the sidebar width and its handle together in either direction. */
+@media (min-width: 761px) {
+    #shell:not([data-layout="topbar"]) {
+        --manager-nav-expanded-width: 270px;
+        --manager-nav-collapsed-width: 80px;
+        transition: grid-template-columns .46s cubic-bezier(.4, 0, .2, 1);
+    }
+    #shell:not([data-layout="topbar"]) .nav-collapse-btn svg {
+        transition: transform .46s cubic-bezier(.4, 0, .2, 1);
+    }
+    /* Curtain reveal: the sidebar becomes an overlay whose width is animated while
+       the content settles into its final grid column with a short layout window. */
+    #shell.nav-reveal:not([data-layout="topbar"]) {
+        transition: none !important;
+    }
+    /* Let the content width settle over a short window instead of snapping, while the
+       sidebar still keeps its full 460ms curtain motion. */
+    #shell.nav-reveal.nav-reveal-grid:not([data-layout="topbar"]) {
+        transition: grid-template-columns 220ms cubic-bezier(.4, 0, .2, 1) !important;
+    }
+    /* Collapse needs a longer content settle so it does not finish noticeably
+       before the sidebar; it still outruns the sidebar, so no gap appears. */
+    #shell.nav-reveal.nav-reveal-grid.nav-reveal-collapse:not([data-layout="topbar"]) {
+        transition-duration: 460ms !important;
+    }
+    #shell.nav-reveal:not([data-layout="topbar"]) > .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 900;
+        height: 100vh;
+        width: var(--manager-nav-expanded-width, 270px);
+    }
+    #shell.nav-reveal:not([data-layout="topbar"]) > .content {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    /* The flat layout needs a fill behind the rail while the sidebar retracts. */
+    #shell.nav-reveal:not(.floating-sidebar, [data-layout="topbar"], [data-theme="midnight"]) {
+        background-color: #fff;
+        background-image: linear-gradient(rgba(255, 255, 255, calc(1 - var(--manager-bg-transparency, .1))), rgba(255, 255, 255, calc(1 - var(--manager-bg-transparency, .1)))), var(--system-bg);
+        background-position: center;
+        background-size: cover;
+    }
+    #shell.nav-reveal[data-theme="midnight"]:not(.floating-sidebar, [data-layout="topbar"]) {
+        background: radial-gradient(circle at 82% 4%, #263250, transparent 32%), #111827;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #shell:not([data-layout="topbar"]),
+    #shell:not([data-layout="topbar"]) .nav-collapse-btn svg { transition: none !important; }
+}
+
+.favorites-detail.favorites-detail-closing { pointer-events: none; }
+.favorites-detail.favorites-detail-closing::backdrop { animation: favorites-detail-backdrop-out .26s ease-out both; }
+@keyframes favorites-detail-backdrop-out { to { background-color: transparent; } }
+
+/* Retain hidden-based close contracts while the surface finishes moving out. */
+@supports (transition-behavior: allow-discrete) {
+    :is(#wichat-dialog-backdrop, #wichat-search-backdrop, #wichat-capture-settings, #wichat-file-preview, #workflowPublishDialog) {
+        opacity: 1;
+        transition: opacity .5s ease, display .5s allow-discrete;
+    }
+    :is(#wichat-dialog-backdrop, #wichat-search-backdrop, #wichat-capture-settings, #wichat-file-preview, #workflowPublishDialog) > :is(.wichat-dialog, .wichat-search-panel, .wichat-capture-settings-panel, .wichat-file-preview-panel, .workflow-publish-dialog) {
+        animation: none;
+        transform: translateY(0) scale(1);
+        transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+    }
+    :is(#wichat-dialog-backdrop, #wichat-search-backdrop, #wichat-capture-settings, #wichat-file-preview, #workflowPublishDialog):is([hidden], .hidden) { opacity: 0; pointer-events: none; transition-duration: .3s; }
+    :is(#wichat-dialog-backdrop, #wichat-search-backdrop, #wichat-capture-settings, #wichat-file-preview, #workflowPublishDialog):is([hidden], .hidden) > :is(.wichat-dialog, .wichat-search-panel, .wichat-capture-settings-panel, .wichat-file-preview-panel, .workflow-publish-dialog) { transform: translateY(10px) scale(.985); transition-duration: .3s; }
+    #shell #schedulerDrawer, #wichat-window .wichat-group-drawer {
+        animation: none;
+        opacity: 1;
+        transition: opacity .6s ease, display .6s allow-discrete;
+    }
+    #shell #schedulerDrawer .scheduler-drawer { animation: none; transform: translateX(0); transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+    #wichat-window .wichat-group-drawer { transform: translateX(0); transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .6s ease, display .6s allow-discrete; }
+    #shell #schedulerDrawer.hidden, #wichat-window .wichat-group-drawer[hidden] { opacity: 0; pointer-events: none; transition-duration: .5s; }
+    #shell #schedulerDrawer.hidden .scheduler-drawer, #wichat-window .wichat-group-drawer[hidden] { transform: translateX(100%); transition-duration: .5s; }
+    @starting-style {
+        :is(#wichat-dialog-backdrop, #wichat-search-backdrop, #wichat-capture-settings, #wichat-file-preview, #workflowPublishDialog) { opacity: 0; }
+        :is(#wichat-dialog-backdrop, #wichat-search-backdrop, #wichat-capture-settings, #wichat-file-preview, #workflowPublishDialog) > :is(.wichat-dialog, .wichat-search-panel, .wichat-capture-settings-panel, .wichat-file-preview-panel, .workflow-publish-dialog) { transform: translateY(10px) scale(.985); }
+        #shell #schedulerDrawer, #wichat-window .wichat-group-drawer { opacity: 0; }
+        #shell #schedulerDrawer .scheduler-drawer, #wichat-window .wichat-group-drawer { transform: translateX(100%); }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(#wichat-dialog-backdrop, #wichat-search-backdrop, #wichat-capture-settings, #wichat-file-preview, #workflowPublishDialog),
+    :is(#wichat-dialog-backdrop, #wichat-search-backdrop, #wichat-capture-settings, #wichat-file-preview, #workflowPublishDialog) > *,
+    #shell #schedulerDrawer, #shell #schedulerDrawer .scheduler-drawer,
+    #wichat-window .wichat-group-drawer { transition: none !important; }
+}
+
+/* Crossfade theme snapshots, including gradients, without moving the layout. */
+::view-transition-group(root) { animation-duration: .5s; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: manager-theme-fade .5s ease-in-out; mix-blend-mode: normal; }
+/* Keep the drawer live while the page behind it crossfades. */
+#settingsPanel:not(.hidden) > .settings-drawer { view-transition-name: manager-settings-drawer; }
+::view-transition-group(manager-settings-drawer),
+::view-transition-new(manager-settings-drawer) { animation: none; }
+::view-transition-new(manager-settings-drawer) { mix-blend-mode: normal; }
+::view-transition-old(manager-settings-drawer) { display: none; }
+::view-transition { pointer-events: none; }
+@keyframes manager-theme-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
+
+/* Reserve space for the copy confirmation without moving adjacent controls. */
+#managerChatMessages .chat-code-copy { min-inline-size: calc(3em + 18px); }

@@ -1,0 +1,13 @@
+<section id="view-runtime-logs" class="view">
+  <div class="view-title page-workspace-header">
+    <div class="page-workspace-heading">
+      <div class="page-workspace-titleline"><h2>运行日志</h2></div>
+      <p>查看应用启动、接口请求及异常日志，点击刷新获取最新内容，或开启每3秒自动刷新。</p>
+    </div>
+    <div class="view-actions"><button id="openRuntimeLogsWindow" class="small-btn secondary" type="button"><svg class="manager-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14"/><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg>新窗口打开</button><button id="copyRuntimeLogs" class="small-btn secondary" type="button" disabled>复制日志</button><button id="autoRefreshRuntimeLogs" class="small-btn secondary" type="button" aria-pressed="false">自动刷新：关</button><button id="refreshRuntimeLogs" class="small-btn" type="button">刷新日志</button></div>
+  </div>
+  <div class="runtime-logs-panel">
+    <div class="runtime-logs-summary"><div id="runtimeLogsStatus" class="hint" role="status" aria-live="polite">尚未加载日志</div><div id="runtimeLogsMetrics" class="hint" role="status">资源指标尚未采样</div></div>
+    <pre id="runtimeLogsContent" tabindex="0" aria-label="应用日志">点击刷新日志查看内容</pre>
+  </div>
+</section>

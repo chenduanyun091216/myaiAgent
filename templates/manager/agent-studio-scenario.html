@@ -1,0 +1,165 @@
+{% macro icon(path) -%}
+<svg class="manager-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ path }}"/></svg>
+{%- endmacro %}
+<section id="agentStudioScenarioPanel" class="agent-studio-panel studio-forecast" aria-labelledby="agentStudioScenarioTitle" hidden>
+  <header class="studio-forecast-head">
+    <div>
+      <h3 id="agentStudioScenarioTitle" tabindex="-1">场景模式</h3>
+      <p id="studioForecastStatus" role="status">保存智能体后可训练或导入模型。</p>
+    </div>
+    <button type="button" class="small-btn secondary" id="studioForecastRetry" hidden>{{ icon('M20 11a8 8 0 0 0-14.8-4L3 10m0-6v6h6M4 13a8 8 0 0 0 14.8 4L21 14m0 6v-6h-6') }}<span>重新加载</span></button>
+  </header>
+  <div id="studioForecastBody" hidden>
+    <div id="studioForecastTabs" class="studio-forecast-tabs" role="tablist" aria-label="场景操作">
+      <button type="button" class="small-btn secondary" id="studioForecastPredictTab" role="tab" aria-selected="false" aria-controls="studioForecastInference" tabindex="-1">{{ icon('M4 4v16h16M7 15l4-4 3 2 6-7m-4 0h4v4') }}<span>预测</span></button>
+      <button type="button" class="small-btn secondary" id="studioForecastTrainingTab" role="tab" aria-selected="true" aria-controls="studioForecastTraining">{{ icon('M8 9V3m-3 3 3-3 3 3M4 12h5l2 3h2l2-3h5v8H4z') }}<span>训练与导入</span></button>
+      <button type="button" class="small-btn secondary" id="studioForecastModelsTab" role="tab" aria-selected="false" aria-controls="studioForecastModelDetails" tabindex="-1">{{ icon('m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5') }}<span>模型版本</span></button>
+      <button type="button" class="small-btn secondary" id="studioForecastHistoryTab" role="tab" aria-selected="false" aria-controls="studioForecastHistoryPanel" tabindex="-1">{{ icon('M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z') }}<span>预测记录</span></button>
+    </div>
+    <section id="studioForecastInference" class="studio-forecast-section" role="tabpanel" aria-labelledby="studioForecastPredictTab" tabindex="0" hidden>
+      <div id="studioForecastNoModel" class="studio-forecast-empty">
+        <p>训练或导入模型后，即可填写指标开始预测。</p>
+        <button id="studioForecastGoToTraining" type="button" class="small-btn">{{ icon('M8 9V3m-3 3 3-3 3 3M4 12h5l2 3h2l2-3h5v8H4z') }}<span>训练与导入</span></button>
+      </div>
+      <div id="studioForecastInferenceContent" hidden>
+        <div class="studio-forecast-actions studio-forecast-predict-head">
+          <h4 id="studioForecastActive"></h4>
+          <button type="button" class="small-btn secondary" id="studioForecastPasteToggle" aria-expanded="false" aria-controls="studioForecastPasteDetails">{{ icon('M8 5H5v16h14V5h-3M9 3h6v4H9zM8 12h8m-8 4h8') }}<span>从Excel粘贴</span></button>
+        </div>
+        <div id="studioForecastPasteDetails" class="studio-forecast-paste" hidden>
+          <label class="agent-studio-field">粘贴表头和一行指标值<textarea id="studioForecastPaste" form="studioForecastPredict" rows="2"></textarea></label>
+          <button type="button" class="small-btn secondary" id="studioForecastApplyPaste">{{ icon('M4 5h16v14H4zM4 9h16m-8 0v10m-6-5 1.5 1.5L10 13') }}<span>填入指标</span></button>
+          <p id="studioForecastPasteStatus" class="studio-forecast-note" role="status" data-state="error"></p>
+        </div>
+        <form id="studioForecastPredict">
+          <div class="studio-forecast-grid studio-forecast-scroll" id="studioForecastInputs"></div>
+          <div class="studio-forecast-predict-footer">
+            <label class="agent-studio-field">目标时段（选填）<input id="studioForecastTargetTime" placeholder="例如2026-11-23"></label>
+            <button type="submit" class="small-btn">{{ icon('M8 5v14l11-7-11-7Z') }}<span>计算预测</span></button>
+          </div>
+        </form>
+        <div id="studioForecastResult" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="studioForecastTraining" class="studio-forecast-section" role="tabpanel" aria-labelledby="studioForecastTrainingTab" tabindex="0">
+      <div id="studioForecastTrainingMethods" class="studio-forecast-actions" role="group" aria-label="训练方式">
+        <button type="button" id="studioForecastInternalMethod" class="small-btn secondary" aria-controls="studioForecastInternal" aria-pressed="true">{{ icon('M4 5h16v12H4zM8 21h8m-4-4v4M7 11h2l2-3 2 6 2-3h2') }}<span>内网训练</span></button>
+        <button type="button" id="studioForecastExternalMethod" class="small-btn secondary" aria-controls="studioForecastExternal" aria-pressed="false">{{ icon('M7 18a4 4 0 1 1 .5-8 5 5 0 0 1 9.6 1H18a3.5 3.5 0 0 1 0 7H7Z') }}<span>外网训练</span></button>
+      </div>
+      <div id="studioForecastInternal" class="studio-forecast-method">
+        <div class="studio-forecast-source">
+          <form id="studioForecastUpload">
+            <label for="studioForecastDatasetFile" class="agent-studio-field">上传历史数据（CSV / XLSX）</label>
+            <div class="studio-forecast-file-row">
+              <input id="studioForecastDatasetFile" type="file" accept=".csv,.xlsx" name="file" required>
+              <button type="submit" class="small-btn">{{ icon('M12 16V4m-4 4 4-4 4 4M5 15v5h14v-5') }}<span>上传数据</span></button>
+            </div>
+          </form>
+          <div id="studioForecastExistingData" hidden>
+            <label class="agent-studio-field">选择已有数据集<select id="studioForecastDatasets"></select></label>
+            <div id="studioForecastDatasetPages" class="studio-forecast-actions"></div>
+          </div>
+        </div>
+        <details id="studioForecastPreviewDetails" class="studio-forecast-disclosure" hidden>
+          <summary>预览数据</summary>
+          <div id="studioForecastPreview" class="studio-forecast-scroll"></div>
+        </details>
+        <form id="studioForecastTrain" hidden>
+          <h4>预测目标与时间</h4>
+          <div class="studio-forecast-grid">
+            <label class="agent-studio-field">目标列<select id="studioForecastTarget" required></select></label>
+            <label class="agent-studio-field">目标单位<input name="target_unit" maxlength="40" required placeholder="例如 kWh"></label>
+            <label class="agent-studio-field">时间顺序<select name="order_mode"><option value="target_time">按目标时间列</option><option value="file_order">文件行已按等间隔先后排列</option></select></label>
+            <label class="agent-studio-field">目标时间列<select id="studioForecastTime"></select></label>
+            <label class="agent-studio-field">时间粒度<select name="frequency"><option value="day">日</option><option value="hour">小时</option><option value="15min">15 分钟</option><option value="month">月</option></select></label>
+            <label class="agent-studio-field">时区<input name="timezone" maxlength="80" value="Asia/Shanghai" required></label>
+            <label class="agent-studio-field">预测提前期数<input name="lead_steps" type="number" min="1" step="1" value="1" required></label>
+            <label class="agent-studio-field">实绩额外延迟期数<input name="label_delay_steps" type="number" min="0" step="1" value="0" required></label>
+          </div>
+          <label class="agent-studio-field">业务口径（选填）<input name="scope" maxlength="500" placeholder="例如园区总表，次日全天用电量"></label>
+          <h4>输入指标</h4>
+          <p class="studio-forecast-note">请选择发出预测时已知的指标。</p>
+          <div class="studio-forecast-actions">
+            <button type="button" class="small-btn secondary" id="studioForecastPickAll">{{ icon('m4 11 2 2 4-4m-6 8 2 2 4-4m3-3h7m-7 6h7M4 5h16') }}<span>选中其余数值列</span></button>
+            <span id="studioForecastPicked" role="status"></span>
+          </div>
+          <div id="studioForecastColumns" class="studio-forecast-scroll"></div>
+          <label class="studio-forecast-check"><input name="include_feedback" type="checkbox">纳入字段相同且有目标时段的回填实绩</label>
+          <button type="submit" class="small-btn">{{ icon('M8 5v14l11-7-11-7Z') }}<span>开始训练</span></button>
+        </form>
+      </div>
+      <div id="studioForecastExternal" class="studio-forecast-method" hidden>
+        <p class="studio-forecast-note">将训练提示词和历史数据交给外网模型，再导入生成的JSON。</p>
+        <div>
+          <details id="studioForecastPromptDetails" class="studio-forecast-disclosure">
+            <summary>查看提示词和填写要求</summary>
+            <label class="agent-studio-field">训练要求（选填）<textarea id="studioForecastRequirements" rows="2" maxlength="2000" placeholder="例如预测园区次日用电量，单位kWh"></textarea></label>
+            <label class="agent-studio-field">训练提示词<textarea id="studioForecastPrompt" rows="7" readonly spellcheck="false">
+请读取我随消息提供的历史 CSV 或 XLSX，根据下方训练要求实际拟合一个用于预测单一数值目标的模型。使用数据分析或代码工具计算参数。无法确认目标列、单位、时间口径或数据含义时，先向我确认。
+
+1. 识别实际值列、目标时段及预测发出时已知的输入指标。排除目标列、事后才产生的信息和标识列。保持原始列名和单位，输入仅用数值或 0/1，最多 128 项。后续预测会按这些字段接收原始单位的数值。
+2. 按目标时段排序，留出最后约 20% 样本测试。训练与评估之间按预测提前期和实绩延迟留隔离间隔，避免使用预测时尚未可用的标签。依据训练段内按时间切分的验证结果选择 median、ridge_linear 或 ridge_quadratic；计算留出段误差后，可用全部历史数据重拟合最终参数。若样本不足，说明原因并请求补充。
+3. 按以下结构生成 UTF-8 文件 scenario-model.json。示例数值只用于说明结构，必须替换成实际从数据计算的结果。
+
+{
+  "schema": {
+    "scope": "园区次日电量",
+    "target_column": "实际用电量",
+    "target_unit": "kWh",
+    "order_mode": "target_time",
+    "time_column": "用电日期",
+    "timezone": "Asia/Shanghai",
+    "frequency": "day",
+    "lead_steps": 1,
+    "label_delay_steps": 0,
+    "features": [{"name": "最高温度", "unit": "℃", "type": "number"}]
+  },
+  "artifact": {
+    "format_version": 1,
+    "algorithm": "ridge_linear",
+    "features": ["最高温度"],
+    "unit": "kWh",
+    "intercept": 5400,
+    "mean": [25],
+    "scale": [5],
+    "constant_indices": [],
+    "coef": [320],
+    "ranges": {"最高温度": [0, 42]}
+  },
+  "backtest": {"test_rows": 30, "mae": 180, "rmse": 230}
+}
+
+字段和计算规则：
+- frequency 只能为 15min、hour、day、month。文件已按等间隔从早到晚排列且没有时间列时，使用 order_mode: "file_order"，time_column 填空字符串。lead_steps 为正整数，label_delay_steps 为非负整数。
+- artifact.features 按 schema.features 的原顺序列出名称，artifact.unit 等于 target_unit。列类型为 number 或 binary。目标列、时间列和输入指标互不重复。
+- 对回归算法按 z[i] = (x[i] - mean[i]) / scale[i] 计算，scale 为正。constant_indices 填常量列的零基下标，对应 z[i] 置零。ridge_linear 的 coef 按指标顺序排列，预测值为 intercept + Σ coef[i]×z[i]。ridge_quadratic 在全部线性系数之后按同顺序追加平方项系数，不含交叉项。若直接拟合原始单位，可对非常量列使用 mean=0、scale=1。median 只使用 intercept，省略 mean、scale、constant_indices 和 coef。
+- ranges 可选，按指标名填原始单位的训练最小值和最大值。backtest 可选，若填写，test_rows、mae、rmse 必须来自真实留出段。
+- 返回一个可下载的 JSON 文件，最多 1 MiB。所有参数使用有限 JSON 数字，不加入原始数据行、代码、Markdown 围栏或额外字段。
+            </textarea></label>
+          </details>
+          <div class="studio-forecast-actions">
+            <button type="button" class="small-btn secondary" id="studioForecastCopyPrompt">{{ icon('M9 9h11v11H9zM15 9V4H4v11h5') }}<span>复制训练提示词</span></button>
+            <p id="studioForecastPromptStatus" class="studio-forecast-note" role="status"></p>
+          </div>
+        </div>
+        <form id="studioForecastImport">
+          <label for="studioForecastResultFile" class="agent-studio-field">训练结果（JSON，最多1 MiB）</label>
+          <div class="studio-forecast-file-row">
+            <input id="studioForecastResultFile" type="file" name="file" accept=".json,application/json" required>
+            <button type="submit" class="small-btn">{{ icon('M12 4v11m-4-4 4 4 4-4M5 15v5h14v-5') }}<span>导入版本</span></button>
+          </div>
+          <p id="studioForecastImportStatus" class="studio-forecast-note" role="status"></p>
+        </form>
+      </div>
+    </section>
+    <section id="studioForecastModelDetails" class="studio-forecast-section" role="tabpanel" aria-labelledby="studioForecastModelsTab" tabindex="0" hidden>
+      <div id="studioForecastVersions" class="studio-forecast-actions"></div>
+      <div id="studioForecastVersionPages" class="studio-forecast-actions"></div>
+      <div id="studioForecastReport" aria-live="polite"></div>
+    </section>
+    <section id="studioForecastHistoryPanel" class="studio-forecast-section" role="tabpanel" aria-labelledby="studioForecastHistoryTab" tabindex="0" hidden>
+      <div id="studioForecastHistory" class="studio-forecast-scroll"></div>
+      <div id="studioForecastHistoryPages" class="studio-forecast-actions"></div>
+    </section>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync('static/manager/database-workbench/database-workbench.js', 'utf8');
+const start = source.indexOf('  function visibleQueryIndexes(');
+const end = source.indexOf('  const overflowButton', start);
+const context = vm.createContext({});
+vm.runInContext(source.slice(start, end), context);
+const visible = (...args) => Array.from(context.visibleQueryIndexes(...args));
+assert.deepEqual(visible([80, 80, 80], 260, 2, 10), [0, 1, 2]);
+assert.deepEqual(visible([80, 80, 80, 80], 260, 3, 10), [0, 1, 3]);
+assert.deepEqual(visible([80, 80, 80], 80, 2, 10), [2]);
+assert.deepEqual(visible([300, 80, 80], 100, 0, 10), [0]);
+assert.deepEqual(visible([], 100, -1, 10), []);
+assert.deepEqual(visible([80, 80, 80], 170, 1, 10), [0, 1]);
+console.log('PASS overflow fitting, active query visibility, narrow layout and empty queries');

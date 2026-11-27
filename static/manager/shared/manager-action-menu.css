@@ -1,0 +1,123 @@
+/* Action menus may be mounted under #shell or directly under body. */
+body:has(#shell) {
+    --action-menu-surface: #fff;
+    --action-menu-border: #dce4ee;
+    --action-menu-text: #111;
+    --action-menu-danger: #b32335;
+    --action-menu-on-accent: #fff;
+}
+
+body:has(#shell[data-theme="midnight"]) {
+    --action-menu-surface: #162238;
+    --action-menu-border: #405579;
+    --action-menu-text: #d7e2f1;
+    --action-menu-danger: #ff9eae;
+    --action-menu-on-accent: #14233d;
+    --action-menu-selected: #2a4265;
+}
+
+body:has(#shell[data-theme]) [role="menu"] {
+    box-sizing: border-box;
+    border-color: var(--manager-dropdown-border, var(--action-menu-border));
+    border-radius: 10px;
+    color: var(--manager-dropdown-text, var(--action-menu-text));
+    background: var(--manager-dropdown-surface, var(--action-menu-surface));
+    box-shadow: 0 8px 28px #172d4930;
+}
+
+/* Keep the aurora highlight in the same hue with sufficient contrast for white text. */
+body:has(#shell[data-theme="aurora"]) [role="menu"] {
+    --action-menu-accent: color-mix(in srgb, var(--manager-dropdown-accent) 99%, black);
+}
+
+body:has(#shell[data-theme]) [role="menu"] > button {
+    border: 0;
+    border-radius: 7px;
+    color: var(--action-menu-item-text, inherit);
+    background: var(--action-menu-item-surface, transparent);
+    font-size: 12px;
+}
+
+/* Use consistent, comfortable spacing while leaving selection menus at their own density. */
+body:has(#shell[data-theme]) [role="menu"]:not(.wichat-mode-menu, .dbw-query-overflow-menu) {
+    --action-menu-accent: color-mix(in srgb, var(--manager-dropdown-accent, #0b7273) 16%, transparent);
+    --action-menu-danger-hover: color-mix(in srgb, var(--action-menu-danger) 12%, transparent);
+    padding-block: 5px;
+    row-gap: 4px;
+}
+
+body:has(#shell[data-theme]) [role="menu"]:not(.wichat-mode-menu, .dbw-query-overflow-menu) > button {
+    box-sizing: border-box;
+    height: auto;
+    min-height: 28px;
+    padding-block: 5px;
+    line-height: 16px;
+}
+
+body:has(#shell[data-theme]) .wichat-conversation-menu[role="menu"] > button + button {
+    margin-top: 0;
+}
+
+body:has(#shell[data-theme]) [role="menu"] > button:is(
+    .danger, .is-danger, [data-node-action="delete"],
+    [data-message-action="hide"], [data-message-action="recall"],
+    [data-action="hide"], [data-action="recall"]
+) {
+    --action-menu-item-text: var(--action-menu-danger);
+    --action-menu-item-hover: var(--action-menu-danger-hover, #c92f3f);
+    --action-menu-item-hover-text: #fff;
+}
+
+body:has(#shell[data-theme]) [role="menu"] > button:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+    background: var(--action-menu-item-hover, var(--action-menu-accent, var(--manager-dropdown-accent, #0b7273)));
+}
+
+body:has(#shell[data-theme]) [role="menu"]:is(.wichat-mode-menu, .dbw-query-overflow-menu) > button:not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+    color: var(--action-menu-item-hover-text, var(--action-menu-on-accent));
+}
+
+body:has(#shell[data-theme]) [role="menu"] > button:is(:disabled, [aria-disabled="true"]) {
+    opacity: .55;
+}
+
+body:has(#shell[data-theme]) [role="menu"] > button:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: -3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.manager-select-options, .workflow-multi-list, .agent-studio-collection-options,
+        .dbw-structure-multi-options, .data-time-options) {
+        position: relative;
+    }
+
+    .manager-action-menu-tracking {
+        isolation: isolate;
+    }
+
+    .manager-action-menu-tracking:has(.manager-action-menu-hover-row)::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto auto 0;
+        z-index: -1;
+        width: var(--action-hover-width);
+        height: var(--action-hover-height);
+        border-radius: var(--action-hover-radius, 7px);
+        background: var(--action-hover-color);
+        transform: translate(var(--action-hover-x), var(--action-hover-y));
+        transition: transform 240ms cubic-bezier(.22, 1, .36, 1), background-color 160ms ease;
+        pointer-events: none;
+    }
+
+    .workflow-node-popover.manager-action-menu-tracking:has(.manager-action-menu-hover-row)::after {
+        transition: transform 300ms cubic-bezier(.3, .55, .35, 1), background-color 180ms ease;
+    }
+
+    .manager-action-menu-tracking .manager-action-menu-hover-row:hover:not(:disabled, [aria-disabled="true"], .data-time-option.is-selected, :has(input:disabled)) {
+        background-color: transparent !important;
+    }
+
+    .wichat-at-menu.manager-action-menu-tracking > button:not(.active, :focus-visible) {
+        background-color: transparent;
+    }
+}

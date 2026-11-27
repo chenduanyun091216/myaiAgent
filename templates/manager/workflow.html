@@ -1,0 +1,128 @@
+<section id="view-workflow" class="view workflow-view" data-inspector="closed">
+  <header class="workflow-toolbar">
+    <div class="workflow-title-group">
+      <div class="workflow-title-switcher">
+        <div class="workflow-switcher-row">
+          <div class="workflow-breadcrumb"><strong>工作流</strong></div>
+          <select id="workflowSelect" aria-label="选择工作流"><option value="">加载中…</option></select>
+        </div>
+      </div>
+      <div class="workflow-control-group workflow-definition-actions" role="group" aria-label="工作流管理与保存状态">
+        <div id="workflowSwitchActions" class="workflow-switcher-actions">
+          <button id="workflowNew" class="workflow-square-btn" type="button" title="新建工作流" aria-label="新建工作流">＋</button>
+          <button id="workflowDuplicate" class="workflow-menu-btn" type="button" title="复制工作流" aria-label="复制工作流"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg></button>
+          <button id="workflowRename" class="workflow-menu-btn" type="button" data-workflow-action="rename" title="重命名工作流" aria-label="重命名工作流">✎</button>
+          <button id="workflowDelete" class="workflow-menu-btn workflow-delete-btn" type="button" data-workflow-action="delete" title="删除工作流" aria-label="删除工作流">×</button>
+        </div>
+        <span id="workflowSaveState" class="workflow-save-state">未保存</span>
+      </div>
+    </div>
+    <div class="workflow-title-canvas-tools" aria-label="画布控制">
+      <div class="workflow-canvas-tools workflow-zoom-controls">
+        <button id="workflowFit" type="button" title="适应画布">⌗</button><button id="workflowZoomReset" type="button" title="重置为100%" aria-label="重置缩放为100%">↺</button><button id="workflowZoomOut" type="button" title="缩小">−</button><span id="workflowZoomValue">100%</span><button id="workflowZoomIn" type="button" title="放大">＋</button>
+      </div>
+    </div>
+    <div class="workflow-toolbar-actions workflow-control-group" role="group" aria-label="工作流编辑与运行操作">
+      <button id="workflowUndo" class="workflow-icon-btn" type="button" title="撤销" aria-label="撤销">↶</button>
+      <button id="workflowRedo" class="workflow-icon-btn" type="button" title="重做" aria-label="重做">↷</button>
+      <span class="workflow-toolbar-divider"></span>
+      <button id="workflowCheck" class="workflow-text-btn" type="button" title="检查模板变量是否已声明，不执行节点"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10v14H5V9"/><path d="m3 6 2 2 4-4m-4 9h10m-10 4h10"/></svg>检查参数引用</button>
+      <button id="workflowRun" class="workflow-text-btn" type="button">试运行</button>
+      <button id="workflowSave" class="workflow-text-btn primary" type="button">保存</button>
+      <button id="workflowPublish" class="workflow-text-btn publish" type="button">发布API</button>
+      <button id="workflowMore" class="workflow-icon-btn" type="button" title="更多操作" aria-label="更多操作">···</button>
+    </div>
+  </header>
+
+  <section id="workflowApiPanel" class="workflow-api-panel hidden" aria-labelledby="workflowApiTitle">
+    <header class="workflow-api-panel-head">
+      <div><h2 id="workflowApiTitle">已发布API</h2><p>查看调用地址与请求参数；编辑将打开对应工作流。</p></div>
+      <div class="workflow-api-panel-tools">
+        <div class="workflow-api-search"><input id="workflowApiSearch" type="search" aria-label="搜索工作流API名称或URL" placeholder="搜索接口名称或URL"><button id="workflowApiSearchButton" type="button">搜索</button></div>
+        <button id="workflowApiClose" class="workflow-icon-btn" type="button" aria-label="返回工作流">×</button>
+      </div>
+    </header>
+    <div id="workflowApiList" class="workflow-api-list" aria-live="polite"></div>
+  </section>
+
+  <div id="workflowPublishDialog" class="workflow-publish-backdrop hidden" role="presentation">
+    <section class="workflow-publish-dialog" role="dialog" aria-modal="true" aria-labelledby="workflowPublishTitle">
+      <header><div><h2 id="workflowPublishTitle">发布API</h2><p>设置外部调用时展示和使用的接口信息。</p></div><button id="workflowPublishClose" type="button" aria-label="关闭">×</button></header>
+      <label class="workflow-field"><span>接口名称</span><input id="workflowApiName" maxlength="120"><small id="workflowApiNameError" class="workflow-field-error" data-workflow-field-error role="alert"></small></label>
+      <label class="workflow-field"><span>请求方式</span><select id="workflowApiMethod"><option value="POST">POST</option><option value="GET">GET</option></select><small>GET参数通过URL查询参数传入；包含文件参数时仅支持POST。</small></label>
+      <label class="workflow-field"><span>描述信息</span><textarea id="workflowApiDescription" maxlength="500" rows="3" placeholder="说明此接口的用途"></textarea></label>
+      <div id="workflowPublishError" class="workflow-inline-error" role="alert"></div>
+      <footer><button id="workflowPublishCancel" class="workflow-text-btn" type="button">取消</button><button id="workflowPublishSubmit" class="workflow-text-btn publish" type="button">确认发布</button></footer>
+    </section>
+  </div>
+
+  <div class="workflow-workspace">
+    <aside class="workflow-left-panel">
+      <div class="workflow-left-tabs"><strong>节点</strong><span class="workflow-schema-hint">选择节点配置输入 / 输出</span></div>
+      <div id="workflowPalette" class="workflow-palette">
+        <div class="workflow-palette-group" data-palette-group="基础节点"><div class="workflow-palette-label">基础节点</div>
+          <button draggable="true" data-node-type="start"><i class="workflow-node-icon start" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 10 7-10 7z"/></svg></i><span><strong>开始</strong><small>定义工作流输入</small></span><b>＋</b></button>
+          <button draggable="true" data-node-type="end"><i class="workflow-node-icon end" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></i><span><strong>结束</strong><small>返回工作流结果</small></span><b>＋</b></button>
+          <button draggable="true" data-node-type="condition"><i class="workflow-node-icon condition" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5m0 0-6 4v5m6-9 6 4v5"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></i><span><strong>条件分支</strong><small>根据条件选择路径</small></span><b>＋</b></button>
+        </div>
+        <div class="workflow-palette-group" data-palette-group="AI能力"><div class="workflow-palette-label">AI能力</div>
+          <button draggable="true" data-node-type="llm"><i class="workflow-node-icon llm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6z"/></svg></i><span><strong>大模型</strong><small>提示词与模型调用</small></span><b>＋</b></button>
+          <button draggable="true" data-node-type="parse_file"><i class="workflow-node-icon parse" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M8 12h8M8 16h6"/></svg></i><span><strong>解析文档</strong><small>提取文档内容</small></span><b>＋</b></button>
+          <button draggable="true" data-node-type="ocr"><i class="workflow-node-icon parse" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4M8 8h8m-4 0v8m-2 0h4"/></svg></i><span><strong>OCR识别</strong><small>识别图片和文档中的文字，可多选</small></span><b>＋</b></button>
+          <button draggable="true" data-node-type="rag"><i class="workflow-node-icon rag" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h8a2 2 0 0 1 2 2v7M4 4v15h7M7 8h4M7 12h3"/><circle cx="16" cy="16" r="4"/><path d="m19 19 3 3"/></svg></i><span><strong>知识库检索</strong><small>召回RAG内容</small></span><b>＋</b></button>
+        </div>
+        <div class="workflow-palette-group" data-palette-group="数据与工具"><div class="workflow-palette-label">数据与工具</div>
+          <button draggable="true" data-node-type="python"><i class="workflow-node-icon python" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20"/></svg></i><span><strong>Python</strong><small>独立子进程执行</small></span><b>＋</b></button>
+          <button draggable="true" data-node-type="database"><i class="workflow-node-icon database" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></i><span><strong>数据库操作</strong><small>对选定数据源执行增删改查</small></span><b>＋</b></button>
+          <button draggable="true" data-node-type="http"><i class="workflow-node-icon http" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v3l-2 3 2 3v3a2 2 0 0 0 2 2h2m8-16h2a2 2 0 0 1 2 2v3l2 3-2 3v3a2 2 0 0 1-2 2h-2m-6-8h4m-2-2 2 2-2 2"/></svg></i><span><strong>请求API</strong><small>调用外部HTTP服务</small></span><b>＋</b></button>
+        </div>
+        <div class="workflow-palette-group" data-palette-group="输出"><div class="workflow-palette-label">输出</div>
+          <button draggable="true" data-node-type="document"><i class="workflow-node-icon document" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M12 12v6m-3-3h6"/></svg></i><span><strong>生成文件</strong><small>Word / Excel / Markdown / 图表</small></span><b>＋</b></button>
+        </div>
+      </div>
+      <div class="workflow-left-footer"><span class="workflow-online-dot"></span>拖拽节点到画布，或点击节点右侧＋添加</div>
+    </aside>
+
+    <main class="workflow-editor">
+      <div id="workflowViewport" class="workflow-viewport">
+        <div class="workflow-canvas-topline">
+          <div class="workflow-canvas-hint" role="note" title="从节点右侧端口拖出连线" aria-label="空格拖动画布，滚轮缩放，从节点右侧端口拖出连线">
+            <span class="workflow-key">空格</span><span>拖动画布</span><span class="workflow-hint-separator">·</span><span class="workflow-key">滚轮</span><span>缩放</span>
+          </div>
+          <div id="workflowCanvasMeta" class="workflow-canvas-meta" aria-label="当前工作流信息" hidden>
+            <span class="workflow-canvas-meta-mark" aria-hidden="true"></span><strong id="workflowCanvasName"></strong><span id="workflowCanvasId" class="workflow-canvas-meta-id"></span><span class="workflow-canvas-meta-separator" aria-hidden="true">·</span><span id="workflowCanvasCreator" class="workflow-canvas-meta-creator"></span><span id="workflowCanvasDescription" class="workflow-canvas-meta-description" hidden></span>
+          </div>
+        </div>
+        <div id="workflowStage" class="workflow-stage">
+          <svg id="workflowEdges" class="workflow-edges" aria-hidden="true"></svg>
+          <div id="workflowNodes" class="workflow-nodes"></div>
+        </div>
+        <div id="workflowCanvasEmpty" class="workflow-canvas-empty hidden"><div class="workflow-empty-icon">✦</div><strong>从左侧拖入第一个节点</strong><span>开始构建你的自动化流程</span></div>
+      </div>
+      <div class="workflow-editor-footer"><span id="workflowNodeCount">0个节点</span><span>·</span><span id="workflowEdgeCount">0条连线</span><span class="workflow-footer-spacer"></span><span id="workflowValidationHint" role="status">先连线，再选上游变量 · 引用类型自动跟随</span></div>
+    </main>
+
+    <aside class="workflow-right-panel">
+      <div class="workflow-inspector-head"><div><span class="workflow-inspector-kicker">配置面板</span><h3 id="workflowInspectorTitle">选择一个节点</h3></div><div class="workflow-inspector-actions"><button id="workflowInspectorRun" class="workflow-text-btn" type="button" aria-label="试运行工作流">试运行</button><button id="workflowInspectorClose" class="workflow-inspector-close" type="button" title="关闭配置面板" aria-label="关闭配置面板">×</button></div></div>
+      <div id="workflowInspectorEmpty" class="workflow-inspector-empty"><div class="workflow-inspector-empty-icon">⌁</div><strong>未选择节点</strong><span>点击画布中的节点，配置输入、提示词和输出。</span></div>
+      <div id="workflowInspectorFields" class="workflow-inspector-fields hidden"></div>
+      <div id="workflowEdgeFields" class="workflow-edge-fields hidden"></div>
+    </aside>
+  </div>
+
+  <div id="workflowRunPanel" class="workflow-run-drawer hidden">
+    <div class="workflow-run-drawer-head"><div><strong>调试工作流</strong><span id="workflowRunState">填写输入后开始运行</span></div><button id="workflowRunClose" type="button" aria-label="关闭试运行">×</button></div>
+    <div class="workflow-run-drawer-body">
+      <div class="workflow-debug-inputs">
+        <label class="workflow-field"><span>最近运行（最多30条）</span><select id="workflowRunHistory"><option value="">选择最近的运行记录…</option></select></label><button id="workflowRunHistoryRefresh" class="workflow-text-btn" type="button">刷新运行记录</button>
+        <h4>用户输入</h4><p class="workflow-schema-hint">填写开始节点定义的参数，模拟实际使用。</p>
+        <div id="workflowRunForm"></div>
+        <label class="workflow-checkbox-field"><input id="workflowRunUseJson" type="checkbox"><span>使用JSON输入（高级）</span></label>
+        <div id="workflowRunJsonFields" class="hidden"><label class="workflow-field"><span>输入参数对象</span><textarea id="workflowRunInput" spellcheck="false">{}</textarea><small id="workflowRunInputError" class="workflow-field-error" data-workflow-field-error role="alert"></small></label></div>
+        <div class="workflow-run-actions"><button id="workflowRunSubmit" class="workflow-inspector-apply" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg><span>运行</span></button><button id="workflowRunStop" class="workflow-text-btn" type="button" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1"/></svg><span id="workflowRunStopLabel">停止</span></button></div>
+        <div id="workflowRunError" class="workflow-inline-error" role="alert"></div>
+      </div>
+      <div class="workflow-debug-results"><h4>最终结果</h4><div id="workflowRunFiles" class="workflow-run-files"></div><div id="workflowRunResult">运行完成后将在此显示最终结果。</div><h4>执行详情</h4><div id="workflowRunTrace"></div></div>
+    </div>
+  </div>
+</section>

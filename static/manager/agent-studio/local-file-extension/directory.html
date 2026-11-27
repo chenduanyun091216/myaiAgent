@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>绑定本地项目目录</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.6 system-ui, sans-serif; color: #18333b; background: #f2f8f7; }
+    body { box-sizing: border-box; max-width: 620px; margin: 10vh auto; padding: 32px; background: #fff; border: 1px solid #d7e8e5; border-radius: 18px; }
+    h1 { margin: 0 0 12px; font-size: 22px; }
+    p { color: #5d7378; }
+    button { border: 0; border-radius: 10px; padding: 11px 18px; color: white; background: #147a78; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: wait; }
+    #status { min-height: 1.6em; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <h1 id="title">绑定本地项目目录</h1>
+  <p id="description">请在下方选择要绑定到 Agent 的本地项目文件夹。扩展仅在你选择的文件夹内读写项目文件。</p>
+  <button id="action" type="button">选择本地文件夹</button>
+  <p id="status" role="status">请点击按钮继续。</p>
+  <script src="storage.js"></script>
+  <script src="directory.js"></script>
+</body>
+</html>

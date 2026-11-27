@@ -1,0 +1,68 @@
+#managerRoleForm[hidden] { display: none; }
+#shell[data-theme="ocean"] #managerRoleForm { --line:#dce2f1; }
+#managerRoleForm .manager-role-sidebar { display:flex;align-self:start;flex-direction:column;gap:8px;padding:10px;border:1px solid color-mix(in srgb,var(--role-selected-border) 45%,transparent);border-radius:12px;background:rgba(255,255,255,.24); }
+#managerRoleForm .manager-role-title { margin:0;font-size:13px;font-weight:650;line-height:1.4; }
+#managerRoleForm .manager-role-list { display:flex;flex-direction:column;gap:6px; }
+#managerRoleForm .manager-role-item button { min-height: 28px; padding: 3px 8px; white-space: nowrap; }
+#managerRoleForm .manager-role-item-actions { display: flex; align-items: center; gap: 8px; }
+#managerRoleForm .manager-role-item-actions .manager-role-icon-button { display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-height:24px;padding:4px;border-radius:6px; }
+#managerRoleForm .manager-role-item-actions .manager-role-icon-button .manager-button-icon { width:14px;height:14px;flex:0 0 14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round; }
+#managerRoleMenus input[type="checkbox"] { width: 16px; height: 16px; min-height: 0; padding: 0; margin: 0; flex: 0 0 16px; }
+/* User management tabs and dedicated role workspace. */
+#view-users [hidden] { display: none !important; }
+#shell #view-users:has(#userListContent:not([hidden])) { height: 100%; min-height: 0; overflow: hidden; }
+#view-users:has(#userListContent:not([hidden])) > .view-scroll { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+#userListContent, #managerUsersPanel { display: flex; flex-direction: column; }
+#userListContent, #managerUsersPanel, #managerRoleForm, .user-list-table-scroll { flex: 1; min-height: 0; }
+#view-users #userListContent #managerUsersPanel { overflow: hidden; }
+#userListContent > :is(.view-title, .manager-user-tabs), #managerUsersPanel > .user-list-pagination { flex-shrink: 0; }
+.user-list-table-scroll { overflow: auto; overscroll-behavior: contain; }
+.manager-user-tabs { margin-bottom:14px; }
+#managerRoleForm { --role-accent:var(--manager-dropdown-accent,var(--brand)); --role-selected-border:color-mix(in srgb,var(--role-accent) 24%,var(--line)); --role-selected-surface:color-mix(in srgb,var(--role-accent) 6%,var(--panel)); max-height:none; margin:0; padding:24px; overflow:auto; }
+#managerRoleForm .manager-role-body { display:grid; grid-template-columns:minmax(240px, 30%) minmax(0,1fr); gap:28px; }
+#managerRoleForm .manager-role-list-actions { display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:10px;flex-wrap:wrap; }
+#managerRoleForm .manager-role-intro { flex:1 1 260px;min-width:0;margin:0;color:var(--muted);font-size:12px;line-height:1.6; }
+#managerRoleForm .manager-role-list-actions .small-btn { flex:none;min-height:30px;padding:5px 10px;font-size:12px; }
+#managerRoleForm .manager-role-item { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;min-height:54px;background:rgba(255,255,255,.62);color:inherit;text-align:left;transition:border-color .15s,background .15s,box-shadow .15s; }
+#managerRoleForm .manager-role-item[role="button"] { cursor:pointer; }
+#managerRoleForm .manager-role-item[role="button"]:hover { border-color:var(--role-selected-border); }
+#managerRoleForm .manager-role-item.is-selected { border-color:var(--role-selected-border);background:var(--role-selected-surface);box-shadow:none; }
+#managerRoleForm .manager-role-card-icon { width:23px;height:23px;flex:none;padding:4px;border-radius:7px;fill:none;stroke:var(--role-accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;background:color-mix(in srgb,var(--role-accent) 8%,transparent); }
+#managerRoleForm .manager-role-card-icon.role-system { color:#9362d7;stroke:currentColor;background:rgba(147,98,215,.1); }
+#managerRoleForm .manager-role-card-icon.role-admin { color:#188875;stroke:currentColor;background:rgba(24,136,117,.1); }
+#managerRoleForm .manager-role-card-copy { min-width:0;flex:1;overflow-wrap:anywhere;font-weight:600;font-size:13px; }
+#managerRoleForm .manager-role-item small { display:block;color:var(--muted);margin-top:3px;font-size:11px;font-weight:400;line-height:1.35; }
+#managerRoleForm fieldset { border:1px solid var(--line);border-radius:10px;min-width:0;padding:10px;margin:12px 0; }
+#managerRoleForm legend { padding:0 8px; color:var(--muted); font-size:12px; }
+#managerRoleMenus { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+#managerRoleMenus .manager-role-menu-group { min-width:0;padding:8px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.32); }
+#managerRoleMenus h4 { margin:0 0 6px;color:var(--muted);font-size:11px;font-weight:650; }
+#managerRoleMenus .manager-role-menu-group > div { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px; }
+#managerRoleMenus label { display:flex;align-items:center;gap:4px;min-width:0;margin:0;font-weight:400;border:1px solid var(--line);border-radius:8px;padding:4px 5px;cursor:pointer;font-size:11px; }
+#managerRoleMenus label span { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+#managerRoleMenus .manager-role-menu-icon { width:20px;height:20px;flex:none;padding:0;font-size:11px; }
+#managerRoleMenus label:has(input:checked) { border-color:var(--role-selected-border); background:var(--role-selected-surface); }
+#managerRoleMenus label.is-required { cursor:not-allowed; }
+#managerRoleMenus label.is-required input { opacity:.7; }
+#managerRoleMenus input { accent-color:var(--role-accent); }
+#managerRoleForm.is-readonly .manager-role-fields,#managerRoleForm.is-readonly .manager-role-list-actions { display:none; }
+@media(max-width:1100px){ #managerRoleMenus {grid-template-columns:1fr;} }
+@media(max-width:800px){ #managerRoleForm .manager-role-body {grid-template-columns:1fr;} #managerRoleMenus .manager-role-menu-group > div {grid-template-columns:repeat(2,minmax(0,1fr));} }
+
+#shell[data-theme="midnight"] #managerRoleForm .manager-role-sidebar { border-color:#40557944;background:rgba(23,34,55,.42); }
+#shell[data-theme="midnight"] #managerRoleForm .manager-role-item { border-color:#40557966; background:rgba(23,34,55,.75); color:#d6e0f1; }
+#shell[data-theme="midnight"] #managerRoleForm .manager-role-item[role="button"]:hover { border-color:var(--role-selected-border); }
+#shell[data-theme="midnight"] #managerRoleForm .manager-role-item.is-selected { border-color:var(--role-selected-border); background:var(--role-selected-surface); box-shadow:none; }
+#shell[data-theme="midnight"] #managerRoleForm .manager-role-item small,
+#shell[data-theme="midnight"] #managerRoleForm legend,
+#shell[data-theme="midnight"] #managerRoleMenus h4 { color:#aebdd3; }
+#shell[data-theme="midnight"] #managerRoleForm fieldset { border-color:#40557966; }
+#shell[data-theme="midnight"] #managerRoleMenus .manager-role-menu-group { border-color:#40557966; background:#172237; }
+#shell[data-theme="midnight"] #managerRoleMenus label { border-color:#40557966; color:#d6e0f1; background:#202e46; }
+#shell[data-theme="midnight"] #managerRoleMenus label:has(input:checked) { border-color:var(--role-selected-border); background:var(--role-selected-surface); }
+#shell[data-theme="midnight"] #managerRoleForm .manager-role-card-icon { background:#263754; }
+#shell[data-theme="midnight"] #managerRoleForm .manager-role-card-icon.role-system { color:#c3a8ff; background:#332c50; }
+#shell[data-theme="midnight"] #managerRoleForm .manager-role-card-icon.role-admin { color:#8ee3ca; background:#1d4c49; }
+
+#shell[data-theme="midnight"] #managerRoleForm { --role-selected-border:color-mix(in srgb,var(--role-accent) 24%,#40557966); --role-selected-surface:color-mix(in srgb,var(--role-accent) 6%,#172237); border-color:#40557966; }
+#shell[data-theme="midnight"] #managerRoleForm .small-btn:not(:hover) { border-color:#40557966; }

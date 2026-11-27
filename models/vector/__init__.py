@@ -1,0 +1,2 @@
+"""Vector document synchronization domain."""
+

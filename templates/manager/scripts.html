@@ -1,0 +1,69 @@
+<script{% if script_nonce %} nonce="{{ script_nonce }}"{% endif %}>
+let managerChatRewriteEnabled={{ 'true' if manager_chat_rewrite_enabled else 'false' }};
+let managerChatStreamEnabled=true;
+let managerChatTokensPerSecond={{ manager_chat_tokens_per_second|default(100) }};
+let managerChatSqlMode='{{ manager_chat_sql_mode }}';
+const managerLoginPublicKey={{ manager_login_public_key|default('')|tojson }};
+</script>
+{% if not embedded_chat %}
+<script src="/myai/manager/assets/manager/vendor/jsencrypt-3.5.4/jsencrypt.min.js?v=3.5.4"></script>
+<script src="/myai/manager/assets/manager/shared/manager-read-cache.js?v=20261029-02"></script>
+{% endif %}
+<script src="/myai/manager/assets/manager/manager-core-base.js?v=20261023-auth-theme-04-chinese-spacing-01-modal-button-text-01-manager-cache-01-login-home-url-01-confirm-modal-motion-01-20261104-expired-session-direct-login-01-20261105-danger-confirm-03-plain-confirm-duplicate-alert-top-layer-02-20261122-shared-chat-01-embed-background-01-shared-confirm-01-myai-20261126-02"></script>
+{% if not embedded_chat %}
+<script src="/myai/manager/assets/manager/shared/manager-focus-modality.js?v=20261105-large-editor-pointer-focus-01"></script>
+<script src="/myai/manager/assets/manager/shared/validation-hint.js?v=20261104-02"></script>
+<script src="/myai/manager/assets/manager/workbench.js?v=20261014-02-ui-spacing-01-20261112-doc-manual-01-tool-grid-removal-01"></script>
+<script src="/myai/manager/assets/manager/vector/documents-ui.js?v=20261105-05-option-badge-colors-01-personal-default-01-admin-inventory-02"></script>
+{% endif %}
+<script src="/myai/manager/assets/manager/chat/markdown.js?v=20261014-02-csv-01-icon-01-corner-01-pinned-01-whole-table-01"></script>
+<script src="/myai/manager/assets/manager/chat/message-actions.js?v=20261014-01-action-feedback-01-csv-01"></script>
+<script src="/myai/manager/assets/manager/chat/renderer.js?v=20261028-speed-by-elapsed-01-history-load-01-session-context-menu-01-chat-pin-marker-01-chat-pin-overlay-02-20261104-session-dom-reconcile-01-db-search-01-chat-history-actions-01-20261111-local-reveal-01-button-titles-01-topic-01-20261119-result-tables-02-nl2sql-overview-01-csv-01-corner-01-pinned-01-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/chat/attachments.js?v=20261014-01-ui-spacing-01-chinese-spacing-01-file-paste-01-multi-paste-01-recovery-01-unified-copy-01"></script>
+{% if not embedded_chat %}
+<script src="/myai/manager/assets/manager/templates/listing.js?v=20261014-02"></script>
+{% endif %}
+<script src="/myai/manager/assets/manager/chat/sessions.js?v=20261014-01-chinese-spacing-01-history-retry-01-delete-particles-02-color-insert-push-01-session-context-menu-01-vivid-02-shared-delete-01-list-retry-01-bulk-delete-particles-01-history-error-unload-01-empty-confirm-retry-01-20261104-reflow-sync-01-20261104-grid-gap-settle-01-20261112-soft-delete-02-batch-style-01-20261122-shared-chat-01-default-mode-01-session-preferences-01-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/chat/generation.js?v=20261029-real-search-progress-01-db-search-01-20261111-local-reveal-01-stream-reveal-01-chat-model-01-20261119-result-tables-02-nl2sql-overview-02-whole-table-01-session-preferences-01-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/appearance.js?v=20261026-fixed-chat-height-01-layout-transition-01-workbench-settings-layer-01-20261111-floating-sidebar-01-default-on-01-depth-transition-01-compact-transition-01-switch-slide-first-01-chat-sidebar-clear-01-20261122-shared-chat-01-embed-background-01-retired-theme-01-myai-theme-label-01"></script>
+{% if not embedded_chat %}
+<script src="/myai/manager/assets/manager/shared/activity-reporting.js?v=20261105-01"></script>
+<script src="/myai/manager/assets/manager/navigation-controller.js?v=20261028-workbench-persist-01-20261029-common-tools-navigation-01-return-origin-01-manager-cache-01-chat-reentry-01-app-config-category-tabs-01-20261104-data-management-permission-routing-01-data-workbench-permission-namespace-01-20261105-activity-01-20261106-remove-tools-call-01-personal-vector-01-announcements-01-inbox-refresh-01-abao-jump-cleanup-01-query-workbench-access-01-sidebar-drop-01-20261112-doc-manual-01-sidebar-settle-02-sidebar-rebound-space-01-20261112-switch-motion-01-query-entry-password-02-data-tab-order-01-running-state-01-query-reauth-ttl-01-myai-20261126-02"></script>
+{% endif %}
+<script src="/myai/manager/assets/manager/manager-core.js?v=20261014-46-20261122-shared-chat-01"></script>
+{% if not embedded_chat %}
+<script src="/myai/manager/assets/manager/vector/page-bindings.js?v=20261021-copy-01-ui-spacing-01"></script>
+{% endif %}
+<script src="/myai/manager/assets/manager/chat/controller-bindings.js?v=20261026-fixed-chat-height-02-history-retry-01-session-context-menu-01-session-preferences-01-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/chat/presentation.js?v=20261029-real-search-progress-02-20261111-local-reveal-01-stream-dom-01-20261119-result-tables-02-nl2sql-overview-01-csv-01"></script>
+{% if not embedded_chat %}
+<script src="/myai/manager/assets/manager/app-config/view.js?v=20261022-permission-bubble-03-ui-spacing-01-ingestion-limits-20261028-01-app-config-category-tabs-01-logs-tab-plain-01-announcements-01-announcement-icon-01-panel-fade-01-nav-intro-01-nav-text-press-01-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/vector/permissions.js?v=20261105-01-vector-option-badge-01"></script>
+<script src="/myai/manager/assets/manager/app-config.js?v=20261028-agent-studio-config-01-chinese-spacing-01-ingestion-limits-20261028-01-chat-prompt-title-01-rag-remove-svg-center-01-app-config-category-tabs-01-20261104-prompt-card-icons-01-20261105-rag-close-01-20261106-route-rows-3-01-20261107-rag-picker-01-scope-load-focus-01-group-abao-icon-01-config-compact-01-action-feedback-01-topic-01-query-engine-select-02-policy-editor-01-scope-boundary-01-myai-20261126-03"></script>
+<script src="/myai/manager/assets/manager/app-config/query-prompts.js?v=20261023-query-prompts-19-ui-spacing-01-20261029-bilingual-prompts-01-prompt-drawer-motion-01-uniform-06s-01-20261119-nl2sql-04-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/app-config/agent-studio.js?v=20261028-agent-studio-config-01-chinese-spacing-01-layout-01-20261029-bilingual-prompts-01-chat-prompt-title-01-native-prompt-confirm-01-chat-prompt-log-01-remove-log-description-01-prompt-drawer-motion-01-20261104-chat-prompt-label-01-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/app-config/ai-sql.js?v=20261029-ai-sql-prompt-config-01-prompt-drawer-motion-01-sqlai-en-default-01-restore-button-labels-01-dialog-select-01-myai-20261126-02-retired-cleanup-01"></script>
+<script src="/myai/manager/assets/manager/app-config/abao.js?v=abao-no-games-01-group-abao-compact-02-group-abao-single-01-20261106-single-prompt-editor-01-group-abao-autosave-01-20261111-summary-01-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/vector/import.js?v=20261015-03-ui-spacing-01-upload-progress-01"></script>
+<script src="/myai/manager/assets/manager/templates/editor.js?v=20261017-01"></script>
+<script src="/myai/manager/assets/manager/templates/actions.js?v=20261023-confirm-02-ui-spacing-01-delete-particles-01"></script>
+<script src="/myai/manager/assets/manager/help/documents.js?v=20261113-user-manual-01"></script>
+{% endif %}
+<script src="/myai/manager/assets/manager/chat/references.js?v=20261107-preview-link-01-20261119-result-tables-02-20261121-rag-diagnostics-01-rag-source-01-20261122-shared-chat-01"></script>
+{% if not embedded_chat %}
+<script src="/myai/manager/assets/manager/navigation-layout.js?v=20261029-04-sidebar-motion-restore-curtain-sync-02-20261105-topbar-nav-ellipsis-01-sidebar-background-01-button-titles-01"></script>
+{% endif %}
+<script src="/myai/manager/assets/manager/account-avatar.js?v=20261014-01-20261122-embed-avatar-01"></script>
+{% if not embedded_chat %}
+<script src="/myai/manager/assets/manager/users/listing.js?v=remove-birthday-button-01-remove-employee-import-01-abao-ops-01-employee-import-20261110-20261022-user-avatar-01-chinese-spacing-01"></script>
+<script src="/myai/manager/assets/manager/users/roles.js?v=20261024-api-labels-01-20261104-common-tools-permission-split-01-data-workbench-permission-namespace-01-20261106-remove-tools-call-01-20261106-role-edit-hint-01-announcements-01-query-workbench-access-01-20261112-doc-manual-01-myai-labels-01"></script>
+<script src="/myai/manager/assets/manager/users/activity-range.js?v=20261023-02-chinese-spacing-01"></script>
+<script src="/myai/manager/assets/manager/users/activity.js?v=20261029-login-ip-01"></script>
+<script src="/myai/manager/assets/manager/users/actions.js?v=remove-birthday-button-01-remove-employee-import-02-employee-controls-02-abao-ops-01-20261110-employee-details-01-nav-intro-01-user-edit-save-tone-01-details-motion-04-compact-close-01-dialog-select-01"></script>
+<script src="/myai/manager/assets/manager/data-management/import.js?v=20261023-confirm-02-ui-spacing-01-upload-progress-01-myai-20261126-02"></script>
+<script src="/myai/manager/assets/manager/data-management/strategies.js?v=20261106-time-menu-flip-up-02-button-titles-01-query-entry-password-03-running-state-01-query-reauth-ttl-01-20261118-run-duration-01-myai-20261126-02-myai-source-labels-01"></script>
+<script src="/myai/manager/assets/manager/button-icons.js?v=20261027-data-distribution-stop-01-20261029-failed-status-red-01-wichat-forward-favorite-icons-01-wichat-publish-icon-01-agent-studio-folder-binding-policy-01"></script>
+<script src="/myai/manager/assets/manager/runtime-logs/runtime-logs.js?v=20261027-log-only-02-ui-spacing-01"></script>
+<script src="/myai/manager/assets/manager/password-expiry.js?v=20261022-02-chinese-spacing-01"></script>
+<script defer src="/myai/manager/assets/manager/session-bootstrap.js?v=20261027-log-loading-01-manager-cache-01-auth-transition-07-20261104-workbench-session-reset-01-20261111-login-submit-morph-01-refresh-logout-01-rail-entry-03-session-status-02-query-entry-password-02"></script>
+{% endif %}

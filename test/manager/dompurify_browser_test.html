@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOMPurify 浏览器回归</title>
+<style>body{font:16px/1.6 system-ui;margin:24px;overflow-wrap:anywhere}li{margin:8px 0}.fail{color:#b91c1c}</style>
+<h1>DOMPurify 浏览器回归</h1>
+<p id="summary">运行中</p>
+<ol id="results"></ol>
+<script src="../../static/manager/vendor/dompurify-3.4.17.min.js"></script>
+<script>
+const cases = [
+  ['中文加粗', '<p>中文<strong>重点。</strong>后文</p>', '<p>中文<strong>重点。</strong>后文</p>'],
+  ['代码块', '<pre><code>&lt;script&gt;示例&lt;/script&gt;</code></pre>', '<pre><code>&lt;script&gt;示例&lt;/script&gt;</code></pre>'],
+  ['表格', '<table><tbody><tr><td>1</td><td>中文</td></tr></tbody></table>', '<table><tbody><tr><td>1</td><td>中文</td></tr></tbody></table>'],
+  ['普通链接', '<a href="https://example.com/docs">文档</a>', '<a href="https://example.com/docs">文档</a>'],
+  ['图片', '<img src="/image.png" alt="图片">', '<img src="/image.png" alt="图片">'],
+  ['脚本标签', '<script>alert(1)<\/script>'],
+  ['事件属性', '<img src=x onerror="alert(1)">'],
+  ['JavaScript 链接', '<a href="javascript:alert(1)">链接</a>'],
+  ['SVG 事件', '<svg onload="alert(1)"><script>alert(1)<\/script></svg>'],
+  ['iframe srcdoc', '<iframe srcdoc="<script>alert(1)<\/script>"></iframe>'],
+  ['MathML mXSS', '<math><mtext><table><mglyph><style><!--</style><img title="--><img src=1 onerror=alert(1)>">'],
+  ['深层嵌套', '<div>'.repeat(600) + '<img src=x onerror="alert(1)">' + '</div>'.repeat(600)],
+];
+let passed = 0;
+for (const [name, dirty, expected] of cases) {
+  const clean = DOMPurify.sanitize(dirty);
+  const template = document.createElement('template');
+  template.innerHTML = clean;
+  const unsafe = [...template.content.querySelectorAll('*')].some(element =>
+    ['SCRIPT', 'IFRAME', 'OBJECT', 'EMBED'].includes(element.tagName) ||
+    [...element.attributes].some(attribute => /^on/i.test(attribute.name) ||
+      (['href', 'src', 'xlink:href'].includes(attribute.name) && /^\s*javascript:/i.test(attribute.value))));
+  const ok = !unsafe && (expected === undefined || clean === expected);
+  const item = document.createElement('li');
+  item.textContent = `${ok ? 'PASS' : 'FAIL'} ${name}`;
+  if (!ok) item.className = 'fail';
+  document.getElementById('results').append(item);
+  if (ok) passed++;
+}
+const securityCases = [
+  ['IN_PLACE 父节点移除中和事件属性', () => {
+    const root = document.createElement('div');
+    root.innerHTML = '<figure><img data-remove-parent><img data-event-probe onerror="window.__dompurifyProbe=1"></figure><p>ok</p>';
+    document.body.append(root);
+    const target = root.querySelector('[data-event-probe]');
+    let ok = false;
+    DOMPurify.addHook('afterSanitizeAttributes', node => {
+      if (node.hasAttribute?.('data-remove-parent')) node.parentElement.remove();
+    });
+    try {
+      DOMPurify.sanitize(root, {IN_PLACE: true});
+      ok = !target.hasAttribute('onerror');
+    } finally {
+      DOMPurify.removeHook('afterSanitizeAttributes');
+      root.remove();
+    }
+    return ok;
+  }],
+  ['XHTML SMIL 不保留 attributeName href', () => {
+    const dirty = '<svg xmlns="http://www.w3.org/2000/svg"><a><animate attributeName="href" values="x;javascript:alert(1)" dur="0.01s" fill="freeze"/><text>click</text></a></svg>';
+    const clean = DOMPurify.sanitize(dirty, {
+      PARSER_MEDIA_TYPE: 'application/xhtml+xml',
+      ALLOWED_TAGS: ['svg', 'a', 'animate', 'text'],
+      ALLOWED_ATTR: ['attributeName', 'values', 'dur', 'fill'],
+    });
+    return !/attributeName/i.test(clean);
+  }],
+  ['SAFE_FOR_TEMPLATES 清理 Shadow DOM 分片表达式', () => {
+    if (!Element.prototype.attachShadow) return false;
+    const host = document.createElement('div');
+    const shadow = host.attachShadow({mode: 'open'});
+    shadow.append(document.createTextNode('$'));
+    shadow.append(document.createElement('object'));
+    shadow.append(document.createTextNode('{window.__dompurifyProbe=1}'));
+    DOMPurify.sanitize(host, {IN_PLACE: true, SAFE_FOR_TEMPLATES: true});
+    return !host.shadowRoot.textContent.includes('window.__dompurifyProbe=1');
+  }],
+];
+for (const [name, run] of securityCases) {
+  let ok = false;
+  try { ok = run(); } catch (_) {}
+  const item = document.createElement('li');
+  item.textContent = `${ok ? 'PASS' : 'FAIL'} ${name}`;
+  if (!ok) item.className = 'fail';
+  document.getElementById('results').append(item);
+  if (ok) passed++;
+}
+document.getElementById('summary').textContent = `${DOMPurify.version}：${passed}/${cases.length + securityCases.length} 通过`;
+</script>
+</html>

@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const source=fs.readFileSync('static/manager/knowledge-base/knowledge-base.js','utf8');
+const css=fs.readFileSync('static/manager/knowledge-base/knowledge-base.css','utf8');
+assert.match(css, /#knowledgeDialog:is\(\[data-scope="mine"\],\[data-scope="liked"\],\[data-scope="contributor"\]\) #knowledgeScopeList\s*\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+assert.match(css, /width:min\(calc\(var\(--kb-scope-card-width,240px\) \* 2 \+ 60px\),94vw\)/);
+assert.match(css, /@media\(max-width:600px\)[^\n]*#knowledgeDialog:is\(\[data-scope="mine"\],\[data-scope="liked"\],\[data-scope="contributor"\]\) #knowledgeScopeList\s*\{[^}]*grid-template-columns:1fr/);
+const styles={};let width=225;
+const dialog={dataset:{scope:'mine'},style:{setProperty:(key,value)=>styles[key]=value}};
+const context={$:()=>dialog,document:{querySelector:()=>({getBoundingClientRect:()=>({width})})}};
+vm.createContext(context);
+const start=source.indexOf('  function sizeScopeCards(');assert.ok(start>=0);
+vm.runInContext(source.slice(start,source.indexOf('\n  }',start)+4),context);
+context.sizeScopeCards();assert.equal(styles['--kb-scope-card-width'],'225px');
+width=260;dialog.dataset.scope='liked';context.sizeScopeCards();assert.equal(styles['--kb-scope-card-width'],'260px');
+dialog.dataset.scope='contributor';width=300;context.sizeScopeCards();assert.equal(styles['--kb-scope-card-width'],'300px','contributor drawer uses the same card width');
+dialog.dataset.scope=undefined;width=400;context.sizeScopeCards();assert.equal(styles['--kb-scope-card-width'],'300px','upload dialog is unchanged');
+console.log('PASS two-column personal drawers follow popular card width and collapse on narrow screens');

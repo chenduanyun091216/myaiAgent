@@ -1,0 +1,40 @@
+<div id="personalFavoritesPanel" class="favorites-backdrop" hidden>
+  <section class="favorites-drawer" role="dialog" aria-modal="true" aria-labelledby="personalFavoritesTitle">
+    <header class="favorites-head">
+      <div class="favorites-heading"><h2 id="personalFavoritesTitle"><span class="favorites-title-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M4 2.5h8v11L8 11l-4 2.5z"/></svg></span>个人收藏箱</h2><span>随手收好，下次再用</span></div>
+      <button id="closePersonalFavorites" type="button" class="favorites-icon-button small-btn secondary" aria-label="关闭个人收藏箱">×</button>
+    </header>
+    <div id="quickFavoritesStrip" class="quick-favorites-strip" hidden aria-label="快捷入口"></div>
+    <div class="favorites-tools">
+      <input id="favoritesSearch" type="search" maxlength="200" placeholder="搜索标题、内容或文件名" aria-label="搜索收藏">
+      <button id="addPersonalFavorite" type="button" class="favorites-button small-btn">＋ 新增</button>
+    </div>
+    <div id="favoritesDropZone" class="favorites-scroll">
+      <form id="favoritesForm" class="favorites-form" hidden>
+        <div class="favorites-form-head"><h3>录入文本</h3><button id="cancelFavoriteEdit" type="button" class="favorites-text-button small-btn secondary">取消</button></div>
+        <label for="favoriteTitle">标题</label><input id="favoriteTitle" maxlength="120" required placeholder="给这条收藏起个名字">
+        <label for="favoriteContent">文本内容</label><textarea id="favoriteContent" maxlength="20000" rows="4" required placeholder="输入文本；以http:// 或https:// 开头会自动识别为网址"></textarea>
+        <div class="favorites-form-actions"><span id="favoriteFormMessage" role="status"></span><button id="savePersonalFavorite" type="submit" class="favorites-button small-btn">保存收藏</button></div>
+      </form>
+      <div id="favoritesList" class="favorites-list" aria-label="收藏列表"></div>
+      <button id="favoritesLoadMore" type="button" class="favorites-more small-btn secondary" hidden>加载更多</button>
+      <div class="favorites-add-area">
+        <button id="favoritesAddCard" class="favorites-add-card" type="button" aria-expanded="false" aria-controls="favoritesCreateChoices"><span aria-hidden="true">＋</span><strong>添加收藏</strong><small>点击录入文本或上传文件，也可拖入文件</small></button>
+        <div id="favoritesCreateChoices" class="favorites-create-choices" hidden>
+          <button id="favoriteChooseFile" type="button" class="favorites-button small-btn">上传文件</button><button id="favoriteChooseText" type="button" class="favorites-button small-btn">录入文本</button>
+        </div>
+        <small id="favoriteFileLimit"></small>
+      </div>
+      <input id="favoriteFile" type="file" multiple hidden>
+    </div>
+    <footer id="favoritesStatus" class="favorites-footer" hidden><span id="favoritesMessage" role="status" aria-live="polite"></span></footer>
+    <dialog id="favoriteDetailDialog" class="favorites-detail" aria-labelledby="favoriteDetailTitle">
+      <header><h3 id="favoriteDetailTitle">编辑收藏</h3><button id="closeFavoriteDetail" type="button" class="favorites-icon-button small-btn secondary" aria-label="关闭收藏编辑">×</button></header>
+      <form id="favoriteDetailEditor" class="favorites-detail-editor" hidden>
+        <label for="favoriteDetailEditTitle">标题</label><input id="favoriteDetailEditTitle" maxlength="120" required>
+        <label for="favoriteDetailEditContent">文本内容</label><textarea id="favoriteDetailEditContent" maxlength="20000" rows="8" required></textarea>
+        <div class="favorites-detail-actions"><span id="favoriteDetailMessage" role="status"></span><button id="cancelFavoriteDetailEdit" data-manager-icon="none" type="button" class="favorites-text-button small-btn secondary">取消</button><button id="saveFavoriteDetailEdit" data-manager-icon="none" type="submit" class="favorites-button small-btn">保存</button></div>
+      </form>
+    </dialog>
+  </section>
+</div>

@@ -1,0 +1,20 @@
+<div id="quickAccessBackdrop" class="quick-access-backdrop" aria-hidden="true" hidden></div>
+<div id="quickAccessPanel" class="quick-access-panel" role="dialog" aria-label="快捷入口" aria-describedby="quickAccessHint" hidden>
+  <header class="quick-access-head">
+    <div class="quick-access-title"><span class="quick-access-title-bubble" aria-hidden="true"></span><span>快捷入口</span></div>
+    <button id="quickAccessBack" class="quick-access-back" type="button" title="返回跳转前的位置" aria-label="返回跳转前的位置" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 3.5 3 7l3.5 3.5M3 7h10"/></svg></button>
+    <button id="quickAccessClose" class="quick-access-close" type="button" title="关闭快捷入口" aria-label="关闭快捷入口"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+  </header>
+  <div class="quick-access-selected">
+    <p id="quickAccessHint" class="quick-access-hint">点击卡片添加 · 拖动排序 · × 移除 · ↩ 返回</p>
+    <div id="quickAccessList" class="quick-access-list" aria-label="已收藏快捷访问"></div>
+    <p id="quickAccessEmpty" class="quick-access-empty" hidden>还没有收藏<br>点击下方待选池卡片添加</p>
+  </div>
+  <div class="quick-access-pool">
+    <div class="quick-access-pool-head">
+      <span class="quick-access-pool-title">待选池</span>
+      <span class="quick-access-pool-note">点击卡片加入收藏</span>
+    </div>
+    <div id="quickAccessPool" class="quick-access-pool-scroll" aria-label="可选快捷访问"></div>
+  </div>
+</div>

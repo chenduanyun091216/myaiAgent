@@ -1,0 +1,41 @@
+#shell .chat-session-delete,
+#shell .scope-remove,
+#closeSettings,
+.settings-close,
+#shell .data-time-close,
+#shell .vector-search-clear,
+#shell .vector-imported-file-delete,
+#shell .agent-studio-more,
+#shell .workflow-delete-btn,
+#shell #workflowApiClose,
+#shell #workflowPublishClose,
+#shell #workflowInspectorClose,
+#shell #workflowRunClose,
+#shell .workflow-schema-remove,
+.favorites-backdrop .favorites-icon-button,
+#closePersonalFavorites,
+#closeFavoriteDetail,
+#wichat-window [data-reply-cancel],
+#wichat-window [data-group-drawer-close],
+#wichat-window [data-group-remove],
+#wichat-file-preview button[data-preview-close],
+#wichat-dialog [data-dialog-close],
+#wichat-search-backdrop [data-current-search-close],
+#wichat-user-card [data-user-card-close],
+.wichat-pending-remove {
+    font-size: 12px;
+}
+
+#closeSettings {
+    width: 24px;
+    height: 24px;
+    min-height: 24px;
+    padding: 0;
+    border: 1px solid #dbe5f1;
+    border-radius: 7px;
+    flex: none;
+}
+
+#closeSettings:hover {
+    border-color: #506bd3;
+}

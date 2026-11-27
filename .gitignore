@@ -1,0 +1,24 @@
+/.myai-state/
+/.env
+/.env.*
+!/.env.example
+/.venv/
+/py312env/
+/logs/
+/chroma_db/
+/embedding_models/
+/reranker_models/
+/OCRmodels/
+__pycache__/
+*.py[co]
+.DS_Store
+.pytest_cache/
+node_modules/
+*.tar.gz
+
+# Historical materials held pending ownership review
+/docs/audits/
+/docs/outputs/
+/agent/agent_studio/demo/
+/docs/plans/*
+!/docs/plans/MyAIAgent-完整迁移整改方案.md

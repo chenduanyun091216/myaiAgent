@@ -1,0 +1,85 @@
+<section id="view-users" class="view">
+  <div id="userListContent">
+  <div class="view-title page-workspace-header">
+    <div class="page-workspace-heading">
+      <div class="page-workspace-titleline">
+        <span class="page-workspace-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4"/></svg></span><h2>用户审批</h2>
+      </div>
+      <p>审批管理台注册申请。</p>
+    </div>
+    <div class="user-management-toolbar"><input id="userSearch" type="search" placeholder="搜索用户名或姓名" aria-label="搜索用户名或姓名"><select id="userStatusFilter" aria-label="用户状态"><option value="">全部状态</option><option value="approved">在用</option><option value="disabled">停用</option></select><button id="addUser" class="small-btn" hidden>新增用户</button><button id="refreshUsers" class="small-btn">刷新用户</button></div>
+  </div>
+  <div class="data-management-tabs manager-user-tabs"><div class="data-management-tab-list" role="tablist" aria-label="用户管理"><button id="managerUsersTab" class="data-management-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="managerUsersPanel"><span class="data-management-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3"/><path d="M3.5 19a5 5 0 0 1 10 0M16 7h5M16 12h5M16 17h5"/></svg></span><span>用户列表</span></button><button id="manageRoles" class="data-management-tab" type="button" role="tab" aria-selected="false" aria-controls="managerRoleForm" hidden><span class="data-management-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"/><circle cx="12" cy="9" r="2"/><path d="M8.5 15.5a3.5 3.5 0 0 1 7 0"/></svg></span><span>角色列表</span></button></div></div>
+  <form id="managerRoleForm" class="panel manager-role-editor" aria-label="角色配置" hidden>
+    <div class="manager-role-body">
+      <div class="manager-role-sidebar"><h3 class="manager-role-title">角色配置</h3><div id="managerRoleList" class="manager-role-list"></div></div>
+      <div class="manager-role-fields">
+        <div class="manager-role-list-actions"><p id="managerRoleIntro" class="manager-role-intro">按角色配置可见菜单，统一管理用户的功能入口。选择左侧角色后勾选菜单，点击“保存角色”生效。</p><button id="newManagerRole" class="small-btn secondary" type="button"><svg class="manager-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建角色</button><button class="small-btn" type="submit">保存角色</button></div>
+        <fieldset><legend>可见菜单</legend><div id="managerRoleMenus"></div></fieldset>
+      </div>
+    </div>
+  </form>
+  <div id="managerUsersPanel" class="panel" role="tabpanel" aria-labelledby="managerUsersTab">
+    <div class="user-list-table-scroll" tabindex="0" role="region" aria-label="用户列表">
+      <table>
+        <thead>
+          <tr>
+            <th>头像</th>
+            <th>用户名</th>
+            <th>角色</th>
+            <th>姓名</th>
+            <th>单位</th>
+            <th>申请说明</th>
+            <th>状态</th>
+            <th>使用记录</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="userRows"></tbody>
+      </table>
+    </div>
+    <div class="user-list-pagination" aria-label="用户列表分页" hidden>
+      <button id="userPrevPage" class="small-btn secondary" type="button" disabled>上一页</button>
+      <span id="userPageInfo">第1 / 1页（共0人）</span>
+      <button id="userNextPage" class="small-btn secondary" type="button" disabled>下一页</button>
+    </div>
+  </div>
+  </div>
+  <div id="userActivityContent" hidden>
+    <div class="view-title page-workspace-header">
+      <div class="page-workspace-heading">
+        <div class="page-workspace-titleline">
+          <span class="page-workspace-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4"/></svg></span><h2 id="userActivityTitle">使用记录</h2>
+        </div>
+        <p>查看用户登录及模块使用明细，支持按时间、用户和模块筛选。</p>
+      </div>
+      <div class="user-management-toolbar"><button id="userActivityBack" class="small-btn secondary" type="button">返回用户列表</button><button id="userActivityRefresh" class="small-btn" type="button">刷新</button></div>
+    </div>
+    <form id="userActivityFilters" class="panel user-activity-filters">
+      <div class="user-activity-range-filter"><span id="userActivityRangeLabel">时间范围</span>
+        <details id="userActivityRange" class="user-activity-range">
+          <summary id="userActivityRangeTrigger" aria-labelledby="userActivityRangeLabel userActivityRangeText"><span id="userActivityRangeText">不限时间</span><span aria-hidden="true">▾</span></summary>
+          <div class="user-activity-calendar" role="dialog" aria-label="选择时间范围">
+            <div class="user-activity-calendar-head"><button id="userActivityMonthPrev" type="button" aria-label="上个月">‹</button><strong id="userActivityMonth"></strong><button id="userActivityMonthNext" type="button" aria-label="下个月">›</button></div>
+            <p id="userActivityRangeHint" aria-live="polite">请选择开始日期和结束日期</p>
+            <div class="user-activity-calendar-week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+            <div id="userActivityCalendarDays" class="user-activity-calendar-days"></div>
+            <div class="user-activity-calendar-actions"><button id="userActivityRangeClear" type="button">清空</button><button id="userActivityRangeCancel" type="button">取消</button><button id="userActivityRangeApply" type="button">确定</button></div>
+          </div>
+        </details>
+        <input id="userActivityStart" type="hidden"><input id="userActivityEnd" type="hidden">
+      </div>
+      <label>用户<select id="userActivityUser" aria-label="记录用户"></select></label>
+      <label>模块<select id="userActivityModule" aria-label="记录模块"><option value="">全部模块</option></select></label>
+      <button class="small-btn" type="submit">查询</button>
+      <button id="userActivityReset" class="small-btn secondary" type="button"><svg class="manager-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a8 8 0 1 1-.5 7M4 4v4h4"/></svg>重置</button>
+      <span id="userActivityFilterError" role="alert"></span>
+    </form>
+    <div class="panel user-activity-results">
+      <div class="user-activity-table-scroll">
+      <table><thead><tr><th>用户名</th><th>姓名</th><th>记录类型</th><th>访问IP</th><th>模块</th><th>次数</th><th>首次访问</th><th>最后访问</th></tr></thead><tbody id="userActivityRows" aria-live="polite"></tbody></table>
+      </div>
+      <div class="user-list-pagination"><button id="userActivityPrev" class="small-btn secondary" type="button"><svg class="manager-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>上一页</button><span id="userActivityPageInfo"></span><button id="userActivityNext" class="small-btn secondary" type="button">下一页<svg class="manager-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,134 @@
+<button id="wichat-pet" class="wichat-pet" popover="manual" type="button" aria-label="打开WiChat" hidden><span class="wichat-bubble-icon" aria-hidden="true"><img src="/myai/manager/assets/manager/wichat/wichat-launcher.png?v=20261008-images-01" alt="" draggable="false"></span><span class="wichat-launcher-orbit" aria-hidden="true"></span><span id="wichat-unread" hidden>0</span></button>
+<section id="wichat-window" class="wichat-window" popover="manual" role="dialog" aria-label="WiChat聊天" aria-modal="false" hidden>
+  <div class="wichat-window-resize" data-window-resize aria-hidden="true"></div>
+  <div class="wichat-body">
+    <aside class="wichat-side"><div class="wichat-directory-tools"><div class="wichat-search-row"><input id="wichat-search" type="search" placeholder="搜索用户或聊天记录" aria-label="搜索用户或聊天记录"><button id="wichat-group" type="button" aria-label="创建讨论组" title="创建讨论组"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12"></path></svg></button></div></div><div id="wichat-list" class="wichat-list"></div><footer class="wichat-side-footer"><button id="wichat-refresh" type="button" aria-label="刷新信息" data-tooltip="重新加载会话与聊天记录"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.9-4L4 9"></path><path d="M4 5v4h4"></path><path d="M4 13a8 8 0 0 0 14.9 4L20 15"></path><path d="M20 19v-4h-4"></path></svg><span class="wichat-refresh-label">刷新信息</span></button></footer></aside>
+    <main class="wichat-main"><header><span class="wichat-conversation-heading"><span id="wichat-conversation-title">选择一个会话</span><span id="wichat-conversation-abao" class="wichat-item-badge" hidden>AI个人助手</span></span><div><button id="wichat-chat-search" class="wichat-header-action" type="button" aria-label="搜索当前对话聊天记录" title="搜索当前对话聊天记录"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg></button><button id="wichat-group-manage" class="wichat-header-action wichat-group-more" type="button" aria-label="讨论组详情" title="讨论组详情" aria-expanded="false" aria-controls="wichat-group-drawer" hidden>···</button><button id="wichat-minimize" class="wichat-header-action" type="button" aria-label="最小化WiChat" title="最小化WiChat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><button id="wichat-maximize" class="wichat-header-action" type="button" aria-label="最大化WiChat" title="最大化WiChat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M4 16v4h4M20 16v4h-4"></path></svg></button><button id="wichat-avatar" class="wichat-header-avatar" aria-label="设置头像" title="设置头像"></button></div></header>
+      <div id="wichat-selection-tools" class="wichat-selection-tools" hidden><span>已选择 <b id="wichat-selection-count">0</b> 条消息</span><div><button id="wichat-forward">转发</button><button id="wichat-favorite-selected">收藏</button><button id="wichat-publish-selected" title="将选中的消息逐条发布到知识库">发布知识库</button><button id="wichat-save-abao-memory" title="将选中内容直接保存到 A宝记忆">存入A宝记忆</button><button id="wichat-hide-selected">删除</button><button id="wichat-selection-done">完成</button></div></div>
+      <div id="wichat-messages" class="wichat-messages"><div class="wichat-empty">选择会话，开始交流</div></div>
+      <div id="wichat-replying" class="wichat-replying" hidden><span></span><button type="button" data-reply-locate>定位原消息</button><button type="button" data-reply-cancel aria-label="取消引用">×</button></div>
+      <div class="wichat-compose"><div id="wichat-readonly-notice" hidden>该讨论组已解散，仅支持查看历史聊天记录</div>
+      <div id="wichat-transfers" class="wichat-transfers" aria-label="在线直传邀请" hidden></div>
+      <section id="wichat-transfer-session" class="wichat-transfer-session" aria-label="文件直连" hidden>
+        <div class="wichat-transfer-summary">
+          <div class="wichat-transfer-detail">
+            <div class="wichat-transfer-file"><b data-transfer-file></b><span data-transfer-size></span></div>
+            <p data-transfer-status role="status"></p>
+          </div>
+          <div class="wichat-transfer-actions">
+            <a data-transfer-download hidden>下载文件</a>
+            <button type="button" data-transfer-cancel>结束直传</button>
+          </div>
+        </div>
+        <div data-transfer-verify hidden>
+          <p data-transfer-peer></p>
+          <p>请当面或通过可信通话核对完整连接码。双方确认后开始传输。</p>
+          <code data-transfer-code></code>
+          <button type="button" data-transfer-confirm>连接码一致</button>
+        </div>
+        <div data-transfer-meter hidden>
+          <progress data-transfer-progress aria-label="已写入进度" max="1" value="0"></progress>
+          <div class="wichat-transfer-readout">
+            <span data-transfer-bytes></span><b data-transfer-percent aria-hidden="true"></b>
+          </div>
+        </div>
+        <p data-transfer-result role="status" hidden></p>
+      </section>
+      <div class="wichat-compose-field">
+        <div class="wichat-compose-resize" data-compose-resize title="拖动调整输入框高度"></div>
+        <div id="wichat-pending" hidden></div>
+        <div class="wichat-compose-entry"><div class="wichat-compose-badges"><div id="wichat-model-chip" class="wichat-model-chip" hidden><span><span class="wichat-model-label">大模型</span><span class="wichat-model-detail">直接回答</span></span></div><button id="abao-memory-open" class="abao-memory-open" type="button" hidden>A宝记忆</button><button id="abao-knowledge-open" class="abao-memory-open" type="button" aria-live="polite" hidden>投喂知识</button><button id="abao-context-clear" class="abao-memory-open" type="button" title="从下一条提问开始使用新的对话上下文，保留聊天记录" hidden>清空上下文</button><input id="abao-knowledge-file" type="file" accept=".md,.markdown,.docx,.pptx,.xlsx,.xlsm,.txt,.csv,.json,.log,.xml,.html,.css,.js,.py,.java,.go,.rs,.pdf" hidden></div>
+        <textarea id="wichat-input" aria-label="WiChat 消息" rows="1" placeholder="输入消息，Enter发送，Shift+Enter换行；输入 / 调用大模型，@ 提及成员"></textarea></div>
+        <div class="wichat-compose-actions">
+          <button id="wichat-stop" type="button" aria-label="停止生成" title="停止生成 (Esc)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg></button>
+          <button id="wichat-file" type="button" aria-label="发送文件" title="文件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 12.5 6.1-6.1a3.1 3.1 0 0 1 4.4 4.4l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.3-8.3"></path></svg></button>
+          <input id="wichat-file-input" type="file" multiple hidden>
+          <button id="wichat-emoji" type="button" aria-expanded="false" aria-controls="wichat-emoji-picker" title="表情"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 14.2s1.2 2 3.5 2 3.5-2 3.5-2M9 9.4h.01M15 9.4h.01"></path></svg></button>
+          <button id="wichat-favorites" type="button" aria-label="打开收藏" title="我的收藏"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path></svg></button>
+          <div class="wichat-screenshot-control">
+            <button id="wichat-screenshot" type="button" aria-label="截图" title="截图 (Ctrl+Alt+A)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2.7"></circle><circle cx="6.5" cy="17.5" r="2.7"></circle><path d="m8.6 8.6 11.2 11.2M8.6 15.4 19.8 4.2M10.4 12h4"></path></svg></button>
+            <button id="wichat-screenshot-menu" type="button" aria-label="更多截图选项" title="更多截图选项" aria-haspopup="menu" aria-expanded="false" aria-controls="wichat-screenshot-options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg></button>
+            <div id="wichat-screenshot-options" class="wichat-screenshot-menu" role="menu" aria-label="截图选项" hidden><button type="button" role="menuitem" tabindex="-1" data-capture-hide>隐藏窗口截图</button><button type="button" role="menuitem" tabindex="-1" data-capture-settings>设置</button></div>
+          </div>
+          <button id="wichat-send" type="button" aria-label="发送消息" title="发送消息 (Enter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8-3-8Z"></path><path d="M7 12h14"></path></svg><span>发送</span></button>
+        </div>
+        <div id="wichat-at-menu" class="wichat-at-menu" role="listbox" aria-label="选择要提及的成员" hidden></div>
+      </div>
+      <div id="wichat-mode-menu" class="wichat-mode-menu" role="menu" aria-label="选择大模型模式" hidden><button type="button" role="menuitem" data-model-mode="llm">大模型-直接回答</button><button type="button" role="menuitem" data-model-mode="search">大模型-查询检索</button></div>
+      <section id="wichat-emoji-picker" class="wichat-emoji-picker" aria-label="选择表情" hidden></section>
+    </div>
+  </main>
+  <aside id="wichat-group-drawer" class="wichat-group-drawer" aria-label="讨论组详情" hidden>
+    <header><b>群聊成员 <span id="wichat-group-member-count">0</span></b><button type="button" data-group-drawer-close aria-label="关闭讨论组详情">×</button></header>
+    <input id="wichat-group-member-search" type="search" placeholder="搜索群成员" aria-label="搜索群成员">
+    <div id="wichat-group-members" class="wichat-group-members"></div>
+    <section class="wichat-group-info"><label>群聊名称</label><p id="wichat-group-title"></p><label for="wichat-group-remark">备注（仅自己可见）</label><div><input id="wichat-group-remark" maxlength="120" placeholder="添加群聊备注"><button type="button" data-group-remark-save>保存</button></div></section>
+    <section class="wichat-group-info" id="wichat-group-abao" hidden>
+      <label class="modal-toggle">
+        <span>启用自动 A宝</span>
+        <input id="wichat-group-auto-abao" type="checkbox" role="switch">
+        <i aria-hidden="true"></i>
+      </label>
+    </section>
+    <footer><button type="button" data-group-leave>退出讨论组</button></footer>
+  </aside>
+ </div>
+</section>
+<button id="wichat-window-close" class="wichat-window-close" popover="manual" type="button" aria-label="关闭WiChat" title="关闭WiChat" hidden>×</button>
+<section id="wichat-capture-settings" class="wichat-capture-settings" role="dialog" aria-modal="true" aria-labelledby="wichat-capture-settings-title" aria-describedby="wichat-capture-settings-description" hidden>
+  <div class="wichat-capture-settings-panel">
+    <header><h2 id="wichat-capture-settings-title">截图设置</h2></header>
+    <p id="wichat-capture-settings-description">设置截图快捷键。点击快捷键输入框后按下组合键，再保存生效。</p>
+    <label class="wichat-capture-shortcut-field" for="wichat-capture-shortcut">截图快捷键
+      <input id="wichat-capture-shortcut" type="text" readonly autocomplete="off" spellcheck="false" placeholder="点击后按下快捷键" aria-describedby="wichat-capture-shortcut-help">
+    </label>
+    <small id="wichat-capture-shortcut-help">按Esc取消本次录入。</small>
+    <footer><button type="button" data-shortcut-cancel>取消</button><button type="button" data-shortcut-save>保存</button></footer>
+  </div>
+</section>
+<div id="wichat-file-preview" class="wichat-file-preview" role="dialog" aria-modal="true" aria-labelledby="wichat-file-preview-title" hidden>
+  <div class="wichat-file-preview-backdrop" data-preview-close></div>
+  <section class="wichat-file-preview-panel"><h3 id="wichat-file-preview-title" class="wichat-file-preview-title"></h3><div id="wichat-file-preview-content" class="wichat-file-preview-content"></div><div class="wichat-file-preview-actions"><a id="wichat-file-download" target="_blank" rel="noopener" aria-label="下载" title="下载"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.3v7M4.9 6.4 8 9.5l3.1-3.1M3.2 12.6h9.6"/></svg></a><button type="button" data-preview-close aria-label="关闭预览" title="关闭预览">×</button></div></section>
+</div>
+<div id="wichat-dialog-backdrop" class="wichat-dialog-backdrop" hidden>
+   <form id="wichat-dialog" class="wichat-dialog" role="dialog" aria-modal="true" aria-labelledby="wichat-dialog-title">
+     <header><h3 id="wichat-dialog-title"></h3><button type="button" data-dialog-close aria-label="关闭对话框">×</button></header>
+     <div id="wichat-dialog-content" class="wichat-dialog-content"></div>
+     <footer><button type="button" class="wichat-dialog-cancel" data-dialog-cancel>取消</button><button type="submit" class="wichat-dialog-submit">确认</button></footer>
+   </form>
+ </div>
+<section id="wichat-user-card" class="wichat-user-card" role="dialog" aria-label="用户信息" hidden></section>
+<section id="wichat-search-backdrop" class="wichat-search-backdrop" role="dialog" aria-modal="true" aria-labelledby="wichat-search-title" hidden>
+  <div class="wichat-search-panel"><header><h3 id="wichat-search-title">查找聊天内容</h3><button type="button" data-current-search-close aria-label="关闭搜索">×</button></header><input id="wichat-current-search" type="search" placeholder="搜索当前对话聊天记录" aria-label="搜索当前对话聊天记录"><div id="wichat-current-search-results" class="wichat-current-search-results"><p>输入关键词搜索当前对话</p></div></div>
+</section>
+<section id="abao-memory-panel" class="abao-memory-panel" data-manager-select-root popover="manual" role="dialog" aria-modal="true" aria-labelledby="abao-memory-title" hidden>
+  <div class="abao-memory-card">
+    <header><div><h2 id="abao-memory-title">我的 A宝记忆</h2><p>A宝会自动整理重要信息，你可以随时编辑或删除。</p></div><button type="button" data-abao-memory-close aria-label="关闭 A宝记忆"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></header>
+    <svg width="0" height="0" class="abao-icon-defs" aria-hidden="true">
+      <symbol id="abao-icon-memory" viewBox="0 0 24 24"><path d="M5 5h14v15H7a2 2 0 0 1-2-2V5Zm0 13a2 2 0 0 1 2-2h12M9 9h6"/></symbol>
+      <symbol id="abao-icon-followups" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="abao-icon-notifications" viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Zm0 6v4m0 3h.01"/></symbol>
+      <symbol id="abao-icon-settings" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 12h9m4 0h3M4 17h2m4 0h10"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+      <symbol id="abao-icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="abao-icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    </svg>
+    <nav class="abao-memory-tabs" role="tablist" aria-label="A宝记忆功能">
+      <button id="abao-memory-tab-memory" type="button" role="tab" data-memory-tab="memory" aria-controls="abao-memory-pane-memory" aria-selected="true" class="is-active"><svg class="abao-memory-icon" aria-hidden="true"><use href="#abao-icon-memory"/></svg><span class="data-management-tab-label" data-tab-label="记忆"><span>记忆</span></span></button>
+      <button id="abao-memory-tab-followups" type="button" role="tab" data-memory-tab="followups" aria-controls="abao-memory-pane-followups" aria-selected="false"><svg class="abao-memory-icon" aria-hidden="true"><use href="#abao-icon-followups"/></svg><span class="data-management-tab-label" data-tab-label="主动跟进"><span>主动跟进</span></span></button>
+      <button id="abao-memory-tab-notifications" type="button" role="tab" data-memory-tab="notifications" aria-controls="abao-memory-pane-notifications" aria-selected="false"><svg class="abao-memory-icon" aria-hidden="true"><use href="#abao-icon-notifications"/></svg><span class="data-management-tab-label" data-tab-label="失败通知"><span>失败通知</span></span></button>
+      <button id="abao-memory-tab-settings" type="button" role="tab" data-memory-tab="settings" aria-controls="abao-memory-pane-settings" aria-selected="false"><svg class="abao-memory-icon" aria-hidden="true"><use href="#abao-icon-settings"/></svg><span class="data-management-tab-label" data-tab-label="来源设置"><span>来源设置</span></span></button>
+      <button id="abao-memory-tab-knowledge" type="button" role="tab" data-memory-tab="knowledge" aria-controls="abao-memory-pane-knowledge" aria-selected="false" class="data-management-tab-label">我的资料</button>
+    </nav>
+    <section id="abao-memory-pane-memory" class="abao-memory-pane" data-memory-pane="memory" role="tabpanel" aria-labelledby="abao-memory-tab-memory">
+      <div class="abao-memory-toolbar"><label>查找记忆<input id="abao-memory-search" type="search" placeholder="按内容搜索" aria-label="查找记忆"></label><label>来源<select id="abao-memory-source" aria-label="按来源筛选记忆"><option value="">全部来源</option><option value="manual">手动添加</option><option value="abao">A宝私聊</option><option value="activity">常用功能统计</option><option value="chat">智能对话</option><option value="wichat">WiChat讨论</option><option value="knowledge">知识库检索</option><option value="workflow">工作流状态</option><option value="scheduler">调度任务状态</option></select></label><label>清理类别<select id="abao-memory-clean-category" aria-label="批量清理类别"><option value="">全部类别</option><option value="work">工作事项</option><option value="preference">表达偏好</option><option value="profile">个人背景</option><option value="project">项目</option><option value="reference">资料说明</option></select></label><div class="abao-memory-toolbar-actions"><button type="button" data-export-memories>导出</button><button type="button" data-bulk-delete-memories>清理</button></div></div>
+      <div class="abao-memory-content"><details class="abao-memory-add-panel"><summary><svg class="abao-memory-icon" aria-hidden="true"><use href="#abao-icon-plus"/></svg>手动添加记忆</summary><form id="abao-memory-add"><label>记忆内容<textarea name="content" maxlength="4000" required placeholder="例如：我每周五整理项目周报，先写风险再写进度"></textarea></label><div><select name="category" aria-label="记忆类别"><option value="work">工作事项</option><option value="preference">表达偏好</option><option value="profile">个人背景</option><option value="project">项目</option><option value="reference">资料说明</option></select><button type="submit">保存记忆</button></div></form></details><div id="abao-memory-items" class="abao-memory-items"></div></div>
+    </section>
+    <section id="abao-memory-pane-followups" class="abao-memory-pane" data-memory-pane="followups" role="tabpanel" aria-labelledby="abao-memory-tab-followups" hidden><div id="abao-follow-up-items" class="abao-follow-up-items"></div></section>
+    <section id="abao-memory-pane-notifications" class="abao-memory-pane" data-memory-pane="notifications" role="tabpanel" aria-labelledby="abao-memory-tab-notifications" hidden><div id="abao-notification-items" class="abao-notification-items"></div></section>
+    <section id="abao-memory-pane-settings" class="abao-memory-pane" data-memory-pane="settings" role="tabpanel" aria-labelledby="abao-memory-tab-settings" hidden><div id="abao-memory-preferences" class="abao-memory-settings"></div></section>
+    <section id="abao-memory-pane-knowledge" class="abao-memory-pane" data-memory-pane="knowledge" role="tabpanel" aria-labelledby="abao-memory-tab-knowledge" hidden>
+      <div class="abao-memory-toolbar abao-knowledge-toolbar"><button type="button" data-abao-upload>上传资料</button><button type="button" data-abao-knowledge-refresh>刷新状态</button></div>
+      <div id="abao-knowledge-items" aria-live="polite"></div>
+    </section>
+  </div>
+</section>

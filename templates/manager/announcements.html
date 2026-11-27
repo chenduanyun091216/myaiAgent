@@ -1,0 +1,72 @@
+<template id="managerAnnouncementsTemplate">
+  <section id="managerAnnouncements" role="tabpanel" aria-labelledby="managerAnnouncementsTab" hidden>
+    <div id="announcementHistory" class="announcement-surface">
+      <header class="announcement-header">
+        <div><h3>公告历史</h3><p>查看发布记录、接收角色和当前展示状态。</p></div>
+        <button id="announcementNew" type="button" class="announcement-primary"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>新增公告</span></button>
+      </header>
+      <div class="announcement-table-wrap" tabindex="0" role="region" aria-label="公告历史表格">
+        <table class="announcement-table">
+          <thead><tr><th>公告标题</th><th>接收角色</th><th>发布人</th><th>生效时间</th><th>失效时间</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody id="announcementRows"></tbody>
+        </table>
+      </div>
+      <p id="announcementStatus" class="announcement-status" role="status"></p>
+      <footer class="announcement-footer">
+        <button id="announcementRefresh" class="small-btn" type="button">刷新</button>
+        <button id="announcementPrevious" class="small-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg><span>上一页</span></button>
+        <button id="announcementNext" class="small-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg><span>下一页</span></button>
+      </footer>
+    </div>
+    <form id="announcementForm" class="announcement-surface" hidden>
+      <header class="announcement-header"><div><h3>新增公告</h3><p>发布后，所选角色的用户可在首页我的提醒查看。</p></div></header>
+      <label for="announcementTitle">公告标题</label>
+      <input id="announcementTitle" name="title" type="text" maxlength="200" placeholder="输入公告标题" required>
+      <fieldset class="announcement-audience">
+        <legend>接收角色</legend>
+        <div id="announcementRoles"></div>
+      </fieldset>
+      <fieldset class="announcement-audience">
+        <legend>生效时间</legend>
+        <div class="announcement-duration">
+          <label><input type="radio" name="duration" value="1">一天</label>
+          <label><input type="radio" name="duration" value="7">一周</label>
+          <label><input type="radio" name="duration" value="30" checked>30天</label>
+          <label><input type="radio" name="duration" value="custom">自定义</label>
+          <label id="announcementCustomDuration" hidden><span>天数</span><input id="announcementDays" type="number" min="1" max="365" step="1" value="30" disabled></label>
+        </div>
+        <p class="announcement-duration-hint">发布后立即生效，到期后从首页我的提醒隐藏。</p>
+      </fieldset>
+      <div class="announcement-compose">
+        <span id="announcementBodyLabel">公告正文</span>
+        <div id="announcementToolbar" role="group" aria-label="正文格式">
+          <span class="ql-formats">
+            <select class="ql-font" aria-label="字体"><option value="" selected>默认字体</option><option value="serif">衬线</option><option value="monospace">等宽</option></select>
+            <select class="ql-size" aria-label="字号"><option value="small">小号</option><option value="" selected>默认字号</option><option value="large">大号</option><option value="huge">特大</option></select>
+            <select class="ql-header" aria-label="段落样式"><option value="" selected>正文</option><option value="1">标题一</option><option value="2">标题二</option><option value="3">标题三</option></select>
+          </span>
+          <span class="ql-formats">
+            <button type="button" class="ql-bold" aria-label="加粗" title="加粗"></button>
+            <button type="button" class="ql-italic" aria-label="斜体" title="斜体"></button>
+            <button type="button" class="ql-underline" aria-label="下划线" title="下划线"></button>
+            <button type="button" class="ql-strike" aria-label="删除线" title="删除线"></button>
+            <select class="ql-color" aria-label="文字颜色"></select>
+            <select class="ql-background" aria-label="背景颜色"></select>
+          </span>
+          <span class="ql-formats">
+            <select class="ql-align" aria-label="对齐方式"></select>
+            <button type="button" class="ql-list" value="ordered" aria-label="编号列表" title="编号列表"></button>
+            <button type="button" class="ql-list" value="bullet" aria-label="项目列表" title="项目列表"></button>
+            <button type="button" class="ql-blockquote" aria-label="引用" title="引用"></button>
+            <button type="button" class="ql-clean" aria-label="清除格式" title="清除格式"></button>
+          </span>
+        </div>
+        <div id="announcementBody"></div>
+      </div>
+      <footer class="announcement-footer">
+        <button id="announcementCancel" class="announcement-primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span>返回历史</span></button>
+        <button id="announcementPublish" class="announcement-primary" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg><span>发布公告</span></button>
+      </footer>
+    </form>
+  </section>
+</template>

@@ -1,0 +1,14 @@
+<section id="view-template" class="view">
+  <div class="view-title page-workspace-header">
+    <div class="page-workspace-heading">
+      <div class="page-workspace-titleline"><span class="page-workspace-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg></span><h2>模板管理</h2></div>
+      <p>调用 <code>POST /myai/apijson/templates/chat</code> 时，将请求体中的 <code>template_id</code> 设为模板卡片上的标识符。</p>
+    </div>
+    <button id="syncTemplates" class="small-btn template-sync-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 8a7.5 7.5 0 0 0-13-2.6L4 7.5M4 4.5v3h3M5 16a7.5 7.5 0 0 0 13 2.6l2-2.1M20 19.5v-3h-3"/>
+      </svg>
+      <span>同步到Redis</span></button>
+  </div>
+  <div id="templateRows" class="template-grid"></div>
+</section>

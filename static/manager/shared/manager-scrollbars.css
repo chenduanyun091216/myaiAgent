@@ -1,0 +1,81 @@
+/* Keep Manager scrollbars small and prevent them from reserving layout width. */
+.manager-scrollbars,
+.manager-scrollbars * {
+    scrollbar-width: thin !important;
+    scrollbar-color: transparent transparent !important;
+    scrollbar-gutter: auto !important;
+}
+.manager-scrollbars:hover,
+.manager-scrollbars *:hover {
+    scrollbar-color: color-mix(in srgb, var(--manager-dropdown-accent, var(--brand, #0b7273)) 50%, transparent) transparent !important;
+}
+.manager-scrollbars::-webkit-scrollbar,
+.manager-scrollbars *::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+}
+.manager-scrollbars::-webkit-scrollbar-track,
+.manager-scrollbars *::-webkit-scrollbar-track,
+.manager-scrollbars::-webkit-scrollbar-corner,
+.manager-scrollbars *::-webkit-scrollbar-corner {
+    background: transparent !important;
+}
+.manager-scrollbars::-webkit-scrollbar-thumb,
+.manager-scrollbars *::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: transparent !important;
+    background-clip: padding-box !important;
+}
+.manager-scrollbars:hover::-webkit-scrollbar-thumb,
+.manager-scrollbars *:hover::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--manager-dropdown-accent, var(--brand, #0b7273)) 50%, transparent) !important;
+}
+/* Native scrollbars are replaced by a fixed overlay, never a layout gutter. */
+html.manager-scrollbar-overlay-mode #shell .manager-scrollbar-target,
+html.manager-scrollbar-overlay-mode .manager-scrollbar-target {
+    scrollbar-width: none !important;
+    scrollbar-gutter: auto !important;
+}
+html.manager-scrollbar-overlay-mode.manager-scrollbar-target {
+    scrollbar-width: none !important;
+    scrollbar-gutter: auto !important;
+}
+html.manager-scrollbar-overlay-mode #shell .manager-scrollbar-target::-webkit-scrollbar,
+html.manager-scrollbar-overlay-mode .manager-scrollbar-target::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+html.manager-scrollbar-overlay-mode.manager-scrollbar-target::-webkit-scrollbar { display:none!important; width:0!important; height:0!important; }
+.manager-scrollbar-overlay-layer { position:fixed; inset:0; z-index:2147483000; pointer-events:none; }
+dialog > .manager-scrollbar-overlay-layer { overflow:clip; }
+dialog > .manager-scrollbar-overlay-layer > .manager-scrollbar-overlay { position:absolute; }
+.manager-scrollbar-overlay {
+    position: fixed;
+    z-index: 2147483000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .12s ease;
+}
+.manager-scrollbar-overlay.is-visible { opacity: 1; }
+.manager-scrollbar-overlay:not(.is-visible) { pointer-events: none; }
+.manager-scrollbar-overlay[data-axis="vertical"] { width: 8px; }
+.manager-scrollbar-overlay[data-axis="horizontal"] { height: 8px; }
+.manager-scrollbar-overlay-thumb {
+    position: absolute;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--manager-scrollbar-accent, #0b7273) 54%, transparent);
+    pointer-events: none;
+    touch-action: none;
+}
+.manager-scrollbar-overlay[data-axis="vertical"] .manager-scrollbar-overlay-thumb { left: 2px; right: 2px; min-height: 18px; }
+.manager-scrollbar-overlay[data-axis="horizontal"] .manager-scrollbar-overlay-thumb { top: 2px; bottom: 2px; min-width: 18px; }
+.manager-scrollbar-overlay-thumb:hover,
+.manager-scrollbar-overlay-thumb:active { background: color-mix(in srgb, var(--manager-scrollbar-accent, #0b7273) 76%, transparent); }
+.manager-scrollbar-overlay:focus-visible .manager-scrollbar-overlay-thumb { outline: 2px solid var(--manager-scrollbar-accent, #0b7273); outline-offset: 1px; }
+.manager-scrollbar-overlay[data-scrollbar-context="chat-table"]:focus { outline: none; }
+.manager-scrollbar-overlay[aria-controls="dbwResultContent"]:focus { outline: none; }
+.manager-scrollbar-overlay[aria-controls="dbwResultContent"]:focus-visible .manager-scrollbar-overlay-thumb { outline: none; background: var(--manager-scrollbar-accent, #0b7273); }
+.manager-scrollbar-overlay.is-visible .manager-scrollbar-overlay-thumb { pointer-events: auto; }
+@media(prefers-reduced-motion:reduce) { .manager-scrollbar-overlay { transition:none; } }

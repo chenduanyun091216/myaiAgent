@@ -1,0 +1,271 @@
+:root {
+  --glass-tab-height: 32px;
+  --glass-tab-spacing: 6px;
+}
+
+:is(.manager-glass-tabs, .agent-studio-workspace-uploads) {
+  --glass-tab-accent: var(--api-accent, var(--manager-dropdown-accent, var(--wichat-accent, var(--brand, #0b7273))));
+  --glass-tab-panel: var(--api-surface, var(--panel, #fff));
+  --glass-tab-shine: #fffffff2;
+  --glass-tab-fill: radial-gradient(ellipse 72% 82% at 36% 0%, var(--glass-tab-shine), transparent 78%),
+    linear-gradient(165deg, var(--glass-tab-panel) 8%, color-mix(in srgb, var(--glass-tab-accent) 17%, var(--glass-tab-panel)) 100%);
+  --glass-tab-shadow: inset 0 1px 2px var(--glass-tab-shine),
+    inset 0 0 0 1px color-mix(in srgb, var(--glass-tab-accent) 32%, transparent),
+    0 2px 4px color-mix(in srgb, var(--glass-tab-accent) 20%, transparent);
+}
+.manager-glass-tabs {
+  position: relative;
+  isolation: isolate;
+}
+:is(body:has(#shell[data-theme="midnight"]), html[data-theme="midnight"])
+  :is(.manager-glass-tabs, .agent-studio-workspace-uploads) {
+  --glass-tab-panel: var(--api-surface, #1c2a40);
+  --glass-tab-track: #111c2e;
+  --glass-tab-muted: #b5c4da;
+  --glass-tab-shine: color-mix(in srgb, var(--glass-tab-accent) 29%, transparent);
+}
+:is(body:has(#shell[data-theme="midnight"]), html[data-theme="midnight"]) .manager-glass-tabs {
+  background: var(--glass-tab-track) !important;
+}
+:is(body:has(#shell[data-theme="midnight"]), html[data-theme="midnight"]) .manager-glass-tabs
+  .manager-glass-tab:not(.manager-glass-selected):not(:hover) {
+  color: var(--glass-tab-muted) !important;
+}
+:is(body:has(#shell[data-theme="midnight"]), html[data-theme="midnight"]) .manager-glass-tabs
+  .manager-glass-tab:hover:not(:disabled) {
+  color: var(--glass-tab-accent) !important;
+}
+:is(body:has(#shell[data-theme="midnight"]), html[data-theme="midnight"]) .manager-glass-tabs
+  .manager-glass-tab:focus-visible {
+  outline-color: var(--glass-tab-accent) !important;
+}
+:is(#shell, #wichat-window, html) .manager-glass-tabs {
+  gap: 4px;
+  align-items: center;
+  border-radius: 15px;
+  border-bottom-color: transparent;
+  background: color-mix(in srgb, var(--glass-tab-accent) 4%, var(--glass-tab-panel));
+}
+:is(#shell, #wichat-window, html) .manager-glass-tabs .manager-glass-tab {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  height: var(--glass-tab-height) !important;
+  min-height: var(--glass-tab-height) !important;
+  padding-block: 0 !important;
+  border-color: transparent !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+  transition: color .16s ease;
+}
+:is(#shell, #wichat-window, html) .manager-glass-tabs .manager-glass-tab.manager-glass-selected {
+  color: var(--glass-tab-accent) !important;
+  font-weight: 700 !important;
+}
+:is(#shell, #wichat-window, html) .manager-glass-tabs .manager-glass-selected:not(.manager-glass-moving, .dbw-query-tab) {
+  background: var(--glass-tab-fill) !important;
+}
+.manager-glass-tabs .manager-glass-tab::after,
+.manager-glass-tabs:is(.dbw-object-tabs, .dbw-object-sections)::before,
+.manager-glass-tabs > :is(.system-management-tab-indicator, .query-prompts-flow-tab-indicator) {
+  display: none !important;
+}
+/* The focus styles own the button outline and shadow; paint the glass edge separately. */
+.manager-glass-tabs .manager-glass-selected:not(.manager-glass-moving, .dbw-query-tab)::after {
+  content: '';
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  background: none !important;
+  box-shadow: var(--glass-tab-shadow);
+  pointer-events: none;
+}
+.manager-glass-marker {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: var(--glass-tab-fill);
+  box-shadow: var(--glass-tab-shadow);
+}
+#shell .data-management-tab-list.manager-glass-tabs {
+  gap: 4px;
+  padding: 4px;
+}
+/* Top-level rows take their spacing from the title and tab bar. */
+#shell .view:has(> .view-scroll > :is(.data-management-tabs, .swagger-workbench)) > .view-title,
+#shell .view:has(> .system-management-tab-bar) > .view-title,
+#shell .view > .view-scroll > .data-management-tabs,
+#shell .view > .system-management-tab-bar {
+  margin-bottom: var(--glass-tab-spacing);
+}
+#shell .view > .view-scroll:has(> :is(.data-management-tabs, .swagger-workbench)) {
+  padding-top: 0;
+}
+#shell #view-users #userListContent > .view-title,
+#shell #view-users .manager-user-tabs {
+  margin-bottom: var(--glass-tab-spacing);
+}
+
+#shell #view-app-config > .view-title,
+#shell #view-app-config .system-management-tab-bar {
+  margin-bottom: var(--glass-tab-spacing);
+}
+#shell #view-app-config .system-management-tab-bar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#shell #view-app-config .system-management-tabs.manager-glass-tabs {
+  padding: 4px;
+  border: 0;
+  overflow: clip;
+}
+#shell #view-app-config .system-management-actions {
+  margin-inline-start: auto;
+  max-width: 100%;
+}
+#shell #view-app-config .system-management-actions > .view-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+@media (max-width: 420px) {
+  #shell #view-app-config .system-management-tabs.manager-glass-tabs {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Embedded rows sit between their adjacent controls and content. */
+#shell #view-agent-studio .agent-studio-tabs,
+#abao-memory-panel .abao-memory-tabs {
+  margin-block: var(--glass-tab-spacing);
+}
+#shell #view-agent-studio .agent-studio-tabs.manager-glass-tabs {
+  padding-block: 4px;
+}
+#shell #view-agent-studio .agent-studio-tabs > .manager-glass-tab,
+#shell .s2a-param-tabs > .manager-glass-tab {
+  border: 0;
+}
+#shell .s2a-param-tabs.manager-glass-tabs {
+  align-self: flex-start;
+  flex: none;
+  max-width: calc(100% - 16px);
+  margin-inline: 8px;
+  padding: 4px;
+  border: 0;
+}
+#shell .s2a-param-tabs > .manager-glass-tab {
+  font-size: 13px;
+}
+#shell .query-prompts-flow-tabs,
+#shell #view-database-workbench .dbw-object-sections {
+  box-sizing: content-box;
+  height: auto;
+  min-height: var(--glass-tab-height);
+  padding-block: var(--glass-tab-spacing);
+}
+#shell #dbwQueryTabs {
+  box-sizing: border-box;
+  height: auto;
+  padding-block: var(--glass-tab-spacing);
+}
+
+#shell :is(#view-data-distribution, #view-common-tools) .data-management-tab-list.manager-glass-tabs {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(var(--management-tab-columns, 6), minmax(0, 1fr));
+  width: fit-content;
+  max-width: 100%;
+}
+#shell #view-common-tools .data-management-tab-list { --management-tab-columns: 4; }
+@media (max-width: 760px) {
+  #shell :is(#view-data-distribution, #view-common-tools) .data-management-tab-list.manager-glass-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+#shell .data-management-tab-list .manager-glass-tab {
+  justify-content: center;
+  padding-inline: 12px;
+}
+/* Keep compact navigation tracks separate from surrounding toolbar actions. */
+#shell :is(.api-docs-tabs, .manager-user-tabs > .data-management-tab-list,
+  .system-management-tabs, .agent-studio-tabs, .query-prompts-flow-tabs,
+  .s2a-param-tabs, .dbw-object-tabs).manager-glass-tabs {
+  box-sizing: border-box;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  grid-auto-columns: 1fr;
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+}
+#shell :is(.api-docs-tabs, .manager-user-tabs > .data-management-tab-list,
+  .system-management-tabs, .agent-studio-tabs, .query-prompts-flow-tabs,
+  .s2a-param-tabs, .dbw-object-tabs).manager-glass-tabs > .manager-glass-tab {
+  justify-content: center;
+  padding-inline: 12px;
+  min-width: max-content;
+}
+@media (max-width: 420px) {
+  #shell .swagger-workbench .api-docs-tabs.manager-glass-tabs {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+#shell .dbw-object-tabs.manager-glass-tabs {
+  --glass-tab-height: 26px;
+  align-self: center;
+  height: auto;
+  padding: 4px;
+  border-radius: 13px;
+  /* The animated marker can briefly extend beyond its tab. */
+  overflow: clip;
+}
+#shell .dbw-object-tabs.manager-glass-tabs > .manager-glass-tab {
+  padding-inline: 9px;
+}
+#shell #dbwQueryTabs.manager-glass-tabs,
+#shell .dbw-object-sections.manager-glass-tabs {
+  background: transparent !important;
+}
+
+/* Reserve the bold label width so changing selection cannot resize the group. */
+.data-management-tab-label {
+  display: inline-grid;
+}
+.data-management-tab-label > span,
+.data-management-tab-label::before {
+  grid-area: 1 / 1;
+}
+.data-management-tab-label::before {
+  content: attr(data-tab-label);
+  visibility: hidden;
+  font-weight: 700;
+}
+#shell #dbwQueryTabs .dbw-query-tab-wrap {
+  height: var(--glass-tab-height);
+  border: 0;
+  border-radius: 12px;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#shell #dbwQueryTabs .dbw-query-tab-wrap:has(> .manager-glass-selected:not(.manager-glass-moving)) {
+  background: var(--glass-tab-fill) !important;
+  box-shadow: var(--glass-tab-shadow) !important;
+}
+.swagger-ui .manager-glass-tabs > li { padding: 0 2px; }
+.swagger-ui .manager-glass-tabs > .manager-glass-marker { padding: 0; margin: 0; list-style: none; }
+.swagger-ui .manager-glass-tabs > li::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .manager-glass-tabs .manager-glass-tab { transition: none; }
+}

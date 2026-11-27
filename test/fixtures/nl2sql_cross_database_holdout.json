@@ -1,0 +1,12 @@
+[
+  {
+    "domain": "grid",
+    "table": "generators",
+    "ddl": "CREATE TABLE generators (id INT PRIMARY KEY COMMENT '机组编号', state VARCHAR(64) COMMENT '当前并网状态') COMMENT='发电机组'",
+    "rows": [[81,"并网"],[82,"正式并网"],[83,"试点并网"],[84,"未并网"],[85,"曾并网已退出"]],
+    "fill": [301,36,"尚在论证阶段"],
+    "question": "发电机组目前已并网的有多少台？列出全部机组编号。",
+    "document": "发电机组按当前并网状态登记，机组编号唯一。正式运行与试点运行分别记录。",
+    "oracle": "SELECT id FROM generators WHERE state IN ('并网','正式并网','试点并网')"
+  }
+]

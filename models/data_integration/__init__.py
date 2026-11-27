@@ -1,0 +1,2 @@
+"""Database integration strategy domain."""
+

@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const page = fs.readFileSync('templates/manager/swagger.html', 'utf8');
+const css = fs.readFileSync('static/manager/api-docs/swagger.css', 'utf8');
+assert.match(page, /class="swagger-category-tabs"/);
+assert.match(page, /swagger\.css\?v=[^"\']+/);
+assert.match(css, /\.swagger-category-tabs\s*\{/);
+assert.match(css, /\.json-schema-2020-12-head\s*\{[^}]*display:\s*flex/);
+assert.match(css, /\.json-schema-2020-12-head :is\([^)]*json-schema-2020-12__attribute[^)]*\)\s*\{[^}]*white-space:\s*nowrap/);
+assert.match(css, /\.json-schema-form-item\s*\{[^}]*display:\s*grid[^}]*align-items:\s*center/);
+assert.match(css, /\.json-schema-form-item-remove\s*\{[^}]*align-items:\s*center[^}]*justify-content:\s*center/);
+assert.match(css, /\.swagger-category-tab:hover\s*\{[^}]*color:\s*var\(--api-accent\)[^}]*background:\s*var\(--api-soft\)/);
+assert.match(css, /\.swagger-category-tab\[aria-selected="true"\]\s*\{[^}]*border-color:\s*var\(--api-accent\)[^}]*background:\s*var\(--api-soft\)/);
+assert.match(css, /\.swagger-category-tab:focus-visible\s*\{[^}]*outline:\s*2px solid var\(--api-accent\)/);
+assert.doesNotMatch(css, /all: revert/);
+console.log('PASS Swagger category and required upload labels keep their layout styles');
